@@ -1,0 +1,6 @@
+{
+  "name": "zadrzanyvodicak.sk — Digitálna platforma pre vodičov",
+  "description": "Nezávislá slovenská digitálna platforma na riešenie zadržaného vodičského preukazu: orientačná kalkulačka lehôt a sankcií (§ 70, § 71, § 289 TZ), generátor podaní do PDF s odbornou kontrolou, katalóg advokátov a psychológov, kompletný servis, Druhý štart za volantom a súkromná aplikácia Môj prípad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,639 @@
+import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
+import {
+  Auth,
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  User,
+} from 'firebase/auth';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  Firestore,
+  getDoc,
+  getDocFromServer,
+  getFirestore,
+  onSnapshot,
+  query,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  Unsubscribe,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import firebaseConfig from '../../../firebase-applet-config.json';
+import {
+  DriverCaseState,
+  InquiryStatus,
+  PartnerInquiry,
+  SavedDocument,
+  ServiceOrderStatus,
+  ServicePackageOrder,
+} from './legal-data';
+
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+const BOOTSTRAPPED_ADMIN_EMAIL = 'erikbabcan@gmail.com';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class FirebaseService {
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
+
+  private app: FirebaseApp | null = null;
+  private auth: Auth | null = null;
+  private db: Firestore | null = null;
+
+  readonly currentUser = signal<User | null>(null);
+  readonly authReady = signal<boolean>(false);
+  readonly authLoading = signal<boolean>(false);
+  readonly authError = signal<string | null>(null);
+  readonly syncError = signal<string | null>(null);
+  readonly connectionChecked = signal<boolean>(false);
+
+  readonly isAuthenticated = computed(() => this.currentUser() !== null);
+  readonly isAdmin = computed(() => {
+    const user = this.currentUser();
+    return Boolean(user && user.email === BOOTSTRAPPED_ADMIN_EMAIL && user.emailVerified);
+  });
+
+  constructor() {
+    if (this.isBrowser) {
+      this.initializeFirebase();
+    } else {
+      this.authReady.set(true);
+    }
+  }
+
+  private initializeFirebase(): void {
+    try {
+      this.app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+      this.db = getFirestore(this.app, firebaseConfig.firestoreDatabaseId);
+      this.auth = getAuth(this.app);
+
+      onAuthStateChanged(this.auth, (user) => {
+        this.currentUser.set(user);
+        this.authReady.set(true);
+      });
+
+      void this.testConnection();
+    } catch (error) {
+      this.authReady.set(true);
+      this.syncError.set(
+        error instanceof Error ? error.message : 'Nepodarilo sa inicializovať Firebase pripojenie.'
+      );
+    }
+  }
+
+  private async testConnection(): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    try {
+      await getDocFromServer(doc(this.db, 'test', 'connection'));
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('the client is offline')) {
+        console.error('Please check your Firebase configuration.');
+        this.syncError.set('Firebase klient je offline. Skontrolujte prosím pripojenie.');
+      }
+    } finally {
+      this.connectionChecked.set(true);
+    }
+  }
+
+  handleFirestoreError(
+    error: unknown,
+    operationType: OperationType,
+    path: string | null
+  ): never {
+    const user = this.auth?.currentUser;
+    const errInfo: FirestoreErrorInfo = {
+      error: error instanceof Error ? error.message : String(error),
+      authInfo: {
+        userId: user?.uid,
+        email: user?.email,
+        emailVerified: user?.emailVerified,
+        isAnonymous: user?.isAnonymous,
+        tenantId: user?.tenantId,
+        providerInfo:
+          user?.providerData?.map((provider) => ({
+            providerId: provider.providerId,
+            email: provider.email,
+          })) || [],
+      },
+      operationType,
+      path,
+    };
+    console.error('Firestore Error: ', JSON.stringify(errInfo));
+    this.syncError.set('Nepodarilo sa zosynchronizovať údaje s databázou Firestore.');
+    throw new Error(JSON.stringify(errInfo));
+  }
+
+  clearErrors(): void {
+    this.authError.set(null);
+    this.syncError.set(null);
+  }
+
+  async signInWithGoogle(): Promise<User | null> {
+    if (!this.auth) {
+      return null;
+    }
+    this.authLoading.set(true);
+    this.authError.set(null);
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(this.auth, provider);
+      this.currentUser.set(result.user);
+      return result.user;
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      if (msg.includes('popup-closed-by-user')) {
+        this.authError.set('Prihlasovacie okno Google bolo zatvorené pred dokončením.');
+      } else if (msg.includes('popup-blocked')) {
+        this.authError.set('Prehliadač zablokoval vyskakovacie okno Google prihlásenia. Povoľte prosím okná pre túto stránku.');
+      } else if (msg.includes('unauthorized-domain')) {
+        this.authError.set('Táto doména ešte nie je pridaná v zozname povolených domén (Authorized domains) vo Firebase Console.');
+      } else {
+        this.authError.set('Prihlásenie cez Google sa nepodarilo. Skúste to prosím znova.');
+      }
+      return null;
+    } finally {
+      this.authLoading.set(false);
+    }
+  }
+
+  async signOutUser(): Promise<void> {
+    if (!this.auth) {
+      return;
+    }
+    this.authLoading.set(true);
+    try {
+      await signOut(this.auth);
+      this.currentUser.set(null);
+    } finally {
+      this.authLoading.set(false);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // User Case Sync (/users/{uid})
+  // -------------------------------------------------------------------------
+  async ensureAndSaveUserCase(user: User, state: DriverCaseState): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const path = `users/${user.uid}`;
+    const userRef = doc(this.db, 'users', user.uid);
+    const sanitizedMutable = {
+      email: (user.email ?? 'neznamy@zadrzanyvodicak.sk').slice(0, 200),
+      displayName: (user.displayName ?? '').slice(0, 120),
+      activeInput: state.activeInput,
+      lastResult: state.lastResult,
+      timeline: state.timeline.slice(0, 15),
+      reminders: state.reminders.slice(0, 50),
+      secondStartChecklistDoneIds: state.secondStartChecklistDoneIds.slice(0, 10),
+      updatedAt: serverTimestamp(),
+    };
+
+    try {
+      const existingSnap = await getDoc(userRef);
+      if (existingSnap.exists()) {
+        await updateDoc(userRef, sanitizedMutable);
+      } else {
+        await setDoc(userRef, {
+          uid: user.uid,
+          role: 'driver',
+          ...sanitizedMutable,
+          createdAt: serverTimestamp(),
+        });
+      }
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  }
+
+  async getUserCaseOnce(uid: string): Promise<Partial<DriverCaseState> | null> {
+    if (!this.db) {
+      return null;
+    }
+    const path = `users/${uid}`;
+    try {
+      const snap = await getDoc(doc(this.db, 'users', uid));
+      if (!snap.exists()) {
+        return null;
+      }
+      const data = snap.data();
+      return {
+        activeInput: data['activeInput'],
+        lastResult: data['lastResult'],
+        timeline: Array.isArray(data['timeline']) ? data['timeline'] : [],
+        reminders: Array.isArray(data['reminders']) ? data['reminders'] : [],
+        secondStartChecklistDoneIds: Array.isArray(data['secondStartChecklistDoneIds'])
+          ? data['secondStartChecklistDoneIds']
+          : [],
+        updatedAt: this.timestampToIso(data['updatedAt']),
+      };
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.GET, path);
+    }
+  }
+
+  subscribeUserCase(
+    uid: string,
+    onData: (partial: Partial<DriverCaseState> | null) => void
+  ): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = `users/${uid}`;
+    return onSnapshot(
+      doc(this.db, 'users', uid),
+      (snap) => {
+        if (!snap.exists()) {
+          onData(null);
+          return;
+        }
+        const data = snap.data();
+        onData({
+          activeInput: data['activeInput'],
+          lastResult: data['lastResult'],
+          timeline: Array.isArray(data['timeline']) ? data['timeline'] : [],
+          reminders: Array.isArray(data['reminders']) ? data['reminders'] : [],
+          secondStartChecklistDoneIds: Array.isArray(data['secondStartChecklistDoneIds'])
+            ? data['secondStartChecklistDoneIds']
+            : [],
+          updatedAt: this.timestampToIso(data['updatedAt']),
+        });
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.GET, path);
+      }
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Private Saved Legal Documents (/users/{uid}/documents/{docId})
+  // -------------------------------------------------------------------------
+  async saveUserDocument(user: User, docData: SavedDocument, currentState: DriverCaseState): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    // Ensure parent user document exists first (Master Gate)
+    await this.ensureAndSaveUserCase(user, currentState);
+
+    const safeId = this.sanitizeId(docData.id);
+    const path = `users/${user.uid}/documents/${safeId}`;
+    const docRef = doc(this.db, 'users', user.uid, 'documents', safeId);
+
+    try {
+      const existingSnap = await getDoc(docRef);
+      const mutablePayload = {
+        templateId: docData.templateId,
+        title: docData.title.slice(0, 200),
+        priceEur: Math.min(500, Math.max(0, Number(docData.priceEur) || 0)),
+        requiresLawyerReview: Boolean(docData.requiresLawyerReview),
+        lawyerReviewRequested: Boolean(docData.lawyerReviewRequested),
+        formValues: docData.formValues,
+        renderedText: docData.renderedText.slice(0, 15000),
+        updatedAt: serverTimestamp(),
+      };
+
+      if (existingSnap.exists()) {
+        await updateDoc(docRef, mutablePayload);
+      } else {
+        await setDoc(docRef, {
+          id: safeId,
+          uid: user.uid,
+          ...mutablePayload,
+          createdAt: serverTimestamp(),
+        });
+      }
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  }
+
+  async deleteUserDocument(uid: string, docId: string): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const safeId = this.sanitizeId(docId);
+    const path = `users/${uid}/documents/${safeId}`;
+    try {
+      await deleteDoc(doc(this.db, 'users', uid, 'documents', safeId));
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  }
+
+  subscribeUserDocuments(
+    uid: string,
+    onData: (docs: SavedDocument[]) => void
+  ): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = `users/${uid}/documents`;
+    const q = query(collection(this.db, 'users', uid, 'documents'), where('uid', '==', uid));
+    return onSnapshot(
+      q,
+      (snapshot) => {
+        const docs: SavedDocument[] = snapshot.docs
+          .map((d) => {
+            const data = d.data();
+            return {
+              id: String(data['id'] ?? d.id),
+              templateId: data['templateId'],
+              title: String(data['title'] ?? ''),
+              priceEur: Number(data['priceEur'] ?? 0),
+              requiresLawyerReview: Boolean(data['requiresLawyerReview']),
+              lawyerReviewRequested: Boolean(data['lawyerReviewRequested']),
+              createdAt: this.timestampToIso(data['createdAt']),
+              formValues: data['formValues'],
+              renderedText: String(data['renderedText'] ?? ''),
+            };
+          })
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        onData(docs);
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Partner Inquiries (/inquiries/{inquiryId})
+  // -------------------------------------------------------------------------
+  async createPartnerInquiry(user: User, inquiry: PartnerInquiry): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const safeId = this.sanitizeId(inquiry.id);
+    const path = `inquiries/${safeId}`;
+    try {
+      await setDoc(doc(this.db, 'inquiries', safeId), {
+        id: safeId,
+        uid: user.uid,
+        specialistId: (inquiry.specialistId ?? '').slice(0, 64),
+        specialistName: inquiry.specialistName.slice(0, 160),
+        category: inquiry.category,
+        region: inquiry.region.slice(0, 64),
+        caseClassification: inquiry.caseClassification.slice(0, 240),
+        urgency: inquiry.urgency,
+        clientName: inquiry.clientName.slice(0, 120),
+        clientPhone: inquiry.clientPhone.slice(0, 40),
+        clientEmail: inquiry.clientEmail.slice(0, 160),
+        message: inquiry.message.slice(0, 2000),
+        status: 'Odoslaný kvalifikovaný dopyt',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.CREATE, path);
+    }
+  }
+
+  subscribeUserInquiries(
+    uid: string,
+    onData: (items: PartnerInquiry[]) => void
+  ): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = 'inquiries';
+    const q = query(collection(this.db, 'inquiries'), where('uid', '==', uid));
+    return onSnapshot(
+      q,
+      (snapshot) => {
+        const items = snapshot.docs
+          .map((d) => this.mapInquiryDoc(d.id, d.data()))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        onData(items);
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+  }
+
+  subscribeAllInquiriesAdmin(onData: (items: PartnerInquiry[]) => void): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = 'inquiries';
+    return onSnapshot(
+      collection(this.db, 'inquiries'),
+      (snapshot) => {
+        const items = snapshot.docs
+          .map((d) => this.mapInquiryDoc(d.id, d.data()))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        onData(items);
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+  }
+
+  async updateInquiryStatusAdmin(inquiryId: string, status: InquiryStatus): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const safeId = this.sanitizeId(inquiryId);
+    const path = `inquiries/${safeId}`;
+    try {
+      await updateDoc(doc(this.db, 'inquiries', safeId), {
+        status,
+        updatedAt: serverTimestamp(),
+      });
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.UPDATE, path);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Service Package Orders (/serviceOrders/{orderId})
+  // -------------------------------------------------------------------------
+  async createServiceOrder(user: User, order: ServicePackageOrder): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const safeId = this.sanitizeId(order.id);
+    const path = `serviceOrders/${safeId}`;
+    try {
+      await setDoc(doc(this.db, 'serviceOrders', safeId), {
+        id: safeId,
+        uid: user.uid,
+        packageId: order.packageId,
+        packageName: order.packageName.slice(0, 120),
+        basePriceEur: order.basePriceEur,
+        addLawyerAppealReview: Boolean(order.addLawyerAppealReview),
+        totalPriceEur: Math.min(250, Math.max(49, Number(order.totalPriceEur) || 49)),
+        clientName: order.clientName.slice(0, 120),
+        clientPhone: order.clientPhone.slice(0, 40),
+        clientEmail: order.clientEmail.slice(0, 160),
+        region: order.region.slice(0, 64),
+        caseSummary: order.caseSummary.slice(0, 2000),
+        status: 'Evidovaná objednávka',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.CREATE, path);
+    }
+  }
+
+  subscribeUserServiceOrders(
+    uid: string,
+    onData: (items: ServicePackageOrder[]) => void
+  ): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = 'serviceOrders';
+    const q = query(collection(this.db, 'serviceOrders'), where('uid', '==', uid));
+    return onSnapshot(
+      q,
+      (snapshot) => {
+        const items = snapshot.docs
+          .map((d) => this.mapOrderDoc(d.id, d.data()))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        onData(items);
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+  }
+
+  subscribeAllServiceOrdersAdmin(onData: (items: ServicePackageOrder[]) => void): Unsubscribe {
+    if (!this.db) {
+      return () => undefined;
+    }
+    const path = 'serviceOrders';
+    return onSnapshot(
+      collection(this.db, 'serviceOrders'),
+      (snapshot) => {
+        const items = snapshot.docs
+          .map((d) => this.mapOrderDoc(d.id, d.data()))
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        onData(items);
+      },
+      (error) => {
+        this.handleFirestoreError(error, OperationType.LIST, path);
+      }
+    );
+  }
+
+  async updateServiceOrderStatusAdmin(
+    orderId: string,
+    status: ServiceOrderStatus
+  ): Promise<void> {
+    if (!this.db) {
+      return;
+    }
+    const safeId = this.sanitizeId(orderId);
+    const path = `serviceOrders/${safeId}`;
+    try {
+      await updateDoc(doc(this.db, 'serviceOrders', safeId), {
+        status,
+        updatedAt: serverTimestamp(),
+      });
+      this.syncError.set(null);
+    } catch (error) {
+      this.handleFirestoreError(error, OperationType.UPDATE, path);
+    }
+  }
+
+  private mapInquiryDoc(id: string, data: Record<string, unknown>): PartnerInquiry {
+    return {
+      id: String(data['id'] ?? id),
+      uid: String(data['uid'] ?? ''),
+      specialistId: String(data['specialistId'] ?? ''),
+      specialistName: String(data['specialistName'] ?? ''),
+      category: data['category'] as PartnerInquiry['category'],
+      region: data['region'] as PartnerInquiry['region'],
+      caseClassification: String(data['caseClassification'] ?? ''),
+      urgency: data['urgency'] as PartnerInquiry['urgency'],
+      clientName: String(data['clientName'] ?? ''),
+      clientPhone: String(data['clientPhone'] ?? ''),
+      clientEmail: String(data['clientEmail'] ?? ''),
+      message: String(data['message'] ?? ''),
+      status: data['status'] as InquiryStatus,
+      createdAt: this.timestampToIso(data['createdAt']),
+    };
+  }
+
+  private mapOrderDoc(id: string, data: Record<string, unknown>): ServicePackageOrder {
+    return {
+      id: String(data['id'] ?? id),
+      uid: String(data['uid'] ?? ''),
+      packageId: data['packageId'] as ServicePackageOrder['packageId'],
+      packageName: String(data['packageName'] ?? ''),
+      basePriceEur: Number(data['basePriceEur'] ?? 49),
+      addLawyerAppealReview: Boolean(data['addLawyerAppealReview']),
+      totalPriceEur: Number(data['totalPriceEur'] ?? 49),
+      clientName: String(data['clientName'] ?? ''),
+      clientPhone: String(data['clientPhone'] ?? ''),
+      clientEmail: String(data['clientEmail'] ?? ''),
+      region: data['region'] as ServicePackageOrder['region'],
+      caseSummary: String(data['caseSummary'] ?? ''),
+      status: data['status'] as ServiceOrderStatus,
+      createdAt: this.timestampToIso(data['createdAt']),
+    };
+  }
+
+  private sanitizeId(raw: string): string {
+    const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
+    return cleaned.length > 0 ? cleaned : `id-${Date.now()}`;
+  }
+
+  private timestampToIso(value: unknown): string {
+    if (value instanceof Timestamp) {
+      return value.toDate().toISOString();
+    }
+    if (typeof value === 'string') {
+      return value;
+    }
+    return new Date().toISOString();
+  }
+}

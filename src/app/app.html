@@ -1,0 +1,320 @@
+<div class="min-h-[100dvh] w-full flex flex-col bg-[#FBF9F5] text-[#0F1D36]">
+  <!-- Strict 3-Zone One-Row Top Bar Contract (no-print) -->
+  <header class="no-print sticky top-0 z-30 border-b border-[#E5E0D5] bg-[#FBF9F5]/95 backdrop-blur-xs">
+    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:gap-5 sm:px-6 sm:py-3.5 lg:gap-8">
+      <!-- Zone 1: Clean Brand Lockup (Circular Road + § Emblem + Wordmark) -->
+      <a
+        routerLink="/"
+        (click)="closeMobileMenu()"
+        class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
+      >
+        <img
+          src="/brand/logo-mark.svg"
+          alt="Logo zadrzanyvodicak.sk"
+          width="34"
+          height="34"
+          class="h-8 w-8 sm:h-8.5 sm:w-8.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+        />
+        <span class="font-serif-editorial text-lg sm:text-xl font-bold tracking-tight text-[#0F1D36]">
+          zadrzanyvodicak<span class="text-[#B45309]">.sk</span>
+        </span>
+      </a>
+
+      <!-- Zone 2: 5 concise single-line text navigation links -->
+      <nav aria-label="Hlavná navigácia" class="hidden md:flex items-center gap-4 lg:gap-6 text-[13px] lg:text-sm font-medium text-slate-700">
+        <a
+          routerLink="/kalkulacka"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Kalkulačka
+        </a>
+        <a
+          routerLink="/dokumenty"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Dokumenty
+        </a>
+        <a
+          routerLink="/odbornici"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Odborníci
+        </a>
+        <a
+          routerLink="/sluzby"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Služby
+        </a>
+        <a
+          routerLink="/druhy-start"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Druhý štart
+        </a>
+      </nav>
+
+      <!-- Zone 3: 1 primary action -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          routerLink="/moj-pripad"
+          (click)="closeMobileMenu()"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1D36] px-3 py-2 sm:px-4 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D] whitespace-nowrap shrink-0"
+        >
+          <mat-icon class="text-[16px]">folder_special</mat-icon>
+          <span>Môj prípad</span>
+        </a>
+
+        <button
+          type="button"
+          (click)="toggleMobileMenu()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-label="Otvoriť mobilné menu"
+          class="inline-flex items-center justify-center rounded-lg border border-[#E5E0D5] bg-white p-2 text-[#0F1D36] md:hidden"
+        >
+          <mat-icon class="text-[20px]">{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    @if (mobileMenuOpen()) {
+      <div class="max-h-[calc(100dvh-3.75rem)] overflow-y-auto border-t border-[#E5E0D5] bg-white px-4 py-4 sm:px-6 md:hidden">
+        <div class="flex flex-col divide-y divide-[#E5E0D5]/60 text-sm font-medium text-[#0F1D36]">
+          <a routerLink="/kalkulacka" (click)="closeMobileMenu()" class="py-2.5">Kalkulačka</a>
+          <a routerLink="/dokumenty" (click)="closeMobileMenu()" class="py-2.5">Dokumenty</a>
+          <a routerLink="/odbornici" (click)="closeMobileMenu()" class="py-2.5">Odborníci</a>
+          <a routerLink="/sluzby" (click)="closeMobileMenu()" class="py-2.5">Služby</a>
+          <a routerLink="/druhy-start" (click)="closeMobileMenu()" class="py-2.5">Druhý štart</a>
+          <a routerLink="/moj-pripad" (click)="closeMobileMenu()" class="py-2.5 font-semibold text-[#B45309]">
+            Môj prípad
+          </a>
+        </div>
+
+        @if (!pwa.isStandalone()) {
+          <div class="mt-4 border-t border-[#E5E0D5] pt-4">
+            <button
+              type="button"
+              (click)="triggerPwaInstall()"
+              class="flex w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/20 bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
+            >
+              <mat-icon class="text-[17px] text-[#B45309]">install_mobile</mat-icon>
+              <span>Nainštalovať aplikáciu na plochu</span>
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </header>
+
+  <!-- Offline Status Indicator Strip (no-print) -->
+  @if (!pwa.isOnline()) {
+    <div
+      role="status"
+      aria-live="polite"
+      class="no-print border-b border-amber-300/60 bg-amber-50 px-4 py-2 sm:px-6 text-[#92400E]"
+    >
+      <div class="mx-auto flex max-w-[1200px] items-center gap-2 text-xs font-medium">
+        <mat-icon class="text-[16px] shrink-0">cloud_off</mat-icon>
+        <span>
+          Ste offline. Uložený postup v module Môj prípad zostáva dostupný lokálne a zosynchronizuje sa po obnovení pripojenia.
+        </span>
+      </div>
+    </div>
+  }
+
+  <!-- Toast Feedback Banner (no-print) -->
+  @if (caseState.notificationMessage()) {
+    <div class="no-print border-b border-[#E5E0D5] bg-[#0F1D36] px-4 py-2.5 sm:px-6 text-white">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <mat-icon class="text-[16px] text-amber-400 shrink-0">check_circle</mat-icon>
+          <span class="break-words">{{ caseState.notificationMessage() }}</span>
+        </div>
+        <button
+          type="button"
+          (click)="caseState.dismissNotification()"
+          class="text-stone-300 hover:text-white shrink-0"
+        >
+          Zavrieť
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Global Branded Loading Overlay -->
+  @if (loadingState.isGlobalLoading()) {
+    <app-loading-spinner variant="overlay" [label]="loadingState.activeLabel()" />
+  }
+
+  <!-- Main Content (Full 100dvh responsive container) -->
+  <main class="flex-1 flex flex-col w-full min-w-0">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Quiet Editorial Legal Footer (no-print) -->
+  <footer class="no-print border-t border-[#E5E0D5] bg-white py-8 sm:py-10 text-xs text-slate-600 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="inline-flex items-center gap-2.5">
+            <img
+              src="/brand/logo-mark.svg"
+              alt="Logo zadrzanyvodicak.sk"
+              width="32"
+              height="32"
+              class="h-8 w-8 rounded-full shrink-0"
+            />
+            <span class="font-serif-editorial text-lg font-bold text-[#0F1D36]">
+              zadrzanyvodicak<span class="text-[#B45309]">.sk</span>
+            </span>
+          </div>
+          <p class="mt-2.5 max-w-sm leading-relaxed text-slate-600">
+            Nezávislá slovenská digitálna platforma na riešenie problémov vodičov po zadržaní vodičského preukazu. Portál nie je prepojený s Policajným zborom SR ani Ministerstvom vnútra SR.
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            @if (!pwa.isStandalone()) {
+              <button
+                type="button"
+                (click)="triggerPwaInstall()"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-1.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
+              >
+                <mat-icon class="text-[15px] text-[#B45309]">install_mobile</mat-icon>
+                <span>Nainštalovať aplikáciu (PWA)</span>
+              </button>
+            } @else {
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#166534]">
+                <mat-icon class="text-[15px]">verified</mat-icon>
+                <span>Nainštalované ako aplikácia</span>
+              </span>
+            }
+
+            <a
+              routerLink="/druhy-start"
+              fragment="banery"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B45309] hover:text-[#92400E] hover:underline underline-offset-4"
+            >
+              <mat-icon class="text-[15px]">collections</mat-icon>
+              <span>Logo a banery na stiahnutie</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <div class="font-semibold text-[#0F1D36]">Sekcie portálu</div>
+          <ul class="mt-2.5 space-y-1.5">
+            <li><a routerLink="/kalkulacka" class="hover:text-[#0F1D36]">Kalkulačka vrátenia vodičáku</a></li>
+            <li><a routerLink="/alkohol-kalkulacka" class="hover:text-[#0F1D36]">Kalkulačka zostatkového alkoholu</a></li>
+            <li><a routerLink="/dokumenty" class="hover:text-[#0F1D36]">Generátor žiadostí a odvolaní (9–19 €)</a></li>
+            <li><a routerLink="/odbornici" class="hover:text-[#0F1D36]">Katalóg odborníkov & Advokátsky matching</a></li>
+            <li><a routerLink="/sluzby" class="hover:text-[#0F1D36]">Kompletný servis (49–99 €)</a></li>
+            <li><a routerLink="/poradna" class="hover:text-[#0F1D36]">SEO poradňa a sprievodcovia</a></li>
+            <li><a routerLink="/riesenia" class="hover:text-[#0F1D36]">Alkohol testery & náhradná doprava (P2)</a></li>
+            <li><a routerLink="/druhy-start" class="hover:text-[#0F1D36]">Projekt Druhý štart za volantom</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <div class="font-semibold text-[#0F1D36]">Právne vymedzenie a ochrana súkromia</div>
+          <p class="mt-2.5 leading-relaxed text-slate-500">
+            Výpočty kalkulačky a všeobecné administratívne vzory majú informatívny charakter podľa zákona č. 8/2009 Z. z., zákona č. 372/1990 Zb. a zákona č. 300/2005 Z. z. (Trestný zákon). Individuálne právne služby poskytujú výlučne zapojení advokáti zapísaní v Slovenskej advokátskej komore. Údaje v module Môj prípad sú uložené lokálne alebo po prihlásení cez Google bezpečne synchronizované v databáze Firebase Firestore.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col justify-between gap-2 border-t border-[#E5E0D5] pt-6 text-[11px] text-slate-500 sm:flex-row">
+        <span>© 2026 zadrzanyvodicak.sk · Všetky práva vyhradené</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <span>Legislatívny rámec SR (2026) · Nezávislý portál pre vodičov</span>
+          <span aria-hidden="true">·</span>
+          <a routerLink="/admin" class="text-slate-500 hover:text-[#0F1D36] underline-offset-4 hover:underline">
+            Správa dopytov (Admin)
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- iOS Safari / Manual PWA Install Guide Modal (no-print) -->
+  @if (pwa.showIosGuide()) {
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pwa-install-guide-title"
+      class="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F1D36]/55 backdrop-blur-xs p-4"
+      (click)="pwa.closeIosGuide()"
+      (keydown.escape)="pwa.closeIosGuide()"
+      tabindex="-1"
+    >
+      <div
+        class="w-full max-w-md rounded-2xl border border-[#E5E0D5] bg-white p-6 shadow-xl"
+        (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()"
+        tabindex="0"
+      >
+        <div class="flex items-start justify-between gap-3 border-b border-[#E5E0D5] pb-4">
+          <div class="flex items-center gap-3">
+            <img
+              src="/apple-touch-icon.png"
+              alt="Ikona aplikácie Vodičák SK"
+              width="48"
+              height="48"
+              class="h-12 w-12 rounded-xl border border-[#E5E0D5] shrink-0"
+            />
+            <div>
+              <h2 id="pwa-install-guide-title" class="font-serif-editorial text-lg font-semibold text-[#0F1D36]">
+                Pridať Vodičák SK na plochu
+              </h2>
+              <p class="text-xs text-slate-500">zadrzanyvodicak.sk · Rýchly prístup aj offline</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="pwa.closeIosGuide()"
+            aria-label="Zavrieť návod na inštaláciu"
+            class="rounded-lg p-1 text-slate-400 hover:bg-stone-100 hover:text-[#0F1D36]"
+          >
+            <mat-icon class="text-[20px]">close</mat-icon>
+          </button>
+        </div>
+
+        <ol class="mt-4 space-y-3 text-xs leading-relaxed text-slate-700">
+          <li class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F1D36] font-mono-tabular text-[11px] font-semibold text-white">1</span>
+            <span>
+              V prehliadači <strong>Safari (iOS)</strong> klepnite na ikonu <strong>Zdieľať</strong> v dolnej lište (alebo v <strong>Chrome / Edge</strong> otvorte menu prehliadača vpravo hore).
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0F1D36] font-mono-tabular text-[11px] font-semibold text-white">2</span>
+            <span>
+              Vyberte možnosť <strong>„Pridať na plochu“</strong> (alebo <strong>„Inštalovať aplikáciu“</strong>).
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#B45309] font-mono-tabular text-[11px] font-semibold text-white">3</span>
+            <span>
+              Potvrďte tlačidlom <strong>Pridať</strong>. Ikona <strong>Vodičák SK</strong> sa zobrazí priamo na vašej obrazovke pre okamžitý prístup ku kalkulačke a prípadu.
+            </span>
+          </li>
+        </ol>
+
+        <div class="mt-5 flex justify-end border-t border-[#E5E0D5] pt-4">
+          <button
+            type="button"
+            (click)="pwa.closeIosGuide()"
+            class="rounded-lg bg-[#0F1D36] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D]"
+          >
+            Rozumiem
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

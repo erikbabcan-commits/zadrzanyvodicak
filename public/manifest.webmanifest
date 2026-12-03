@@ -1,0 +1,63 @@
+{
+  "id": "/",
+  "name": "zadrzanyvodicak.sk — Sprievodca vodiča",
+  "short_name": "Vodičák SK",
+  "description": "Nezávislá slovenská digitálna platforma pre vodičov po zadržaní vodičského preukazu: kalkulačka lehôt (§ 70, § 71, § 289 TZ), generátor žiadostí do PDF, advokáti a Môj prípad.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "sk",
+  "dir": "ltr",
+  "theme_color": "#0F1D36",
+  "background_color": "#FBF9F5",
+  "categories": ["utilities", "lifestyle", "navigation"],
+  "icons": [
+    {
+      "src": "/icons/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kalkulačka lehôt",
+      "short_name": "Kalkulačka",
+      "description": "Výpočet lehôt a pokút podľa § 70, § 71 a § 289 TZ",
+      "url": "/kalkulacka",
+      "icons": [
+        {
+          "src": "/icons/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Môj prípad",
+      "short_name": "Môj prípad",
+      "description": "Osobná časová os, úlohy a uložené dokumenty",
+      "url": "/moj-pripad",
+      "icons": [
+        {
+          "src": "/icons/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

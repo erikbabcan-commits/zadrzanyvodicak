@@ -1,0 +1,429 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Global Primitives & Identity Helpers
+    // -----------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'erikbabcan@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    // -----------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap: called on both create & update)
+    // -----------------------------------------------------------------------
+    function isValidUserCase(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'email',
+        'displayName',
+        'role',
+        'activeInput',
+        'lastResult',
+        'timeline',
+        'reminders',
+        'secondStartChecklistDoneIds',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'email',
+        'displayName',
+        'role',
+        'activeInput',
+        'lastResult',
+        'timeline',
+        'reminders',
+        'secondStartChecklistDoneIds',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && isNonEmptyString(data.email, 200)
+      && isBoundedString(data.displayName, 120)
+      && data.role == 'driver'
+      && data.activeInput is map
+      && data.lastResult is map
+      && data.timeline is list
+      && data.timeline.size() <= 15
+      && (data.timeline.size() == 0 || data.timeline[0] is map)
+      && data.reminders is list
+      && data.reminders.size() <= 50
+      && (data.reminders.size() == 0 || data.reminders[0] is map)
+      && data.secondStartChecklistDoneIds is list
+      && data.secondStartChecklistDoneIds.size() <= 10
+      && (data.secondStartChecklistDoneIds.size() == 0 || data.secondStartChecklistDoneIds[0] is string)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedDocument(data, userId, docId) {
+      return data.keys().hasAll([
+        'id',
+        'uid',
+        'templateId',
+        'title',
+        'priceEur',
+        'requiresLawyerReview',
+        'lawyerReviewRequested',
+        'formValues',
+        'renderedText',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'uid',
+        'templateId',
+        'title',
+        'priceEur',
+        'requiresLawyerReview',
+        'lawyerReviewRequested',
+        'formValues',
+        'renderedText',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.id == docId
+      && isValidId(data.uid)
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && data.templateId in [
+        'return_unpaid_fine_71',
+        'return_after_ban_70',
+        'waiver_half_ban_14',
+        'appeal_retention_decision_70'
+      ]
+      && isNonEmptyString(data.title, 200)
+      && data.priceEur is number
+      && data.priceEur >= 0
+      && data.priceEur <= 500
+      && data.requiresLawyerReview is bool
+      && data.lawyerReviewRequested is bool
+      && data.formValues is map
+      && isNonEmptyString(data.renderedText, 15000)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPartnerInquiry(data, inquiryId) {
+      return data.keys().hasAll([
+        'id',
+        'uid',
+        'specialistId',
+        'specialistName',
+        'category',
+        'region',
+        'caseClassification',
+        'urgency',
+        'clientName',
+        'clientPhone',
+        'clientEmail',
+        'message',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'uid',
+        'specialistId',
+        'specialistName',
+        'category',
+        'region',
+        'caseClassification',
+        'urgency',
+        'clientName',
+        'clientPhone',
+        'clientEmail',
+        'message',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.id == inquiryId
+      && isValidId(data.uid)
+      && isBoundedString(data.specialistId, 64)
+      && isNonEmptyString(data.specialistName, 160)
+      && data.category in ['advokat', 'psycholog', 'lekar', 'autoskola']
+      && isNonEmptyString(data.region, 64)
+      && isNonEmptyString(data.caseClassification, 240)
+      && data.urgency in ['standard', 'urgent_48h', 'criminal_defense']
+      && isNonEmptyString(data.clientName, 120)
+      && isNonEmptyString(data.clientPhone, 40)
+      && isNonEmptyString(data.clientEmail, 160)
+      && isNonEmptyString(data.message, 2000)
+      && data.status in [
+        'Odoslaný kvalifikovaný dopyt',
+        'V riešení',
+        'Priradený partnerovi',
+        'Vybavený'
+      ]
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidServiceOrder(data, orderId) {
+      return data.keys().hasAll([
+        'id',
+        'uid',
+        'packageId',
+        'packageName',
+        'basePriceEur',
+        'addLawyerAppealReview',
+        'totalPriceEur',
+        'clientName',
+        'clientPhone',
+        'clientEmail',
+        'region',
+        'caseSummary',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'uid',
+        'packageId',
+        'packageName',
+        'basePriceEur',
+        'addLawyerAppealReview',
+        'totalPriceEur',
+        'clientName',
+        'clientPhone',
+        'clientEmail',
+        'region',
+        'caseSummary',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.id == orderId
+      && isValidId(data.uid)
+      && data.packageId in ['basic_49', 'complete_99']
+      && isNonEmptyString(data.packageName, 120)
+      && data.basePriceEur is number
+      && data.basePriceEur in [49, 99]
+      && data.addLawyerAppealReview is bool
+      && data.totalPriceEur is number
+      && data.totalPriceEur >= 49
+      && data.totalPriceEur <= 250
+      && isNonEmptyString(data.clientName, 120)
+      && isNonEmptyString(data.clientPhone, 40)
+      && isNonEmptyString(data.clientEmail, 160)
+      && isNonEmptyString(data.region, 64)
+      && isBoundedString(data.caseSummary, 2000)
+      && data.status in [
+        'Evidovaná objednávka',
+        'V riešení',
+        'Čaká na podklady',
+        'Dokončená'
+      ]
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection: /admins/{adminUid} (Read-only for self check, managed externally)
+    // -----------------------------------------------------------------------
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection: /users/{userId} (PII & Private Case State)
+    // -----------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserCase(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserCase(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'email',
+          'displayName',
+          'activeInput',
+          'lastResult',
+          'timeline',
+          'reminders',
+          'secondStartChecklistDoneIds',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Subcollection: /users/{userId}/documents/{docId} (Master Gate + PII Isolation)
+      match /documents/{docId} {
+        allow get: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidSavedDocument(incoming(), userId, docId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidSavedDocument(incoming(), userId, docId)
+          && incoming().id == existing().id
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'templateId',
+            'title',
+            'priceEur',
+            'requiresLawyerReview',
+            'lawyerReviewRequested',
+            'formValues',
+            'renderedText',
+            'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection: /inquiries/{inquiryId} (Partner & Lawyer Matching Leads)
+    // -----------------------------------------------------------------------
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && (existing().uid == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.uid == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && isValidPartnerInquiry(incoming(), inquiryId)
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'Odoslaný kvalifikovaný dopyt'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(inquiryId)
+        && isVerifiedUser()
+        && isValidPartnerInquiry(incoming(), inquiryId)
+        && incoming().id == existing().id
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // -----------------------------------------------------------------------
+    // Collection: /serviceOrders/{orderId} (Kompletný servis 49–99 € Orders)
+    // -----------------------------------------------------------------------
+    match /serviceOrders/{orderId} {
+      allow get: if isValidId(orderId)
+        && isVerifiedUser()
+        && (existing().uid == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.uid == request.auth.uid || isBootstrappedAdmin());
+
+      allow create: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidServiceOrder(incoming(), orderId)
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'Evidovaná objednávka'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidServiceOrder(incoming(), orderId)
+        && incoming().id == existing().id
+        && incoming().uid == existing().uid
+        && incoming().packageId == existing().packageId
+        && incoming().basePriceEur == existing().basePriceEur
+        && incoming().totalPriceEur == existing().totalPriceEur
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+  }
+}

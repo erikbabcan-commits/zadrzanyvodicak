@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "UserCase": {
+      "title": "UserCase",
+      "description": "Súkromný profil používateľa a jeho aktívny prípad zadržaného vodičského preukazu vrátane časovej osi a pripomienok.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID vlastníka prípadu."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Overený e-mail vlastníka účtu."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Zobrazované meno používateľa."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["driver"],
+          "description": "Rola používateľa (nemôže byť povýšená klientom)."
+        },
+        "activeInput": {
+          "type": "object",
+          "description": "Vstupné parametre kalkulačky prípadu."
+        },
+        "lastResult": {
+          "type": "object",
+          "description": "Vypočítaná kvalifikácia, lehoty a náklady."
+        },
+        "timeline": {
+          "type": "array",
+          "description": "Kroky časovej osi prípadu (max 15 položiek)."
+        },
+        "reminders": {
+          "type": "array",
+          "description": "Vlastné pripomienky používateľa (max 50 položiek)."
+        },
+        "secondStartChecklistDoneIds": {
+          "type": "array",
+          "description": "Splnené položky checklistu Druhý štart (max 10 položiek)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Serverový čas vytvorenia záznamu."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Serverový čas poslednej aktualizácie."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "activeInput",
+        "lastResult",
+        "timeline",
+        "reminders",
+        "secondStartChecklistDoneIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedLegalDocument": {
+      "title": "SavedLegalDocument",
+      "description": "Súkromný vygenerovaný právny alebo administratívny dokument používateľa uložený v podkolekcii.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "templateId": {
+          "type": "string",
+          "enum": [
+            "return_unpaid_fine_71",
+            "return_after_ban_70",
+            "waiver_half_ban_14",
+            "appeal_retention_decision_70"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "priceEur": {
+          "type": "number"
+        },
+        "requiresLawyerReview": {
+          "type": "boolean"
+        },
+        "lawyerReviewRequested": {
+          "type": "boolean"
+        },
+        "formValues": {
+          "type": "object"
+        },
+        "renderedText": {
+          "type": "string",
+          "maxLength": 15000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "templateId",
+        "title",
+        "priceEur",
+        "requiresLawyerReview",
+        "lawyerReviewRequested",
+        "formValues",
+        "renderedText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PartnerInquiry": {
+      "title": "PartnerInquiry",
+      "description": "Kvalifikovaný dopyt na dopravného advokáta alebo odborníka z katalógu.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "specialistId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "specialistName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["advokat", "psycholog", "lekar", "autoskola"]
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "caseClassification": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["standard", "urgent_48h", "criminal_defense"]
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "clientEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Odoslaný kvalifikovaný dopyt",
+            "V riešení",
+            "Priradený partnerovi",
+            "Vybavený"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "specialistId",
+        "specialistName",
+        "category",
+        "region",
+        "caseClassification",
+        "urgency",
+        "clientName",
+        "clientPhone",
+        "clientEmail",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServicePackageOrder": {
+      "title": "ServicePackageOrder",
+      "description": "Objednávka balíka Kompletný servis (49 € alebo 99 €).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "packageId": {
+          "type": "string",
+          "enum": ["basic_49", "complete_99"]
+        },
+        "packageName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "basePriceEur": {
+          "type": "number"
+        },
+        "addLawyerAppealReview": {
+          "type": "boolean"
+        },
+        "totalPriceEur": {
+          "type": "number"
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "clientEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "caseSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Evidovaná objednávka",
+            "V riešení",
+            "Čaká na podklady",
+            "Dokončená"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "packageId",
+        "packageName",
+        "basePriceEur",
+        "addLawyerAppealReview",
+        "totalPriceEur",
+        "clientName",
+        "clientPhone",
+        "clientEmail",
+        "region",
+        "caseSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserCase" },
+      "description": "Súkromný profil používateľa a jeho aktívny prípad s časovou osou a pripomienkami."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SavedLegalDocument" },
+      "description": "Izolovaná podkolekcia vygenerovaných právnych podaní patriacich výlučne vlastníkovi."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/PartnerInquiry" },
+      "description": "Kvalifikované dopyty na odborníkov a advokátov z Advokátskeho matchingu."
+    },
+    "/serviceOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ServicePackageOrder" },
+      "description": "Objednávky balíkov Kompletného servisu (49 € a 99 €)."
+    }
+  }
+}

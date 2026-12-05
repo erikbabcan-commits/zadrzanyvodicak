@@ -121,7 +121,7 @@ import {
               (click)="fillSampleSlovakData()"
               class="text-xs font-semibold text-[#B45309] hover:text-[#92400E]"
             >
-              Predvyplniť vzor
+              Vyplniť fiktívne ukážkové údaje
             </button>
           </div>
 
@@ -292,6 +292,20 @@ import {
               />
             </div>
 
+            <section class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4" aria-labelledby="submission-check">
+              <h3 id="submission-check" class="text-base font-semibold text-[#0F1D36]">Kontrola podania</h3>
+              <p class="mt-1 text-sm text-slate-700">Formálna kontrola nenahrádza právne posúdenie. Overte všetky tvrdenia, prílohy aj lehoty podľa svojho prípadu.</p>
+              @if (validationIssues().length) {
+                <ul class="mt-3 list-disc pl-5 text-sm text-[#991B1B]">
+                  @for (issue of validationIssues(); track issue.id) { <li><button type="button" (click)="focusIssue(issue.id)" class="text-left underline">{{ issue.message }}</button></li> }
+                </ul>
+              } @else { <p class="mt-3 text-sm text-[#166534]">Povinné údaje sú vyplnené.</p> }
+              <p class="mt-3 text-sm font-semibold text-[#0F1D36]">Odporúčané prílohy na overenie:</p>
+              <ul class="mt-1 list-disc pl-5 text-sm text-slate-700">@for (att of activeTemplate().attachmentsRequired; track att) { <li>{{ att }}</li> }</ul>
+              <label class="mt-3 flex items-start gap-2 text-sm text-slate-700"><input id="truth-review" type="checkbox" [checked]="reviewedTruth()" (change)="reviewedTruth.set(!reviewedTruth())" /> <span>Skontroloval(a) som pravdivosť textu a prílohy podľa svojho prípadu.</span></label>
+              @if (validationAttempted() && !reviewedTruth()) { <p role="alert" class="mt-2 text-sm text-[#991B1B]">Pred exportom alebo odoslaním potvrďte kontrolu textu.</p> }
+            </section>
+
             <!-- Summary Price & Actions -->
             <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3.5">
               <div class="flex items-center justify-between text-xs">
@@ -316,14 +330,12 @@ import {
                 class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[20px]">save</mat-icon>
-                <span>
-                  {{
-                    includeLawyerReview()
-                      ? 'Uložiť dokument a odoslať na kontrolu advokátovi'
-                      : 'Uložiť dokument do Môj prípad'
-                  }}
-                </span>
+                <span>Uložiť skontrolované podanie</span>
               </button>
+              <button type="button" (click)="saveDraft()" class="rounded-lg border border-[#0F1D36] px-4 py-2.5 text-sm font-semibold text-[#0F1D36]">Uložiť neúplný koncept bez odoslania</button>
+              @if (includeLawyerReview()) {
+                <button type="button" (click)="requestReview()" class="rounded-lg border border-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#B45309]">Uložiť a výslovne požiadať o kontrolu</button>
+              }
 
               <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <button
@@ -448,6 +460,9 @@ export class DocumentsPage {
   );
   readonly includeLawyerReview = signal<boolean>(false);
   readonly copied = signal<boolean>(false);
+  readonly reviewedTruth = signal(false);
+  readonly validationAttempted = signal(false);
+  private editing: SavedDocument | null = null;
 
   readonly activeTemplate = computed<DocumentTemplateMeta>(() => {
     const found = this.templates.find((t) => t.id === this.selectedTemplateId());
@@ -459,55 +474,66 @@ export class DocumentsPage {
   );
 
   readonly docForm = new FormGroup({
-    fullName: new FormControl('Ing. Jozef Novák', {
+    fullName: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    birthDate: new FormControl('14.05.1986', {
+    birthDate: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    address: new FormControl('Bajkalská 24, 821 08 Bratislava', {
+    address: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    phone: new FormControl('+421 905 412 890', { nonNullable: true }),
-    email: new FormControl('jozef.novak@example.sk', { nonNullable: true }),
-    authorityName: new FormControl(
-      `Okresné riaditeľstvo PZ — Okresný dopravný inšpektorát (${this.caseState.activeInput().region})`,
-      { nonNullable: true, validators: [Validators.required] }
-    ),
-    authorityAddress: new FormControl('Oddelenie správneho konania, Slovenská republika', {
+    phone: new FormControl('', { nonNullable: true }),
+    email: new FormControl('', { nonNullable: true }),
+    authorityName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    authorityAddress: new FormControl('', {
       nonNullable: true,
     }),
-    caseNumber: new FormControl('ORPZ-ODI-2026/014820', {
+    caseNumber: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    retentionDate: new FormControl(this.caseState.activeInput().retentionDate, {
+    retentionDate: new FormControl(this.caseState.hasConfirmedCalculation() ? this.caseState.activeInput().retentionDate : '', {
       nonNullable: true,
     }),
-    licenseNumber: new FormControl('EA 648912', { nonNullable: true }),
+    licenseNumber: new FormControl('', { nonNullable: true }),
     reasonSummary: new FormControl(this.caseState.lastResult().classificationTitle, {
       nonNullable: true,
     }),
-    customArguments: new FormControl(
-      this.getDefaultArgumentsForTemplate(this.caseState.preselectedTemplateId()),
-      { nonNullable: true, validators: [Validators.required] }
-    ),
-    placeAndDate: new FormControl(
-      `V Bratislave dňa ${new Date().toLocaleDateString('sk-SK')}`,
-      { nonNullable: true }
-    ),
+    customArguments: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    placeAndDate: new FormControl('', { nonNullable: true }),
   });
 
   readonly formSignal = signal(this.docForm.getRawValue());
+  readonly validationIssues = computed(() => {
+    const f = this.formSignal();
+    const issues: { id: string; message: string }[] = [];
+    const required = [
+      ['full-name', f.fullName, 'Doplňte meno a priezvisko.'],
+      ['address', f.address, 'Doplňte adresu trvalého pobytu.'],
+      ['authority-name', f.authorityName, 'Doplňte príslušný orgán podľa rozhodnutia.'],
+      ['case-number', f.caseNumber, 'Doplňte číslo konania alebo potvrdenia.'],
+      ['custom-args', f.customArguments, 'Opíšte pravdivé okolnosti svojho prípadu.'],
+    ];
+    for (const [id, value, message] of required) if (!value.trim()) issues.push({ id, message });
+    const match = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(f.birthDate.trim());
+    const date = match ? new Date(Date.UTC(Number(match[3]), Number(match[2]) - 1, Number(match[1]))) : null;
+    if (!match || !date || date.getUTCFullYear() !== Number(match[3]) || date.getUTCMonth() !== Number(match[2]) - 1 || date.getUTCDate() !== Number(match[1])) {
+      issues.unshift({ id: 'birth-date', message: 'Zadajte platný dátum narodenia vo formáte DD.MM.RRRR.' });
+    }
+    if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) issues.push({ id: 'email', message: 'Skontrolujte formát e-mailu.' });
+    return issues;
+  });
 
   constructor() {
     const editing = this.caseState.editingDocument();
     if (editing) {
+      this.editing = editing;
       this.selectedTemplateId.set(editing.templateId);
-      this.includeLawyerReview.set(editing.lawyerReviewRequested);
+      this.includeLawyerReview.set(false);
       this.docForm.patchValue(editing.formValues);
       this.syncFormSignal();
       this.caseState.editingDocument.set(null);
@@ -521,9 +547,7 @@ export class DocumentsPage {
     if (tplId === 'return_unpaid_fine_71') {
       return `Dňa ${f.retentionDate} mi bol hliadkou Policajného zboru pri cestnej kontrole zadržaný vodičský preukaz č. ${f.licenseNumber} podľa § 71 ods. 1 zákona č. 8/2009 Z. z. o cestnej premávke, o čom mi bolo vydané potvrdenie o zadržaní vodičského preukazu č. ${f.caseNumber}.
 
-Vodičský preukaz mi bol zadržaný výlučne z dôvodu, že som pri prejednaní priestupku v blokovom konaní bol ochotný pokutu zaplatiť, avšak nemohol som tak urobiť priamo na mieste kontroly.
-
-Týmto čestne oznamujem a dokladujem, že uloženú blokovú pokutu som v zákonnej 15-dňovej lehote riadne a v plnej výške uhradil.
+Okolnosti zadržania a úhrady pokuty uvádzam v odôvodnení nižšie.
 
 ${f.customArguments}
 
@@ -533,31 +557,31 @@ Vzhľadom na vyššie uvedené žiadam príslušný dopravný inšpektorát, aby
     if (tplId === 'return_after_ban_70') {
       return `Rozhodnutím / trestným rozkazom sp. zn. ${f.caseNumber} zo dňa ${f.retentionDate} mi bol zadržaný vodičský preukaz č. ${f.licenseNumber} a uložený zákaz činnosti viesť motorové vozidlá.
 
-Týmto žiadam o vrátenie zadržaného vodičského preukazu podľa § 70 ods. 7 zákona č. 8/2009 Z. z. o cestnej premávke, nakoľko doba zákazu činnosti riadne uplynula (resp. bolo právoplatne rozhodnuté o upustení od výkonu zvyšku zákazu činnosti) a splnil som všetky zákonom stanovené podmienky na vrátenie vodičského oprávnenia.
+Týmto žiadam o vrátenie zadržaného vodičského preukazu. Relevantné okolnosti a splnenie podmienok uvádzam nižšie.
 
 ${f.customArguments}
 
-Súčasne predkladám požadované doklady o preskúmaní zdravotnej spôsobilosti, psychickej spôsobilosti a absolvovaní odborného poradenstva u dopravného psychológa. Na základe uvedených skutočností žiadam o vydanie vodičského preukazu.`;
+Žiadam o posúdenie mojej žiadosti.`;
     }
 
     if (tplId === 'waiver_half_ban_14') {
       return `Rozhodnutím sp. zn. ${f.caseNumber} mi bola uložená sankcia / trest zákazu činnosti viesť motorové vozidlá v súvislosti s konaním vedeným od dňa ${f.retentionDate}.
 
-Ku dňu podania tejto žiadosti som už vykonal viac ako polovicu uloženej doby zákazu činnosti viesť motorové vozidlá. Počas celej doby výkonu zákazu činnosti som viedol riadny život, nedopustil som sa žiadneho priestupku ani iného protiprávneho konania a uloženú peňažnú sankciu som riadne uhradil.
+Okolnosti výkonu zákazu a dôvody žiadosti uvádzam v odôvodnení nižšie.
 
 ${f.customArguments}
 
-Na základe uvedených skutočností a v súlade s § 14 ods. 3 zákona č. 372/1990 Zb. o priestupkoch (resp. § 69 Trestného zákona) žiadam príslušný orgán, aby upustil od výkonu zvyšku zákazu činnosti viesť motorové vozidlá, nakoľko spôsob môjho života preukazuje, že ďalší výkon tejto sankcie už nie je potrebný.`;
+Na základe uvedených skutočností žiadam príslušný orgán o posúdenie možnosti upustiť od výkonu zvyšku zákazu činnosti viesť motorové vozidlá.`;
     }
 
     // appeal_retention_decision_70
     return `Dňa ${f.retentionDate} bolo vydané rozhodnutie o zadržaní môjho vodičského preukazu č. ${f.licenseNumber} pod č. k. ${f.caseNumber} podľa § 70 zákona č. 8/2009 Z. z. o cestnej premávke.
 
-Proti predmetnému rozhodnutiu týmto v zákonnej 15-dňovej lehote podávam
+Proti predmetnému rozhodnutiu týmto podávam
 
 O D V O L A N I E
 
-v celom jeho rozsahu, nakoľko mám za to, že v danom prípade nie sú splnené kumulatívne zákonné podmienky na zadržiavanie vodičského preukazu a správny orgán nedostatočne zistil skutočný stav veci.
+v rozsahu a z dôvodov uvedených v odôvodnení nižšie.
 
 Odôvodnenie odvolania:
 ${f.customArguments}
@@ -568,13 +592,8 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
   selectTemplate(id: DocumentTemplateId): void {
     this.selectedTemplateId.set(id);
     this.caseState.preselectedTemplateId.set(id);
-    const tpl = this.templates.find((t) => t.id === id);
-    if (tpl?.requiresLawyerWarning) {
-      this.includeLawyerReview.set(true);
-    }
-    this.docForm.patchValue({
-      customArguments: this.getDefaultArgumentsForTemplate(id),
-    });
+    this.includeLawyerReview.set(false);
+    this.reviewedTruth.set(false);
     this.syncFormSignal();
   }
 
@@ -583,7 +602,9 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
   }
 
   syncFormSignal(): void {
-    this.formSignal.set(this.docForm.getRawValue());
+    const values = this.docForm.getRawValue();
+    if (JSON.stringify(values) !== JSON.stringify(this.formSignal())) this.reviewedTruth.set(false);
+    this.formSignal.set(values);
   }
 
   fillSampleSlovakData(): void {
@@ -603,54 +624,75 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
     this.caseState.showNotification('Vzorové údaje boli doplnené do formulára.');
   }
 
-  saveDocumentToCase(): void {
+  focusIssue(id: string): void {
+    if (this.isBrowser) document.getElementById(id)?.focus();
+  }
+
+  private checkSubmission(): boolean {
     this.syncFormSignal();
+    this.validationAttempted.set(true);
+    const issue = this.validationIssues()[0];
+    if (issue) { this.focusIssue(issue.id); return false; }
+    if (!this.reviewedTruth()) { this.focusIssue('truth-review'); return false; }
+    return true;
+  }
+
+  saveDocumentToCase(): void {
+    if (this.checkSubmission()) this.saveDocument(false, false);
+  }
+
+  saveDraft(): void {
+    this.syncFormSignal();
+    this.validationAttempted.set(true);
+    this.saveDocument(true, false);
+  }
+
+  requestReview(): void {
+    if (!this.checkSubmission()) return;
+    if (!this.formSignal().phone.trim() && !this.formSignal().email.trim()) {
+      this.caseState.showNotification('Pre žiadosť o kontrolu doplňte telefón alebo e-mail.');
+      this.focusIssue('phone');
+      return;
+    }
+    this.saveDocument(false, true);
+  }
+
+  private saveDocument(draft: boolean, requestReview: boolean): void {
     const tpl = this.activeTemplate();
     const saved: SavedDocument = {
-      id: 'doc-' + Date.now(),
+      id: this.editing?.id ?? 'doc-' + Date.now(),
       templateId: tpl.id,
-      title: tpl.title,
-      priceEur: this.totalPriceEur(),
+      title: draft ? `Koncept — ${tpl.title}` : tpl.title,
+      priceEur: tpl.priceEur + (requestReview ? 35 : 0),
       requiresLawyerReview: tpl.requiresLawyerWarning,
-      lawyerReviewRequested: this.includeLawyerReview(),
-      createdAt: new Date().toISOString(),
+      lawyerReviewRequested: requestReview || !!this.editing?.lawyerReviewRequested,
+      createdAt: this.editing?.createdAt ?? new Date().toISOString(),
       formValues: this.formSignal(),
       renderedText: this.renderedDocumentBody(),
     };
     this.caseState.saveGeneratedDocument(saved);
-
-    if (this.includeLawyerReview()) {
-      const matched = this.caseState.findMatchedLawyers(
-        this.caseState.activeInput().region,
-        true
-      )[0];
-      if (matched) {
-        this.caseState.submitPartnerInquiry({
-          specialistId: matched.id,
-          specialistName: matched.name,
-          category: 'advokat',
-          region: this.caseState.activeInput().region,
-          caseClassification: `Kontrola podania: ${tpl.title}`,
-          urgency: 'urgent_48h',
-          clientName: this.formSignal().fullName,
-          clientPhone: this.formSignal().phone,
-          clientEmail: this.formSignal().email,
-          message: `Žiadam o odbornú advokátsku kontrolu vygenerovaného podania (${tpl.title}, spis. zn. ${this.formSignal().caseNumber}).`,
-        });
-      }
+    if (requestReview) {
+      const matched = this.caseState.findMatchedLawyers(this.caseState.activeInput().region, true)[0];
+      if (matched) this.caseState.submitPartnerInquiry({
+        specialistId: matched.id, specialistName: matched.name, category: 'advokat',
+        region: this.caseState.activeInput().region,
+        caseClassification: `Kontrola podania: ${tpl.title}`, urgency: 'urgent_48h',
+        clientName: this.formSignal().fullName, clientPhone: this.formSignal().phone,
+        clientEmail: this.formSignal().email,
+        message: `Žiadam o odbornú advokátsku kontrolu podania (${tpl.title}, spis. zn. ${this.formSignal().caseNumber}).`,
+      });
     }
-
     this.router.navigate(['/moj-pripad']);
   }
 
   printToPdf(): void {
-    if (this.isBrowser) {
+    if (this.isBrowser && this.checkSubmission()) {
       window.print();
     }
   }
 
   copyDocumentText(): void {
-    if (!this.isBrowser) {
+    if (!this.isBrowser || !this.checkSubmission()) {
       return;
     }
     const f = this.formSignal();

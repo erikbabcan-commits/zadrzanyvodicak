@@ -47,9 +47,12 @@ import { RetentionReason } from '../core/legal-data';
                   class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
                 >
                   <mat-icon class="text-[20px] shrink-0">folder_special</mat-icon>
-                  <span>Otvoriť Môj prípad ({{ caseState.timeline().length }} krokov)</span>
+                  <span>Otvoriť Môj prípad</span>
                 </a>
               </div>
+              @if (caseState.hasConfirmedCalculation() && caseState.nextAction(); as next) {
+                <a routerLink="/moj-pripad" fragment="dalsi-krok" class="mt-4 text-sm font-semibold text-[#B45309] underline">Čo mám urobiť teraz? {{ next.title }}</a>
+              }
             </div>
 
             <!-- Right 5 Cols: Quick Situation Selector Card -->
@@ -469,7 +472,7 @@ export class HomePage {
 
   quickStartScenario(reason: RetentionReason, alcoholPermille: number): void {
     const current = this.caseState.activeInput();
-    this.caseState.applyCalculationToCase({
+    this.caseState.calculationDraft.set({
       ...current,
       reason,
       alcoholValue: alcoholPermille,

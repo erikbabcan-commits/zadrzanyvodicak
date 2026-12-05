@@ -760,7 +760,7 @@ export class AlcoholCalculatorPage {
   transferToRetentionCalculator(): void {
     const current = this.caseState.activeInput();
     const val = Math.max(0.1, this.peakPermille());
-    this.caseState.applyCalculationToCase({
+    this.caseState.calculationDraft.set({
       ...current,
       reason: 'alcohol',
       alcoholValue: val,

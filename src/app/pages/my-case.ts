@@ -9,7 +9,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { CaseState } from '../core/case-state';
+import { CaseState, formatCaseDate } from '../core/case-state';
 import { PwaService } from '../core/pwa.service';
 import { SavedDocument } from '../core/legal-data';
 import { LoadingSpinner } from '../shared/loading-spinner';
@@ -274,7 +274,27 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         </div>
       }
 
+      <section id="dalsi-krok" class="rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6" aria-labelledby="next-action-title">
+        <h2 id="next-action-title" class="font-serif-editorial text-2xl font-semibold text-[#0F1D36]">Čo mám urobiť teraz?</h2>
+        @if (!caseState.hasConfirmedCalculation()) {
+          <p class="mt-2 text-sm text-slate-700">Zatiaľ nemáte potvrdený výpočet. Staršie alebo ukážkové údaje môžu byť neaktuálne; skontrolujte ich v kalkulačke a potvrďte svoj prípad.</p>
+          <a routerLink="/kalkulacka" class="mt-3 inline-block font-semibold text-[#B45309] underline">Otvoriť sprievodcu</a>
+        } @else if (caseState.nextAction(); as action) {
+          <p class="mt-3 text-xs font-semibold uppercase text-[#B45309]">{{ action.kind === 'reminder' ? 'Vaša pripomienka' : 'Odporúčaný krok' }}</p>
+          <h3 class="mt-1 text-lg font-semibold text-[#0F1D36]">{{ action.title }}</h3>
+          <p class="mt-1 text-sm text-slate-700">{{ formatDate(action.dueDate) }} · {{ action.kind === 'step' ? 'Orientačný termín, overte ho podľa rozhodnutia úradu.' : 'Vami zadaný termín.' }}</p>
+          <p class="mt-2 text-sm text-slate-600">{{ action.description }}</p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <button type="button" (click)="completeNextAction(action.kind, action.id)" class="rounded-lg bg-[#0F1D36] px-4 py-2 text-sm font-semibold text-white">Označiť za splnené</button>
+            @if (action.actionLink && action.actionLabel) { <a [routerLink]="action.actionLink" class="self-center text-sm font-semibold text-[#B45309] underline">{{ action.actionLabel }}</a> }
+          </div>
+        } @else {
+          <p class="mt-2 text-sm text-slate-700">Všetky zaznamenané kroky a pripomienky sú splnené. Ďalší postup si overte podľa svojho rozhodnutia.</p>
+        }
+      </section>
+
       <!-- Summary Status Strip -->
+      @if (caseState.hasConfirmedCalculation()) {
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="rounded-xl border border-[#E5E0D5] bg-white p-5">
           <div class="text-xs text-slate-500">Aktuálna kvalifikácia prípadu</div>
@@ -321,6 +341,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         </div>
       </div>
 
+      }
       <!-- Main Grid: Left 7 Cols Timeline + Right 5 Cols Reminders, Documents & Orders -->
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <!-- Left 7 Cols: Interactive Timeline -->
@@ -340,7 +361,8 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           </div>
 
           <div class="mt-6 space-y-4">
-            @for (step of caseState.timeline(); track step.id) {
+            @if (!caseState.hasConfirmedCalculation()) { <p class="text-sm text-slate-600">Časovú os zobrazíme po potvrdení výpočtu.</p> }
+            @for (step of (caseState.hasConfirmedCalculation() ? caseState.timeline() : []); track step.id) {
               <div
                 class="rounded-xl border p-5 transition-colors"
                 [class.border-[#166534]/40]="step.status === 'done'"
@@ -369,7 +391,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                     <div>
                       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                         <span class="font-mono-tabular font-semibold text-[#0F1D36]">
-                          Krok 0{{ step.order }} · Termín: {{ step.dueDate }}
+                          Krok 0{{ step.order }} · Orientačný termín: {{ formatDate(step.dueDate) }}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{{ step.legalBasis }}</span>
@@ -462,10 +484,10 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                         class="font-semibold text-[#0F1D36]"
                         [class.line-through]="rem.completed"
                       >
-                        {{ rem.title }}
+                        {{ rem.title }} @if (rem.id === 'rem-init-1') { <span>(ukážková pripomienka)</span> }
                       </div>
                       <div class="font-mono-tabular text-[11px] text-slate-500">
-                        Termín: {{ rem.dueDate }}
+                        Termín: {{ formatDate(rem.dueDate) }}
                         @if (rem.note) {
                           · {{ rem.note }}
                         }
@@ -585,6 +607,11 @@ import { LoadingSpinner } from '../shared/loading-spinner';
   `,
 })
 export class MyCasePage {
+  readonly formatDate = formatCaseDate;
+  completeNextAction(kind: 'step' | 'reminder', id: string): void {
+    if (kind === 'step') this.caseState.toggleTimelineStep(id);
+    else this.caseState.toggleReminder(id);
+  }
   readonly caseState = inject(CaseState);
   readonly pwa = inject(PwaService);
   private readonly router = inject(Router);

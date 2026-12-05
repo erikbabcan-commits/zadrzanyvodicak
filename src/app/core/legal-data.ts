@@ -20,6 +20,7 @@ export type SlovakRegion =
 
 export interface CalculationInput {
   reason: RetentionReason;
+  confirmedCalculation?: boolean;
   alcoholValue: number; // e.g., 0.35 permille or mg/l
   alcoholUnit: AlcoholUnit;
   retentionDate: string; // YYYY-MM-DD

@@ -239,7 +239,7 @@ export class GuideDetailPage {
   launchScenarioInCalculator(): void {
     const a = this.article();
     const current = this.caseState.activeInput();
-    this.caseState.applyCalculationToCase({
+    this.caseState.calculationDraft.set({
       ...current,
       reason: a.recommendedReason,
       alcoholValue: a.recommendedAlcoholPermille ?? current.alcoholValue,

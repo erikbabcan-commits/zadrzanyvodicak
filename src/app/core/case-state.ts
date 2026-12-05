@@ -19,6 +19,37 @@ import { FirebaseService } from './firebase.service';
 
 const STORAGE_KEY = 'zadrzanyvodicak_case_state_v1';
 
+export function validCaseDate(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+}
+
+export function selectNextAction(timeline: TimelineStep[], reminders: CaseReminder[]) {
+  const items = [
+    ...timeline.filter((step) => step.status !== 'done').map((step) => ({
+      kind: 'step' as const, id: step.id, title: step.title, dueDate: step.dueDate,
+      description: step.description, actionLink: step.actionLink, actionLabel: step.actionLabel,
+    })),
+    ...reminders.filter((reminder) => !reminder.completed && reminder.id !== 'rem-init-1').map((reminder) => ({
+      kind: 'reminder' as const, id: reminder.id, title: reminder.title, dueDate: reminder.dueDate,
+      description: reminder.note, actionLink: undefined, actionLabel: undefined,
+    })),
+  ];
+  return items.sort((a, b) => {
+    const left = validCaseDate(a.dueDate);
+    const right = validCaseDate(b.dueDate);
+    return left && right ? left.localeCompare(right) : left ? -1 : right ? 1 : 0;
+  })[0] ?? null;
+}
+
+export function formatCaseDate(value: string): string {
+  const valid = validCaseDate(value);
+  if (!valid) return value || 'Bez dátumu';
+  const [year, month, day] = valid.split('-');
+  return `${day}.${month}.${year}`;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -47,7 +78,12 @@ export class CaseState {
   readonly editingDocument = signal<SavedDocument | null>(null);
   readonly cloudSyncing = signal<boolean>(false);
 
+  readonly calculationDraft = signal<CalculationInput | null>(null);
   readonly activeInput = computed(() => this.state().activeInput);
+  readonly hasConfirmedCalculation = computed(() => this.state().activeInput.confirmedCalculation === true);
+  readonly nextAction = computed(() => this.hasConfirmedCalculation()
+    ? selectNextAction(this.state().timeline, this.state().reminders)
+    : null);
   readonly lastResult = computed(() => this.state().lastResult);
   readonly timeline = computed(() => this.state().timeline);
   readonly reminders = computed(() => this.state().reminders);
@@ -336,7 +372,7 @@ export class CaseState {
     this.preselectedTemplateId.set(result.recommendedDocumentId);
     this.state.update((prev) => ({
       ...prev,
-      activeInput: input,
+      activeInput: { ...input, confirmedCalculation: true },
       lastResult: result,
       timeline: result.generatedTimeline,
       updatedAt: new Date().toISOString(),
@@ -646,15 +682,7 @@ export class CaseState {
       activeInput: this.defaultInput,
       lastResult: initialResult,
       timeline: initialResult.generatedTimeline,
-      reminders: [
-        {
-          id: 'rem-init-1',
-          title: 'Skontrolovať potvrdenie o zadržaní VP a platnosť dočasnej jazdy',
-          dueDate: this.formatDateIso(new Date()),
-          note: 'Overiť spisovú značku a príslušný Okresný dopravný inšpektorát.',
-          completed: false,
-        },
-      ],
+      reminders: [],
       savedDocuments: [],
       inquiries: [],
       serviceOrders: [],

@@ -525,7 +525,7 @@ export class AlcoholCalculatorPage {
     this.seoMeta.updatePageMeta({
       title: 'Kalkulačka odbúravania alkoholu (zostatkový alkohol) — zadrzanyvodicak.sk',
       description:
-        'Bezplatná kalkulačka zostatkového alkoholu s Widmarkovým modelom a grafom odbúravania po hodinách. Overte si orientačný čas návratu na 0,00 ‰ podľa slovenskej legislatívy.',
+        'Modelový odhad odbúravania alkoholu s hodinovým grafom. Model neurčuje bezpečný čas na jazdu ani právnu kvalifikáciu.',
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',

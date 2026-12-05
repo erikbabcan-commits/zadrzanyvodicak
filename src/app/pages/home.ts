@@ -30,7 +30,7 @@ import { RetentionReason } from '../core/legal-data';
                   Zadržali vám vodičský preukaz? Zistite presný zákonný postup od prvého dňa až po návrat za volant.
                 </h1>
                 <p class="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700">
-                  Prevedieme vás lehotami podľa § 70, § 71 a § 289 Trestného zákona, vypočítame orientačné náklady a termín možného skrátenia zákazu po polovici trestu, pripravíme formálne písomné podania a prepojíme vás s overeným dopravným advokátom alebo psychológom.
+                  Zorientujte sa v možných postupoch podľa § 70, § 71 a § 289 Trestného zákona, v príkladoch nákladov a vzoroch podaní. Lehoty, prípadné upustenie od zákazu a povinnosti overte podľa rozhodnutia a s odborníkom.
                 </p>
               </div>
 
@@ -80,7 +80,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Alkohol do 1,00 ‰ (pod 0,48 mg/l)</div>
-                        <div class="text-xs text-slate-600">Priestupok v správnom konaní · § 22 zákona o priestupkoch</div>
+                        <div class="text-xs text-slate-600">Možné správne alebo trestné konanie · závisí od okolností</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -152,7 +152,7 @@ import { RetentionReason } from '../core/legal-data';
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">1/2 zákazu</div>
               <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Žiadosť o upustenie od zvyšku</div>
               <p class="mt-1 text-xs text-slate-600">
-                Po vykonaní polovice trestu a splnení povinností možno požiadať o podmienečné upustenie od zvyšku zákazu činnosti.
+                V niektorých prípadoch možno po vykonaní polovice zákazu požiadať o upustenie od jeho zvyšku. Platia zákonné podmienky a výnimky.
               </p>
             </div>
 

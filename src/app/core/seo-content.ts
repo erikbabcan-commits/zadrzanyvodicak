@@ -64,26 +64,26 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Čo sa deje prvých 15 dní po kontrole',
         paragraphs: [
-          'Policajt vám priamo na mieste odoberie vodičský preukaz a vydá písomné potvrdenie o jeho zadržaní. V prípade alkoholu sa povolenie na ďalšiu dočasnú jazdu neudeľuje — od momentu kontroly nesmiete sadnúť za volant.',
+          'Pri zadržaní preukazu policajt bezodkladne vydá potvrdenie. Ďalšiu jazdu môže povoliť len za zákonných podmienok a v rozsahu uvedenom v potvrdení; pri podozrení na ovplyvnenie alkoholom nejazdite.',
           'Policajt zašle zadržaný preukaz príslušnému orgánu. Pri niektorých dôvodoch zadržania sa rozhodnutie vydáva do 15 dní, zákon však upravuje aj výnimky. Lehota na opravný prostriedok závisí od druhu a doručenia rozhodnutia.',
         ],
       },
       {
         heading: 'Orientačná výška pokuty a dĺžka zákazu činnosti',
         paragraphs: [
-          'V riadnom správnom konaní za vedenie vozidla pod vplyvom alkoholu do 1 promile zákon pripúšťa pokutu od 150 € do 800 € a zákaz činnosti viesť motorové vozidlá až do 3 rokov. V praxi pri prvom priestupku bez dopravnej nehody býva zákaz ukladaný najčastejšie v rozsahu 6 až 18 mesiacov.',
+          'Možná sankcia závisí od presnej skutkovej podstaty, právnej kvalifikácie a rozhodnutia. Samotná hodnota alkoholu neurčuje, či pôjde o priestupok alebo trestný čin; výšku pokuty ani dĺžku zákazu z nej nemožno spoľahlivo vypočítať.',
         ],
         bullets: [
           'Pokuta sa ukladá s prihliadnutím na nameranú hodnotu, doterajšiu kartu vodiča a okolnosti skutku.',
           'Podmienky prípadnej žiadosti o upustenie od zvyšku zákazu závisia od druhu konania a zákonných výnimiek.',
-          'Pri pochybnostiach o priebehu merania je kľúčová 15-dňová lehota na prípadné odvolanie.',
+          'Možnosť opravného prostriedku a jeho lehotu overte podľa poučenia a dátumu doručenia konkrétneho rozhodnutia.',
         ],
       },
       {
         heading: 'Povinné vyšetrenia pred návratom za volant',
         paragraphs: [
-          'Pri zadržaní pre alkohol zákon č. 8/2009 Z. z. (§ 91) vyžaduje preskúmanie zdravotnej spôsobilosti, preskúmanie psychickej spôsobilosti a absolvovanie odborného poradenstva u akreditovaného dopravného psychológa.',
-          'Odborné poradenstvo prebieha v niekoľkých sedeniach rozložených do viacerých týždňov, preto odporúčame objednať sa najmenej 6 až 8 týždňov pred plánovaným termínom vrátenia preukazu.',
+          'Pri dôvodnom podozrení z alkoholu alebo odmietnutia vyšetrenia zákon v § 91 ods. 4 upravuje rozhodnutie o preskúmaní zdravotnej spôsobilosti psychiatrom a následné odborné poradenstvo. Psychologické vyšetrenie a ďalšie povinnosti závisia od konkrétneho právneho režimu a rozhodnutí.',
+          'Dodržte lehoty uvedené v doručených rozhodnutiach. Na preskúmanie zdravotnej spôsobilosti psychiatrom podľa § 91 ods. 4 zákon stanovuje 30 dní od doručenia rozhodnutia; termín poradenstva overte u príslušného orgánu.',
         ],
       },
     ],
@@ -120,19 +120,19 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Superrýchle konanie a prvé hodiny po zadržaní',
         paragraphs: [
-          'Pri zistení alkoholu nad 1 promile policajti vodiča zvyčajne obmedzia na osobnej slobode a umiestnia do cely policajného zaistenia (CPZ) do vytriezvenia a vykonania prvotných úkonov. V mnohých prípadoch prebieha tzv. superrýchle konanie (§ 204 Trestného poriadku), kde sudca rozhoduje trestným rozkazom do 48 hodín.',
+          'Podľa okolností môže polícia vykonať procesné úkony alebo obmedziť osobnú slobodu, ak sú splnené zákonné podmienky. Skrátené vyšetrovanie ani rozhodnutie trestným rozkazom v konkrétnej lehote nie sú automatické.',
           'Vodič má od prvého momentu právo zvoliť si obhajcu a poradiť sa s ním pred podaním výpovede. Unáhlené vyjadrenie bez znalosti spisového materiálu môže zhoršiť procesnú pozíciu.',
         ],
       },
       {
         heading: 'Aké tresty súd ukladá pri § 289 TZ',
         paragraphs: [
-          'Trestný zákon pri prvom skutku spravidla umožňuje uloženie peňažného trestu, podmienečného trestu odňatia slobody (so skúšobnou dobou) a takmer vždy aj trestu zákazu činnosti viesť motorové vozidlá na 1 až 10 rokov.',
+          'Druh a výmera trestu závisia od konkrétnej skutkovej podstaty a okolností. Trestný zákon pri ohrození pod vplyvom návykovej látky upravuje viacero skutkových podstát a sadzieb; rozhoduje súd.',
         ],
         bullets: [
           'Odsúdenie za prečin sa zapisuje do registra trestov, kým nedôjde k zahladeniu odsúdenia.',
           'Proti trestnému rozkazu možno podať odpor v lehote 8 dní od jeho doručenia — odpor vždy konzultujte s advokátom.',
-          'Po výkone polovice trestu zákazu činnosti možno požiadať súd o podmienečné upustenie podľa § 69 Trestného zákona.',
+          'Po výkone polovice trestu môže súd pri splnení podmienok podmienečne upustiť od zvyšku podľa § 69 Trestného zákona; niektoré prípady zákon vylučuje.',
         ],
       },
     ],
@@ -159,22 +159,22 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       'Postup pri zadržaní preukazu podľa § 71 pre nezaplatenú blokovú pokutu. Lehotu úhrady a spôsob vrátenia overte podľa dokladov a u príslušného orgánu.',
     category: 'pokuty',
     categoryLabel: 'Pokuty & exekúcie',
-    legalBasis: '§ 71 ods. 1 až 3 zákona č. 8/2009 Z. z.',
+    legalBasis: '§ 71 ods. 1 až 8 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 4,
     updatedLabel: 'Aktualizované 2026',
     lead: 'Zadržanie vodičského preukazu podľa § 71 nie je zákazom činnosti. Slúži len ako dočasné zabezpečenie úhrady blokovej pokuty, s ktorou ste na mieste súhlasili, ale nemali ste pri sebe dostatočnú hotovosť alebo funkčnú platobnú kartu.',
     warningNote:
-      'Lehotu splatnosti pokuty si overte na doklade o pokute. Povolenie ďalšej jazdy na potvrdení podľa § 71 nie je samo osebe lehotou splatnosti pokuty.',
+      'Pri zadržaní podľa § 71 ods. 1 zákon rozlišuje úhradu v 15-dňovej lehote uvedenej v potvrdení a neskoršiu úhradu. Splatnosť pokuty si overte aj na doklade a ďalší postup u príslušného orgánu.',
     sections: [
       {
         heading: 'Presný 3-krokový postup vrátenia podľa § 71',
         paragraphs: [
-          'Pri kontrole vám policajt vydá blok na pokutu nezaplatenú na mieste a potvrdenie o zadržaní vodičského preukazu. V potvrdení zvyčajne vyznačí povolenie na ďalšiu jazdu na území SR po dobu 15 dní.',
+          'Pri zadržaní podľa § 71 ods. 1 policajt vydá potvrdenie s povolením ďalšej jazdy na 15 dní na území SR a uvedie spôsob vrátenia. Podľa § 71 ods. 4 a 5 má úhrada v tejto lehote význam pre ďalší postup; ak lehota uplynula, kontaktujte príslušný orgán.',
         ],
         bullets: [
           'Krok 1: Overte lehotu a spôsob úhrady na doklade o pokute a uschovajte si potvrdenie o platbe.',
-          'Krok 2: Pripravíte krátku písomnú žiadosť o vrátenie vodičského preukazu podľa § 71 ods. 2 a priložíte doklad o zaplatení.',
-          'Krok 3: Dostavíte sa na príslušný okresný dopravný inšpektorát — po overení úhrady vám preukaz bezodkladne vydajú späť.',
+          'Krok 2: Informujte príslušný orgán o zaplatení a riaďte sa spôsobom vrátenia uvedeným v potvrdení. Písomná žiadosť nie je všeobecnou zákonnou podmienkou.',
+          'Krok 3: V prípade úhrady v lehote sa preukaz vracia bezodkladne po tom, čo sa polícia o úhrade dozvie, ak nebránia ďalšie nezaplatené pokuty alebo iný dôvod. Preukaz sa spravidla preberá osobne; zákon upravuje aj výnimky pre cudzincov.'
         ],
       },
     ],
@@ -203,9 +203,9 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     legalBasis: '§ 14 ods. 3 zákona č. 372/1990 Zb. · § 69 Trestného zákona',
     readTimeMinutes: 5,
     updatedLabel: 'Aktualizované 2026',
-    lead: 'Po uplynutí polovice uloženej doby zákazu činnosti viesť motorové vozidlá umožňuje slovenská legislatíva požiadať orgán, ktorý zákaz uložil (dopravný inšpektorát alebo súd), o podmienečné upustenie od výkonu zvyšku zákazu.',
+    lead: 'Po vykonaní polovice zákazu môže byť pri splnení zákonných podmienok možné požiadať o upustenie od jeho zvyšku. V priestupkovom a trestnom konaní platia odlišné pravidlá a výnimky; o treste rozhoduje súd podmienečne.',
     warningNote:
-      'Na upustenie od zvyšku zákazu neexistuje automatický právny nárok — orgán posudzuje kvalitu odôvodnenia, úhradu pokuty a bezúhonnosť počas zákazu.',
+      'Na vyhovenie neexistuje automatický právny nárok. Zákon obsahuje aj výnimky vrátane niektorých predchádzajúcich postihov; podmienky a príslušnosť orgánu overte s odborníkom.',
     sections: [
       {
         heading: 'Od akého dňa sa počíta polovica zákazu',
@@ -216,7 +216,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Čo zvyšuje presvedčivosť žiadosti',
         paragraphs: [
-          'Z praxe dopravných inšpektorátov a súdov vyplýva, že formálna dvojriadková žiadosť bez príloh má podstatne nižšiu úspešnosť než dôkladne zdokumentované podanie.',
+          'V žiadosti uveďte pravdivé okolnosti a prípadné dôkazy relevantné pre zákonné podmienky. Neexistuje záruka úspechu ani univerzálny zoznam príloh.',
         ],
         bullets: [
           'Priložený doklad o úplnom zaplatení pokuty alebo peňažného trestu.',
@@ -234,7 +234,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Koľko trvá rozhodnutie o upustení od zvyšku zákazu?',
         answer:
-          'V správnom konaní je všeobecná lehota 30 dní (v zložitejších veciach do 60 dní). Na súde závisí termín verejného zasadnutia alebo uznesenia od vyťaženosti konkrétneho okresného súdu (často 4 až 10 týždňov).',
+          'Lehoty závisia od druhu konania, náročnosti veci a prípadného predĺženia. Overte ich u príslušného správneho orgánu alebo súdu; termín rozhodnutia nemožno zaručiť.',
       },
     ],
     recommendedReason: 'serious_offense',
@@ -258,7 +258,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
         heading: 'Aký je rozdiel medzi psychotestami a odborným poradenstvom',
         paragraphs: [
           'Preskúmanie psychickej spôsobilosti (psychotesty) prebieha spravidla v jeden deň (2 až 3 hodiny) a preveruje pozornosť, reakčný čas, zvládanie stresu a osobnostné predpoklady na vedenie vozidla.',
-          'Odborné poradenstvo pre vodičov (povinné najmä po alkohole alebo pri 3 závažných priestupkoch) pozostáva zo štyroch skupinových alebo individuálnych stretnutí v zákonom určených časových rozostupoch — spolu zvyčajne trvá 3 až 5 týždňov.',
+          'Odborné poradenstvo podľa § 91 ods. 4 sa týka najmä prípadov alkoholu a iných návykových látok. Rehabilitačný program podľa § 91 ods. 3 je odlišné opatrenie pri troch závažných porušeniach; rozsah a termíny overte podľa rozhodnutia a u posudzujúceho psychológa.',
         ],
       },
       {
@@ -272,7 +272,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Môžem absolvovať odborné poradenstvo ešte počas trvania zákazu činnosti?',
         answer:
-          'Áno — a je to mimoriadne odporúčané. Ak poradenstvo dokončíte 2 až 4 týždne pred uplynutím zákazu (alebo pred polovicou zákazu), doklad priložíte priamo k žiadosti a nestratíte žiadne ďalšie týždne čakaním.',
+          'Termín a postup závisia od doručeného rozhodnutia a konkrétneho opatrenia. Overte ich s príslušným orgánom a psychológom; neodkladajte povinnosti len preto, že zákaz ešte trvá.',
       },
       {
         question: 'Existujú zľavy pre vodičov s nízkym príjmom?',
@@ -293,19 +293,19 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     legalBasis: '§ 91 ods. 3 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 5,
     updatedLabel: 'Aktualizované 2026',
-    lead: 'Slovenský zákon pozná tzv. pravidlo trikrát a dosť. Ak držiteľ vodičského oprávnenia v posledných 12 mesiacoch trikrát závažným spôsobom poruší pravidlá cestnej premávky (napr. vysoká rýchlosť, červená, telefonovanie s nehodou, nezastavenie na Stopke), orgán Policajného zboru rozhodne o povinnom preskúmaní a doškoľovacom kurze.',
+    lead: 'Podľa § 91 ods. 3 ide o situáciu, keď držiteľ vodičského oprávnenia poruší pravidlá závažným spôsobom, hoci ich v predchádzajúcich 12 mesiacoch už dvakrát závažným spôsobom porušil. Rozhoduje konkrétne zákonné vymedzenie skutkov, spôsob ich započítania a prípadné prechodné pravidlá.',
     warningNote:
       'Lehoty na splnenie uložených povinností sú záväzné — pri ich zmeškaní hrozí odobratie vodičského oprávnenia až do preukázania spôsobilosti.',
     sections: [
       {
         heading: 'Čo zahŕňa rozhodnutie pri 3 závažných priestupkoch',
         paragraphs: [
-          'Orgán Policajného zboru nariadi držiteľovi vodičského oprávnenia podrobiť sa v určenej lehote doškoľovaciemu kurzu v autoškole, preskúmaniu zdravotnej spôsobilosti, preskúmaniu psychickej spôsobilosti a preskúšaniu odbornej spôsobilosti.',
+          'Podľa aktuálneho § 91 ods. 3 orgán Policajného zboru rozhodne o rehabilitačnom programe pre vodičov, doškoľovacom kurze a preskúšaní odbornej spôsobilosti. Zdravotné či psychologické vyšetrenie môže byť uložené aj z iného zákonného dôvodu; nie je automaticky súčasťou tohto ustanovenia.',
         ],
         bullets: [
-          'Doškoľovací kurz sa vykonáva v akreditovanej autoškole a zahŕňa teóriu pravidiel cestnej premávky aj praktické jazdy.',
-          'Preskúšanie odbornej spôsobilosti pozostáva z elektronického testu MV SR a praktickej skúšky.',
-          'Noví vodiči (do 2 rokov praxe) podliehajú prísnejšiemu režimu už pri dvoch závažných priestupkoch.',
+          'Rozsah doškoľovacieho kurzu si overte podľa rozhodnutia a u oprávnenej autoškoly.',
+          'Rozsah preskúšania a skupinu vodičského oprávnenia určuje zákonný režim a rozhodnutie orgánu.',
+          'Osobitný režim pre skupinu B počas zákonom určenej dvojročnej lehoty sa týka dvoch závažných porušení alebo prekročení rýchlosti; platia ďalšie podmienky § 91a.',
         ],
       },
     ],
@@ -313,7 +313,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Počítajú sa do pravidla 3× a dosť aj drobné pokuty za parkovanie?',
         answer:
-          'Nie. Do režimu § 91 ods. 3 sa započítavajú len porušenia pravidiel cestnej premávky závažným spôsobom taxatívne vymedzené v § 137 ods. 2 zákona č. 8/2009 Z. z.',
+          'Podľa § 91 ods. 3 sa posudzujú porušenia pravidiel cestnej premávky závažným spôsobom. Ich vymedzenie a započítanie konkrétneho skutku overte podľa aktuálneho znenia zákona a rozhodnutia.',
       },
     ],
     recommendedReason: 'serious_offense',
@@ -323,7 +323,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     slug: 'exekucne-zadrzanie-vodicskeho-preukazu',
     title: 'Zadržanie vodičského preukazu exekútorom: Podmienky odblokovania a výživné',
     metaDescription:
-      'Kedy môže súdny exekútor vydať príkaz na zadržanie vodičského preukazu a ako dosiahnuť jeho zrušenie cez splátkový kalendár alebo úhradu nedoplatku.',
+      'Kedy možno vydať exekučný príkaz na zadržanie vodičského preukazu a ako overiť podmienky jeho zrušenia.',
     category: 'pokuty',
     categoryLabel: 'Pokuty & exekúcie',
     legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 179a Exekučného poriadku',
@@ -331,7 +331,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     updatedLabel: 'Aktualizované 2026',
     lead: 'Súdny exekútor môže vydať príkaz na zadržanie vodičského preukazu najmä pri vymáhaní dlžného výživného. Dopravný inšpektorát v takom prípade len vykonáva príkaz exekútora a sám o zrušení zadržania rozhodnúť nemôže.',
     warningNote:
-      'Vodičský preukaz nesmie byť exekučne zadržaný tomu, koho príjmy sú priamo podmienené držbou vodičského preukazu (napr. vodič z povolania) — túto skutočnosť však treba exekútorovi bezodkladne preukázať.',
+      'Možné výnimky, napríklad súvislosť vodičského preukazu s príjmom povinného, závisia od konkrétneho druhu exekúcie a zákonných podmienok. Svoje okolnosti preukážte príslušnému orgánu a poraďte sa s odborníkom.',
     sections: [
       {
         heading: 'Ako postupovať na rýchle odblokovanie preukazu',
@@ -372,7 +372,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Biologický limit odbúravania (0,10 – 0,15 ‰ za hodinu)',
         paragraphs: [
-          'Pečeň metabolizuje čistý etanol stabilnou rýchlosťou približne 0,08 až 0,10 g na kilogram telesnej hmotnosti za hodinu. U priemerného muža (80 kg) to znamená pokles približne o 0,12 až 0,15 ‰ za hodinu, u ženy (65 kg) približne 0,10 až 0,12 ‰ za hodinu.',
+          'Rýchlosť odbúravania alkoholu sa medzi jednotlivcami líši a môže sa meniť aj v čase. Priemerné hodnoty ani modelový výpočet neslúžia na určenie bezpečného času jazdy.',
           'Studená sprcha, silná káva, energetický nápoj ani výdatné raňajky rýchlosť odbúravania v pečeni nezrýchlia — len zamaskujú únavu a znižujú opatrnosť vodiča.',
         ],
       },
@@ -481,7 +481,7 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     priceIndication: '18 € – 45 € podľa vzdialenosti',
     description:
       'Dvaja vodiči odvezú vás aj vaše vlastné vozidlo bezpečne domov. Kľúčové riešenie, ak ste požili alkohol alebo vám bol na mieste zadržaný preukaz bez povolenia na ďalšiu jazdu.',
-    legalTip: 'Vyhnete sa odťahu aj trestnému činu marenia výkonu úradného rozhodnutia.',
+    legalTip: 'Ak nemáte povolenú jazdu alebo máte zákaz, vozidlo sami neveďte. Právne následky závisia od okolností.',
   },
   {
     id: 'tr-pzp-assist',
@@ -525,7 +525,7 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     priceIndication: 'Prenájom od 39 € / mes. alebo vlastný e-bicykel',
     description:
       'Bicykel s pomocným motorčekom do 250 W, ktorý sa odpája pri 25 km/h, nevyžaduje vodičské oprávnenie. Poskytuje nezávislosť pri dochádzaní do 15 km.',
-    legalTip: 'Pozor: Elektrické mopedy nad 25 km/h alebo bez pedálov vyžadujú skupinu AM — počas zákazu činnosti na nich nesmiete jazdiť!',
+    legalTip: 'Pri iných elektrických vozidlách si overte ich kategóriu, potrebné oprávnenie a rozsah prípadného zákazu v rozhodnutí.',
   },
   {
     id: 'tr-carpool',

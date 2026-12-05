@@ -238,10 +238,10 @@ import {
             <!-- Dĺžka zákazu v mesiacoch (ak nie je § 71 pokuta) -->
             @if (currentInput().reason !== 'unpaid_fine') {
               <div [hidden]="wizardMode() && wizardStep() !== 3">
-                <p class="text-sm text-slate-600">Ak dĺžku ešte nepoznáte, ponechajte 0. Výpočet použije orientačný odhad, nie rozhodnutie úradu.</p>
+                <p class="text-sm text-slate-600">Zadajte len dĺžku zákazu podľa rozhodnutia. Ak zákaz ešte nebol uložený alebo jeho dĺžku nepoznáte, ponechajte 0; aplikácia ju neodhadne.</p>
                 <div class="flex items-center justify-between">
                   <label for="ban-months" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    4. Uložená alebo očakávaná dĺžka zákazu (v mesiacoch)
+                    4. Dĺžka uloženého zákazu (v mesiacoch)
                   </label>
                   <span class="font-mono-tabular text-sm font-semibold text-[#0F1D36]">
                     {{ currentInput().imposedBanMonths }} mes.
@@ -275,7 +275,7 @@ import {
                   (change)="onFormChange()"
                   class="mt-0.5 rounded border-slate-300 accent-[#0F1D36]"
                 />
-                <span>Policajt mi v potvrdení povolil dočasnú jazdu na 15 dní (§ 70 ods. 3)</span>
+                <span>V potvrdení mám povolenú ďalšiu jazdu (§ 70 ods. 4 alebo § 71 ods. 2)</span>
               </label>
 
               <label [hidden]="wizardMode() && wizardStep() !== 3" class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
@@ -293,7 +293,7 @@ import {
               <div class="rounded-lg border border-[#E5E0D5] p-4 text-sm text-slate-700">
                 <p>Dátum zadržania: {{ currentInput().retentionDate }} · Kraj: {{ currentInput().region }}</p>
                 <p class="mt-2">{{ liveResult().classificationTitle }}</p>
-                <p class="mt-2">Dĺžka zákazu: {{ currentInput().imposedBanMonths ? currentInput().imposedBanMonths + ' mesiacov (zadaný údaj)' : 'neznáma — použitý orientačný odhad' }}.</p>
+                <p class="mt-2">Dĺžka zákazu: {{ currentInput().imposedBanMonths ? currentInput().imposedBanMonths + ' mesiacov (zadaný údaj)' : 'neznáma — bez odhadu' }}.</p>
                 <p class="mt-2">Pred potvrdením si overte všetky odpovede. Termíny a výsledky nie sú právnym posúdením.</p>
               </div>
             }
@@ -322,9 +322,9 @@ import {
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
               <div class="flex items-center gap-2 text-xs">
-                @if (liveResult().classification === 'trestny_cin') {
+                @if (liveResult().classification === 'trestny_cin' || liveResult().classification === 'nejasna') {
                   <mat-icon class="text-[18px] text-[#991B1B]">warning</mat-icon>
-                  <span class="font-semibold text-[#991B1B]">Trestnoprávny režim (§ 289 TZ)</span>
+                  <span class="font-semibold text-[#991B1B]">Možné právne následky — vyžaduje individuálne posúdenie</span>
                 } @else if (liveResult().classification === 'priestupok') {
                   <mat-icon class="text-[18px] text-[#B45309]">gavel</mat-icon>
                   <span class="font-semibold text-[#B45309]">Možné správne alebo priestupkové konanie</span>
@@ -393,7 +393,7 @@ import {
                   <span class="text-slate-700">
                     Lekárske preskúmanie spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresMedicalExam ? 'Môže byť potrebné' : 'Overte individuálne' }}
+                      {{ liveResult().requiresMedicalExam ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -409,7 +409,7 @@ import {
                   <span class="text-slate-700">
                     Psychická spôsobilosť (psychotesty):
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresPsychEvaluation ? 'Môže byť potrebné' : 'Overte individuálne' }}
+                      {{ liveResult().requiresPsychEvaluation ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -425,7 +425,7 @@ import {
                   <span class="text-slate-700">
                     Odborné poradenstvo u psychológa:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresExpertCounseling ? 'Môže byť potrebné' : 'Overte individuálne' }}
+                      {{ liveResult().requiresExpertCounseling ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -441,7 +441,7 @@ import {
                   <span class="text-slate-700">
                     Preskúšanie odbornej spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresDrivingSchoolRetest ? 'Môže byť potrebné' : 'Overte individuálne' }}
+                      {{ liveResult().requiresDrivingSchoolRetest ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -457,11 +457,11 @@ import {
                   Orientačný rozpočet nákladov na návrat vodičského preukazu
                 </h3>
                 <p class="text-xs text-slate-500">
-                  Mimo samotnej pokuty uloženej správnym orgánom alebo súdom
+                  Len príklady možných výdavkov, nie určenie povinných nákladov. Výšku pokuty overte v rozhodnutí.
                 </p>
               </div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">Orientačný súčet možných výdavkov</div>
+                <div class="text-xs text-slate-500">Súčet vybraných modelových položiek</div>
                 <div class="font-mono-tabular text-lg font-semibold text-[#0F1D36]">
                   {{ liveResult().totalEstimatedMinEur }} € – {{ liveResult().totalEstimatedMaxEur }} €
                 </div>
@@ -495,7 +495,7 @@ import {
             </div>
             <h3 class="mt-1 font-serif-editorial text-xl font-semibold">
               @if (liveResult().requiresLawyerReview) {
-                Váš prípad zahŕňa odvolanie alebo trestnoprávne riziko — využite dokument s kontrolou advokáta
+                Overte ďalší postup s odborníkom; vhodnosť podania závisí od rozhodnutia
               } @else {
                 Pripravte si formálnu žiadosť o vrátenie vodičského preukazu do PDF
               }
@@ -504,14 +504,16 @@ import {
               Všetky zadané údaje z kalkulačky automaticky prenesieme do generátora dokumentov alebo do Advokátskeho matchingu vo vašom kraji ({{ currentInput().region }}).
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              @if (currentInput().reason !== 'execution') {
               <button
                 type="button"
                 (click)="goToRecommendedDocument(liveResult().recommendedDocumentId)"
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[18px] shrink-0">description</mat-icon>
-                <span>Otvoriť odporúčaný dokument (9 – 19 €)</span>
+                <span>Otvoriť vzor podania a overiť jeho vhodnosť (9 – 19 €)</span>
               </button>
+              }
 
               <a
                 routerLink="/odbornici"

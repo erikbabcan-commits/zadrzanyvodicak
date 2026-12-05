@@ -255,7 +255,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               Žiadosť o odklad alebo splátky pokuty
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-600">
-              Ak vám bola v správnom konaní uložená pokuta (napr. 300 – 800 €) a jej jednorazová úhrada by ohrozila výživu rodiny, môžete požiadať dopravný inšpektorát o povolenie splátok. Riadne uhrádzanie je podmienkou pre upustenie po 1/2 zákazu.
+              Ak vám bola uložená pokuta a máte ťažkosti s jej úhradou, overte u príslušného orgánu, či možno požiadať o odklad alebo splátky. Podmienky prípadného upustenia od zákazu závisia od druhu konania a zákonných výnimiek.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 text-xs text-slate-700">
               Priložte potvrdenie o príjme alebo evidencii na ÚPSVaR
@@ -363,7 +363,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 Ako bezpečne dochádzať počas zadržania preukazu
               </h2>
               <p class="mt-1 text-xs text-slate-600">
-                Jazda v čase zadržania vodičského preukazu vedie k trestnému činu marenia výkonu úradného rozhodnutia (§ 348 TZ). Využite legálne alternatívy:
+                Ak nemáte povolenú ďalšiu jazdu alebo máte uložený zákaz, neveďte vozidlo. Právne následky závisia od okolností a príslušného rozhodnutia. Využite náhradnú dopravu:
               </p>
 
               <div class="mt-4 divide-y divide-[#E5E0D5] text-xs">
@@ -388,7 +388,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 <div class="py-3">
                   <div class="font-semibold text-[#0F1D36]">Mikromobilita a e-bicykle do 25 km/h</div>
                   <p class="mt-0.5 text-slate-600">
-                    Bicykel s pomocným elektrickým motorčekom do 250 W a 25 km/h nevyžaduje vodičské oprávnenie (platí nulová tolerancia alkoholu v zastavanom území).
+                    Pri elektrobicykli záleží na jeho právnej kategórii a technických parametroch. Aj cyklista musí dodržiavať pravidlá o alkohole; pri pochybnostiach nejazdite.
                   </p>
                 </div>
               </div>

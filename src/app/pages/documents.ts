@@ -551,11 +551,11 @@ Okolnosti zadržania a úhrady pokuty uvádzam v odôvodnení nižšie.
 
 ${f.customArguments}
 
-Vzhľadom na vyššie uvedené žiadam príslušný dopravný inšpektorát, aby mi v súlade s § 71 ods. 2 zákona č. 8/2009 Z. z. o cestnej premávke zadržaný vodičský preukaz bezodkladne vrátil.`;
+Vzhľadom na vyššie uvedené žiadam príslušný dopravný inšpektorát, aby posúdil vrátenie zadržaného vodičského preukazu podľa § 71 ods. 4 až 8 zákona č. 8/2009 Z. z. o cestnej premávke.`;
     }
 
     if (tplId === 'return_after_ban_70') {
-      return `Rozhodnutím / trestným rozkazom sp. zn. ${f.caseNumber} zo dňa ${f.retentionDate} mi bol zadržaný vodičský preukaz č. ${f.licenseNumber} a uložený zákaz činnosti viesť motorové vozidlá.
+      return `Podanie sa týka vodičského preukazu č. ${f.licenseNumber} a veci vedenej pod č. ${f.caseNumber}. Údaje o zadržaní preukazu, uloženom zákaze a príslušných rozhodnutiach uvádzam v odôvodnení.
 
 Týmto žiadam o vrátenie zadržaného vodičského preukazu. Relevantné okolnosti a splnenie podmienok uvádzam nižšie.
 
@@ -708,11 +708,11 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
       return 'Uveďte skutočný dátum úhrady a priložte doklad o zaplatení. Pred podaním overte všetky údaje a podmienky vrátenia preukazu.';
     }
     if (id === 'return_after_ban_70') {
-      return 'V prílohe predkladám lekársky posudok o zdravotnej spôsobilosti, doklad o psychickej spôsobilosti a potvrdenie o absolvovaní odborného poradenstva u akreditovaného dopravného psychológa.';
+      return 'Uveďte skutočné okolnosti zadržania a rozhodnutia a iba tie prílohy, ktoré naozaj prikladáte.';
     }
     if (id === 'waiver_half_ban_14') {
-      return 'Vodičské oprávnenie nevyhnutne potrebujem na každodenné dochádzanie do zamestnania a zabezpečenie starostlivosti o rodinu. Uložená sankcia splnila svoj výchovný účel, pokutu som uhradil v plnej výške a absolvoval som odborné poradenstvo.';
+      return 'Uveďte pravdivé okolnosti svojho prípadu, dôvody žiadosti a iba podklady, ktoré máte k dispozícii.';
     }
-    return 'Namietam, že v čase zadržania vodičského preukazu neboli jednoznačne preukázané dôvody podľa § 70 ods. 1 písm. a) zákona č. 8/2009 Z. z., pričom zadržanie vodičského preukazu je oprávnením, nie automatickou povinnosťou pri nepreukázanom úmysle.';
+    return 'Uveďte iba skutočné okolnosti a konkrétne námietky podľa rozhodnutia. Dôvody odvolania odporúčame overiť s advokátom.';
   }
 }

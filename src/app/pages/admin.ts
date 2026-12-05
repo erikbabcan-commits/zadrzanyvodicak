@@ -708,7 +708,7 @@ export class AdminPage {
       return 'Trestné konanie (§ 289 TZ)';
     }
     if (urgency === 'urgent_48h') {
-      return 'Urgentné (15-dňová lehota)';
+      return 'Urgentné (lehota na overenie)';
     }
     return 'Štandardný dopyt';
   }

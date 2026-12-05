@@ -51,7 +51,7 @@ export interface TimelineStep {
 }
 
 export interface CalculationResult {
-  classification: 'priestupok' | 'trestny_cin' | 'administrativne_zadrzanie';
+  classification: 'priestupok' | 'trestny_cin' | 'nejasna' | 'administrativne_zadrzanie';
   classificationTitle: string;
   legalSection: string;
   severityLevel: 'low' | 'medium' | 'high';
@@ -224,7 +224,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'return_unpaid_fine_71',
     title: 'Žiadosť o vrátenie vodičského preukazu po zaplatení blokovej pokuty',
-    legalBasis: '§ 71 ods. 2 a 3 zákona č. 8/2009 Z. z. o cestnej premávke',
+    legalBasis: '§ 71 ods. 2 a 4 až 8 zákona č. 8/2009 Z. z. o cestnej premávke',
     priceEur: 9,
     categoryLabel: 'Všeobecný administratívny vzor',
     requiresLawyerWarning: false,
@@ -240,7 +240,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'return_after_ban_70',
     title: 'Žiadosť o vrátenie vodičského preukazu po uplynutí zákazu činnosti',
-    legalBasis: '§ 70 ods. 7 a § 91 zákona č. 8/2009 Z. z. o cestnej premávke',
+    legalBasis: '§ 70 a § 91 až 92 zákona č. 8/2009 Z. z. o cestnej premávke',
     priceEur: 12,
     categoryLabel: 'Všeobecný administratívny vzor',
     requiresLawyerWarning: false,
@@ -263,7 +263,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
     categoryLabel: 'Podanie s odporúčanou kontrolou advokáta',
     requiresLawyerWarning: true,
     shortDescription:
-      'Odôvodnená žiadosť správnemu orgánu alebo súdu o podmienečné upustenie od výkonu zvyšku zákazu viesť motorové vozidlá po vykonaní polovice trestu.',
+      'Vzor žiadosti o upustenie od zvyšku zákazu činnosti. V trestnej veci ide o podmienečné upustenie; podmienky a výnimky závisia od druhu konania.',
     whenToUse:
       'Možnosť podania a príslušné podmienky si overte podľa rozhodnutia, druhu konania a zákonných výnimiek. Započítanie doby zadržania nie je automatické.',
     attachmentsRequired: [
@@ -275,12 +275,12 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'appeal_retention_decision_70',
     title: 'Odvolanie proti rozhodnutiu o zadržaní vodičského preukazu',
-    legalBasis: '§ 70 ods. 4 zákona č. 8/2009 Z. z. v spojení s § 53 a nasl. Správneho poriadku',
+    legalBasis: '§ 70 ods. 7 zákona č. 8/2009 Z. z. v spojení s § 53 a nasl. Správneho poriadku',
     priceEur: 19,
     categoryLabel: 'Podanie s odporúčanou kontrolou advokáta',
     requiresLawyerWarning: true,
     shortDescription:
-      'Štruktúrovaný návrh odvolania v 15-dňovej zákonnej lehote proti rozhodnutiu orgánu Policajného zboru o zadržaní vodičského preukazu.',
+      'Vzor odvolania proti rozhodnutiu o zadržaní vodičského preukazu. Prípustnosť, lehotu a spôsob podania overte podľa poučenia a dátumu doručenia.',
     whenToUse:
       'Ak nesúhlasíte s dôvodmi zadržania uvedenými v rozhodnutí dopravného inšpektorátu, alebo ak pominuli zákonné dôvody na ďalšie zadržiavanie preukazu.',
     attachmentsRequired: [
@@ -505,7 +505,7 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
     timeframe: 'Ihneď po kontrole',
     description:
       'Policajt je povinný vydať vám písomné potvrdenie na mieste. Overte, či je v ňom zaškrtnuté povolenie na ďalšiu jazdu (najviac na 15 dní a len na území SR). Ak povolenie udelené nie je, nesmiete pokračovať v jazde.',
-    legalNote: '§ 70 ods. 2 a 3 zákona č. 8/2009 Z. z.',
+    legalNote: '§ 70 ods. 4 a § 71 ods. 2 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-2',
@@ -522,8 +522,8 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
     title: 'Overte lehotu úhrady blokovej pokuty',
     timeframe: 'Podľa dokladu o pokute',
     description:
-      'Lehotu splatnosti overte na doklade o pokute. Po úhrade si uschovajte potvrdenie a postup vrátenia preukazu overte u príslušného orgánu.',
-    legalNote: '§ 71 ods. 2 zákona č. 8/2009 Z. z.',
+      'Pri zadržaní podľa § 71 ods. 1 má úhrada v 15-dňovej lehote z potvrdenia význam pre postup vrátenia podľa odsekov 4 a 5. Uschovajte si doklad o úhrade a overte postup u príslušného orgánu.',
+    legalNote: '§ 71 ods. 2, 4 a 5 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-4',
@@ -532,15 +532,15 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
     timeframe: '1. až 15. deň',
     description:
       'Rozhodnutie o zadržaní sa nevydáva pri každom dôvode zadržania. Ak vám príde rozhodnutie, overte poučenie o opravnom prostriedku a dátum doručenia; pri splnení zákonných podmienok môže nastať aj fikcia doručenia.',
-    legalNote: '§ 70 ods. 4 zákona č. 8/2009 Z. z.',
+    legalNote: '§ 70 ods. 7 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-5',
     stepNumber: '05',
-    title: 'Naplánujte povinné vyšetrenia s predstihom pred koncom zákazu',
-    timeframe: '6–8 týždňov pred návratom',
+    title: 'Overte nariadené vyšetrenia a ich lehoty',
+    timeframe: 'Podľa doručeného rozhodnutia',
     description:
-      'Odborné poradenstvo u dopravného psychológa trvá niekoľko týždňov (viaceré stretnutia v rozostupoch). Nečakajte na posledný deň zákazu činnosti — objednajte sa vopred.',
+      'Ak vám orgán nariadil vyšetrenie alebo poradenstvo, riaďte sa lehotami v rozhodnutí. Pri preskúmaní psychiatrom podľa § 91 ods. 4 zákon stanovuje lehotu 30 dní od doručenia rozhodnutia; nečakajte až na koniec zákazu.',
     legalNote: '§ 91 ods. 4 zákona č. 8/2009 Z. z.',
   },
 ];

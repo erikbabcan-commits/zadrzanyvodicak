@@ -168,7 +168,7 @@ import { SeoMeta } from '../core/seo-meta';
               Prepojte právne informácie s našimi bezplatnými kalkulačkami
             </h2>
             <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-              Vypočítajte si presné zákonné lehoty po zadržaní vodičského preukazu alebo skontrolujte orientačné odbúravanie zostatkového alkoholu pred rannou jazdou.
+              Pozrite si orientačný prehľad postupu alebo model odbúravania alkoholu. Právne lehoty overte podľa rozhodnutia; model neurčuje bezpečný čas jazdy.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">

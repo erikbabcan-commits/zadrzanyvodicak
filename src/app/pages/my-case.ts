@@ -317,7 +317,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <div class="mt-1 font-mono-tabular text-2xl font-semibold text-[#166534]">
             {{ caseState.completedTimelineCount() }} / {{ caseState.timeline().length }}
           </div>
-          <div class="mt-1 text-xs text-slate-500">splnených zákonných míľnikov</div>
+          <div class="mt-1 text-xs text-slate-500">označených krokov</div>
         </div>
 
         <div class="rounded-xl border border-[#E5E0D5] bg-white p-5">

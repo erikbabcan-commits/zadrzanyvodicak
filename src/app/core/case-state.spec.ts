@@ -39,6 +39,29 @@ describe('safe calculation results', () => {
     expect(result.generatedTimeline.filter((item) => item.id !== 'step-1').every((item) => !item.dueDate)).toBe(true);
   });
 
+  it('does not classify alcohol cases by a rounded threshold or invent fines and ban lengths', () => {
+    TestBed.configureTestingModule({ providers: [CaseState, { provide: PLATFORM_ID, useValue: 'server' }, { provide: FirebaseService, useValue: {} }] });
+    const state = TestBed.inject(CaseState);
+    for (const alcoholValue of [0.479, 0.48, 0.481]) {
+      const result = state.evaluateCalculation({ ...state.activeInput(), reason: 'alcohol', alcoholUnit: 'mgl', alcoholValue, imposedBanMonths: 0 });
+      expect(result.classification).toBe('nejasna');
+      expect(result.estimatedBanMonths).toBe(0);
+      expect(result.requiresDrivingSchoolRetest).toBe(false);
+      expect(result.fineRangeEur).not.toContain('150');
+    }
+  });
+
+  it('does not invent a fine amount and treats retesting as dependent on an imposed ban', () => {
+    TestBed.configureTestingModule({ providers: [CaseState, { provide: PLATFORM_ID, useValue: 'server' }, { provide: FirebaseService, useValue: {} }] });
+    const state = TestBed.inject(CaseState);
+    const fine = state.evaluateCalculation({ ...state.activeInput(), reason: 'unpaid_fine' });
+    expect(fine.costBreakdown.some((item) => item.label.includes('Úhrada uloženej'))).toBe(false);
+    const ban = state.evaluateCalculation({ ...state.activeInput(), reason: 'serious_offense', imposedBanMonths: 1 });
+    expect(ban.requiresDrivingSchoolRetest).toBe(true);
+    expect(ban.requiresPsychEvaluation).toBe(false);
+    expect(ban.generatedTimeline[0].legalBasis).toContain('§ 70 ods. 4');
+  });
+
   it('replaces old calculated deadlines while preserving completed steps and reminders', () => {
     TestBed.configureTestingModule({ providers: [CaseState, { provide: PLATFORM_ID, useValue: 'server' }, { provide: FirebaseService, useValue: {} }] });
     const state = TestBed.inject(CaseState);

@@ -92,7 +92,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Alkohol nad 1,00 ‰ alebo odmietnutie skúšky</div>
-                        <div class="text-xs text-slate-600">Trestné konanie · § 289 Trestného zákona · Nutná obhajoba</div>
+                        <div class="text-xs text-slate-600">Možné trestnoprávne riziko · Individuálne posúdenie podľa § 289</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -104,7 +104,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Nezaplatená bloková pokuta na mieste (§ 71)</div>
-                        <div class="text-xs text-slate-600">15-dňová lehota na úhradu a bezodkladné vrátenie VP</div>
+                        <div class="text-xs text-slate-600">Lehotu úhrady a spôsob vrátenia si overte podľa dokladov</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -116,7 +116,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Prekročenie rýchlosti, nehoda alebo spôsobilosť</div>
-                        <div class="text-xs text-slate-600">Rozhodnutie do 15 dní · Odvolanie · Upustenie po 1/2</div>
+                        <div class="text-xs text-slate-600">Postup závisí od dôvodu zadržania a rozhodnutia</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -136,15 +136,15 @@ import { RetentionReason } from '../core/legal-data';
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">15 dní</div>
               <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Rozhodnutie o zadržaní (§ 70)</div>
               <p class="mt-1 text-xs text-slate-600">
-                Zákonná lehota, v ktorej orgán PZ spravidla vydá rozhodnutie o zadržaní preukazu a maximálna doba dočasnej jazdy.
+                Pri niektorých dôvodoch zadržania zákon ustanovuje lehotu na vydanie rozhodnutia; existujú výnimky. Povolenie jazdy platí len v rozsahu uvedenom v potvrdení.
               </p>
             </div>
 
             <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">0,48 mg/l (1,00 ‰)</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Trestnoprávna hranica (§ 289 TZ)</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Orientačná hodnota pri posúdení (§ 289 TZ)</div>
               <p class="mt-1 text-xs text-slate-600">
-                Koncentrácia alkoholu v dychu (alebo odmietnutie testu), od ktorej sa prípad posudzuje ako prečin v trestnom konaní.
+                Hodnota nie je automatickou zákonnou hranicou. Stav vodiča a okolnosti prípadného odmietnutia sa posudzujú individuálne.
               </p>
             </div>
 
@@ -235,7 +235,7 @@ import { RetentionReason } from '../core/legal-data';
                 Kalkulačka lehôt, sankcií a povinných vyšetrení
               </h3>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Zadajte nameranú hodnotu alkoholu (v mg/l alebo ‰), nezaplatenú blokovú pokutu alebo iný dôvod zadržania. Okamžite uvidíte, či ide o priestupok alebo trestný čin, kedy uplynie 15-dňová lehota na rozhodnutie, kedy môžete žiadať o skrátenie zákazu na polovicu a koľko stoja psychotesty či lekárske posudky.
+                Zadajte údaje o svojom prípade a získajte orientačný prehľad možných krokov a nákladov. Právnu kvalifikáciu, lehoty a povinnosti si overte podľa rozhodnutia a s odborníkom.
               </p>
             </div>
             <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E0D5] pt-4">
@@ -418,7 +418,7 @@ import { RetentionReason } from '../core/legal-data';
                 Kalkulačka odbúravania alkoholu (zostatkový alkohol)
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                Widmarkov model s hodinovým grafom poklesu na 0,00 ‰ a vyznačenou hranicou § 289 TZ (0,48 mg/l).
+                Orientačný Widmarkov model s grafom poklesu alkoholu. Model neurčuje bezpečný čas na vedenie vozidla ani právnu kvalifikáciu.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-xs font-semibold text-[#0F1D36]">

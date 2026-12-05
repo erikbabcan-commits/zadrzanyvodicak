@@ -327,7 +327,7 @@ import {
                   <span class="font-semibold text-[#991B1B]">Trestnoprávny režim (§ 289 TZ)</span>
                 } @else if (liveResult().classification === 'priestupok') {
                   <mat-icon class="text-[18px] text-[#B45309]">gavel</mat-icon>
-                  <span class="font-semibold text-[#B45309]">Správne / priestupkové konanie</span>
+                  <span class="font-semibold text-[#B45309]">Možné správne alebo priestupkové konanie</span>
                 } @else {
                   <mat-icon class="text-[18px] text-[#166534]">info</mat-icon>
                   <span class="font-semibold text-[#166534]">Administratívny režim zadržania</span>
@@ -364,34 +364,22 @@ import {
               </div>
 
               <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
-                <div class="text-xs text-slate-500">
-                  @if (currentInput().reason === 'unpaid_fine') {
-                    Lehota na úhradu pokuty bez konania (§ 71)
-                  } @else {
-                    Lehota na vydanie rozhodnutia o zadržaní (15 dní)
-                  }
-                </div>
-                <div class="mt-1 font-mono-tabular text-lg font-semibold text-[#B45309]">
-                  do {{ liveResult().decisionDeadlineDate }}
-                </div>
+                <div class="text-xs text-slate-500">Lehoty a ďalší postup</div>
+                <p class="mt-1 text-sm font-semibold text-[#0F1D36]">Overte podľa potvrdenia a rozhodnutia príslušného orgánu.</p>
+                <p class="mt-1 text-xs text-slate-600">Rozhodnutie o zadržaní sa nevydáva vo všetkých prípadoch; lehota na úhradu pokuty sa posudzuje osobitne.</p>
               </div>
 
               <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
-                <div class="text-xs text-slate-500">Najskôr možná žiadosť po 1/2 zákazu</div>
-                <div class="mt-1 font-mono-tabular text-lg font-semibold text-[#0F1D36]">
-                  @if (liveResult().halfBanDate) {
-                    od {{ liveResult().halfBanDate }}
-                  } @else {
-                    Neuplatňuje sa (bez zákazu činnosti)
-                  }
-                </div>
+                <div class="text-xs text-slate-500">Žiadosť po polovici zákazu</div>
+                <p class="mt-1 text-sm font-semibold text-[#0F1D36]">Dátum ani nárok nemožno určiť z dátumu zadržania.</p>
+                <p class="mt-1 text-xs text-slate-600">Začiatok výkonu, započítanie zadržania a výnimky overte podľa rozhodnutia a zákona.</p>
               </div>
             </div>
 
             <!-- Mandatory Requirements Checklist -->
             <div class="mt-6 border-t border-[#E5E0D5] pt-5">
               <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Povinnosti pred vrátením vodičského preukazu
+                Možné povinnosti — overte podľa rozhodnutia
               </h3>
               <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div class="flex items-center gap-2.5 text-xs">
@@ -405,7 +393,7 @@ import {
                   <span class="text-slate-700">
                     Lekárske preskúmanie spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresMedicalExam ? 'Vyžaduje sa' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresMedicalExam ? 'Môže byť potrebné' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -421,7 +409,7 @@ import {
                   <span class="text-slate-700">
                     Psychická spôsobilosť (psychotesty):
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresPsychEvaluation ? 'Vyžaduje sa' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresPsychEvaluation ? 'Môže byť potrebné' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -437,7 +425,7 @@ import {
                   <span class="text-slate-700">
                     Odborné poradenstvo u psychológa:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresExpertCounseling ? 'Vyžaduje sa (§ 91 ods. 4)' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresExpertCounseling ? 'Môže byť potrebné' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -453,7 +441,7 @@ import {
                   <span class="text-slate-700">
                     Preskúšanie odbornej spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresDrivingSchoolRetest ? 'Odporúčané / povinné' : 'Zvyčajne sa nevyžaduje' }}
+                      {{ liveResult().requiresDrivingSchoolRetest ? 'Môže byť potrebné' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -473,7 +461,7 @@ import {
                 </p>
               </div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">Odhad povinných výdavkov</div>
+                <div class="text-xs text-slate-500">Orientačný súčet možných výdavkov</div>
                 <div class="font-mono-tabular text-lg font-semibold text-[#0F1D36]">
                   {{ liveResult().totalEstimatedMinEur }} € – {{ liveResult().totalEstimatedMaxEur }} €
                 </div>
@@ -487,7 +475,7 @@ import {
                     <div class="text-sm font-medium text-[#0F1D36]">
                       {{ item.label }}
                       <span class="text-xs font-normal text-slate-500">
-                        · {{ item.mandatory ? 'Povinný náklad' : 'Voliteľná asistencia' }}
+                        · {{ item.mandatory ? 'Možný náklad podľa prípadu' : 'Voliteľná asistencia' }}
                       </span>
                     </div>
                     <div class="text-xs text-slate-500">{{ item.note }}</div>

@@ -51,7 +51,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
               Kalkulačka odbúravania alkoholu (zostatkový alkohol)
             </h1>
             <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-              Vypočítajte orientačnú špičkovú hladinu alkoholu v krvi (‰) aj v dychu (mg/l) a zistite, koľko hodín telo potrebuje na návrat na 0,00 ‰. Zostatkový alkohol ráno po oslave patrí k najčastejším príčinám straty vodičského preukazu.
+              Pozrite si modelový odhad hladiny alkoholu a jeho poklesu. Skutočný priebeh sa môže výrazne líšiť a model nevie určiť, kedy môžete bezpečne šoférovať.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
         <div class="flex items-start gap-3">
           <mat-icon class="mt-0.5 text-[#991B1B] shrink-0">warning</mat-icon>
           <p class="text-xs leading-relaxed text-slate-700">
-            <strong class="text-[#991B1B]">Dôležité bezpečnostné upozornenie:</strong> Výpočet má výlučne orientačný a preventívny charakter. Skutočná rýchlosť odbúravania závisí od zdravotného stavu, únavy, liekov a pečene. Na Slovensku platí prísna <strong>nulová tolerancia (0,00 ‰)</strong> — pred jazdou sa spoľahnite výlučne na kalibrovaný elektrochemický alkohol tester.
+            <strong class="text-[#991B1B]">Dôležité bezpečnostné upozornenie:</strong> Výpočet je iba orientačný a neurčuje bezpečný čas na jazdu. Ani kalibrovaný tester nezaručuje nulovú hladinu. Ak máte pochybnosti, neveďte vozidlo a zvoľte iný spôsob dopravy.
           </p>
         </div>
       </div>
@@ -268,10 +268,10 @@ const DRINK_PRESETS: DrinkPreset[] = [
               <div class="flex items-center gap-2 text-xs">
                 @if (peakPermille() >= 1.0) {
                   <mat-icon class="text-[18px] text-[#991B1B]">gavel</mat-icon>
-                  <span class="font-semibold text-[#991B1B]">Nad trestnoprávnou hranicou (§ 289 TZ)</span>
+                  <span class="font-semibold text-[#991B1B]">Modelový odhad nad 1,00 ‰ — nejde o právne posúdenie</span>
                 } @else if (peakPermille() > 0) {
                   <mat-icon class="text-[18px] text-[#B45309]">schedule</mat-icon>
-                  <span class="font-semibold text-[#B45309]">Pásmo dopravného priestupku (zákaz jazdy)</span>
+                  <span class="font-semibold text-[#B45309]">Modelový odhad alkoholu — nejde o právne posúdenie</span>
                 } @else {
                   <mat-icon class="text-[18px] text-[#166534]">check_circle</mat-icon>
                   <span class="font-semibold text-[#166534]">Bez zadaného alkoholu (0,00 ‰)</span>
@@ -331,7 +331,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                   </span>
                   <span class="flex items-center gap-1.5">
                     <span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#991B1B]"></span>
-                    Hranica § 289 TZ (1,00 ‰ / 0,48 mg/l)
+                    Orientačná referenčná hodnota (1,00 ‰)
                   </span>
                 </div>
               </div>
@@ -382,7 +382,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                       class="fill-[#991B1B] text-[10px] font-semibold"
                       style="font-family: 'JetBrains Mono', monospace;"
                     >
-                      1,00 ‰ / 0,48 mg/l (§ 289 TZ)
+                      1,00 ‰ (orientačne)
                     </text>
                   }
 

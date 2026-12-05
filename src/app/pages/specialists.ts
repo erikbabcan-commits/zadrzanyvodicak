@@ -272,7 +272,7 @@ import {
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 >
                   <option value="urgent_48h">Plynie 15-dňová lehota na odvolanie (urgentne do 48 h)</option>
-                  <option value="criminal_defense">Trestné konanie (§ 289 TZ — alkohol nad 1 ‰ / odmietnutie)</option>
+                  <option value="criminal_defense">Možné trestné konanie (§ 289 TZ — individuálne posúdenie)</option>
                   <option value="standard">Žiadosť po 1/2 zákazu, psychotesty alebo lekársky posudok</option>
                 </select>
               </div>

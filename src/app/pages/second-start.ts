@@ -242,7 +242,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               Centrum právnej pomoci (CPP)
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-600">
-              Občania v materiálnej núdzi (príjem do 1,4-násobku životného minima) majú nárok na bezplatné právne poradenstvo alebo ustanovenie obhajcu. Kancelárie CPP pôsobia vo všetkých krajských a vybraných okresných mestách SR.
+              Centrum právnej pomoci posudzuje splnenie zákonných podmienok vrátane príjmu, majetku a typu veci. Nárok ani bezplatné zastupovanie nie sú automatické; aktuálne podmienky a dostupnú pomoc si overte priamo v centre.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 font-mono-tabular text-xs text-slate-700">
               Infolinka CPP: 0650 105 100 · centrumpravnejpomoci.sk
@@ -407,7 +407,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                   <strong class="text-white">1. Potvrdenie o zadržaní:</strong> Policajt vám musí vydať potvrdenie a preukaz odoslať dopravnému inšpektorátu najneskôr nasledujúci pracovný deň.
                 </li>
                 <li>
-                  <strong class="text-white">2. Kontrolná dychová skúška alebo odber krvi:</strong> Pri pochybnostiach o výsledku dychovej skúšky máte právo požiadať o lekárske vyšetrenie odberom krvi.
+                  <strong class="text-white">2. Vyšetrenie a odber krvi:</strong> Ak máte pochybnosti o výsledku, oznámte ich policajtovi. Podmienky a postup vyšetrenia vrátane prípadného odberu krvi závisia od okolností a zákonného postupu.
                 </li>
                 <li>
                   <strong class="text-white">3. Zánik dôvodov zadržania:</strong> Orgán PZ je povinný v každom štádiu konania skúmať, či dôvody zadržania trvajú; ak pominú, preukaz musí bezodkladne vrátiť.

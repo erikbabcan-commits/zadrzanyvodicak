@@ -282,7 +282,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         } @else if (caseState.nextAction(); as action) {
           <p class="mt-3 text-xs font-semibold uppercase text-[#B45309]">{{ action.kind === 'reminder' ? 'Vaša pripomienka' : 'Odporúčaný krok' }}</p>
           <h3 class="mt-1 text-lg font-semibold text-[#0F1D36]">{{ action.title }}</h3>
-          <p class="mt-1 text-sm text-slate-700">{{ formatDate(action.dueDate) }} · {{ action.kind === 'step' ? 'Orientačný termín, overte ho podľa rozhodnutia úradu.' : 'Vami zadaný termín.' }}</p>
+          <p class="mt-1 text-sm text-slate-700">{{ formatDate(action.dueDate) }} · {{ action.kind === 'step' ? 'Dátum a povinnosť overte podľa rozhodnutia alebo u príslušného orgánu.' : 'Vami zadaný termín.' }}</p>
           <p class="mt-2 text-sm text-slate-600">{{ action.description }}</p>
           <div class="mt-4 flex flex-wrap gap-4">
             <button type="button" (click)="completeNextAction(action.kind, action.id)" class="rounded-lg bg-[#0F1D36] px-4 py-2 text-sm font-semibold text-white">Označiť za splnené</button>
@@ -307,17 +307,9 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         </div>
 
         <div class="rounded-xl border border-[#E5E0D5] bg-white p-5">
-          <div class="text-xs text-slate-500">Kľúčové zákonné lehoty</div>
-          <div class="mt-1 font-mono-tabular text-sm font-semibold text-[#B45309]">
-            15-dňová lehota: {{ caseState.lastResult().decisionDeadlineDate }}
-          </div>
-          <div class="mt-1 font-mono-tabular text-xs text-slate-600">
-            @if (caseState.lastResult().halfBanDate) {
-              Polovica zákazu: {{ caseState.lastResult().halfBanDate }}
-            } @else {
-              Bez uloženého zákazu činnosti
-            }
-          </div>
+          <div class="text-xs text-slate-500">Kľúčové lehoty</div>
+          <div class="mt-1 text-sm font-semibold text-[#B45309]">Overte podľa dokumentov a rozhodnutia</div>
+          <div class="mt-1 text-xs text-slate-600">Dátum polovice zákazu nemožno spoľahlivo určiť len zo zadržania preukazu.</div>
         </div>
 
         <div class="rounded-xl border border-[#E5E0D5] bg-white p-5">

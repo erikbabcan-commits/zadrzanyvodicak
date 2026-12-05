@@ -57,7 +57,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 22 zákona o priestupkoch',
     readTimeMinutes: 6,
     updatedLabel: 'Aktualizované 2026',
-    lead: 'Ak policajná dychová skúška ukáže hodnotu pod 0,48 mg/l etanolu (približne do 0,99 ‰), udalosť sa na Slovensku neposudzuje ako trestný čin, ale ako závažný dopravný priestupok v správnom konaní. Aj tu však hrozí zákaz činnosti, pokuta a povinné odborné poradenstvo.',
+    lead: 'Aj nižšia nameraná hodnota alkoholu môže viesť k sankciám. Právna kvalifikácia a ďalšie povinnosti závisia od okolností a dôkazov; samotná hodnota automaticky nevylučuje trestnoprávne posúdenie.',
     warningNote:
       'Na Slovensku platí prísna nulová tolerancia alkoholu za volantom. Správny orgán posudzuje každý prípad individuálne a výsledok konania nemožno vopred zaručiť.',
     sections: [
@@ -65,7 +65,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
         heading: 'Čo sa deje prvých 15 dní po kontrole',
         paragraphs: [
           'Policajt vám priamo na mieste odoberie vodičský preukaz a vydá písomné potvrdenie o jeho zadržaní. V prípade alkoholu sa povolenie na ďalšiu dočasnú jazdu neudeľuje — od momentu kontroly nesmiete sadnúť za volant.',
-          'Zadržaný preukaz hliadka najneskôr nasledujúci pracovný deň odovzdá príslušnému okresnému dopravnému inšpektorátu (ODI), ktorý spravidla do 15 dní vydá formálne rozhodnutie o zadržaní vodičského preukazu podľa § 70 ods. 4 zákona č. 8/2009 Z. z.',
+          'Policajt zašle zadržaný preukaz príslušnému orgánu. Pri niektorých dôvodoch zadržania sa rozhodnutie vydáva do 15 dní, zákon však upravuje aj výnimky. Lehota na opravný prostriedok závisí od druhu a doručenia rozhodnutia.',
         ],
       },
       {
@@ -75,7 +75,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
         ],
         bullets: [
           'Pokuta sa ukladá s prihliadnutím na nameranú hodnotu, doterajšiu kartu vodiča a okolnosti skutku.',
-          'Zaplatenie uloženej pokuty v lehote je nevyhnutnou podmienkou pre neskoršiu žiadosť o upustenie od zvyšku zákazu po polovici trestu.',
+          'Podmienky prípadnej žiadosti o upustenie od zvyšku zákazu závisia od druhu konania a zákonných výnimiek.',
           'Pri pochybnostiach o priebehu merania je kľúčová 15-dňová lehota na prípadné odvolanie.',
         ],
       },
@@ -91,12 +91,12 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Môžem požiadať o skrátenie zákazu činnosti na polovicu?',
         answer:
-          'Áno. Podľa § 14 ods. 3 zákona o priestupkoch možno najskôr po uplynutí polovice uloženej doby zákazu požiadať správny orgán o upustenie od výkonu jeho zvyšku, ak ste uhradili pokutu a preukážete, že ďalší výkon sankcie už nie je potrebný.',
+          'V niektorých prípadoch možno po uplynutí polovice zákazu požiadať o upustenie od jeho zvyšku. Podmienky, výnimky a započítanie doby zadržania si overte podľa rozhodnutia a s odborníkom; vyhovenie nie je automatické.',
       },
       {
         question: 'Musím robiť nové skúšky v autoškole?',
         answer:
-          'Pri zákaze činnosti kratšom ako 2 roky sa preskúšanie odbornej spôsobilosti (testy a jazda) spravidla nevyžaduje, pokiaľ nejde o opakované závažné priestupky alebo osobitné rozhodnutie dopravného inšpektorátu.',
+          'Povinnosť preskúšania závisí od právneho režimu a konkrétnych okolností. Overte ju podľa rozhodnutia príslušného orgánu.',
       },
     ],
     recommendedReason: 'alcohol',
@@ -113,9 +113,9 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     legalBasis: '§ 289 Trestného zákona č. 300/2005 Z. z.',
     readTimeMinutes: 7,
     updatedLabel: 'Aktualizované 2026',
-    lead: 'Nameranie hodnoty od 0,48 mg/l etanolu vo vydychovanom vzduchu (približne 1,00 ‰ v krvi) alebo odmietnutie vyšetrenia na zistenie návykovej látky napĺňa skutkovú podstatu prečinu ohrozenia pod vplyvom návykovej látky podľa § 289 Trestného zákona.',
+    lead: 'Vyššia nameraná hodnota alkoholu alebo odmietnutie vyšetrenia môže viesť k podozreniu z trestného činu podľa § 289 Trestného zákona. Rozhodujú zákonné podmienky a okolnosti konkrétneho prípadu, nie samotná orientačná hranica.',
     warningNote:
-      'Ide o trestné konanie so zápisom do registra trestov. Všeobecné internetové vzory v trestnej veci nenahrádzajú individuálnu obhajobu dopravným advokátom.',
+      'Podozrenie neznamená odsúdenie ani automatický zápis v registri trestov. V trestnej veci odporúčame individuálnu konzultáciu s obhajcom.',
     sections: [
       {
         heading: 'Superrýchle konanie a prvé hodiny po zadržaní',
@@ -140,12 +140,12 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Je odmietnutie dychovej skúšky miernejšie ako nafúkanie nad 1 promile?',
         answer:
-          'Nie. Podľa § 289 ods. 2 Trestného zákona sa odmietnutie podrobiť sa vyšetreniu na zistenie návykovej látky posudzuje rovnako prísne ako jazda v stave vylučujúcom spôsobilosť (nad 1 ‰) a súdy ho spravidla hodnotia bez poľahčujúcich okolností.',
+          'Odmietnutie vyšetrenia môže naplniť § 289 ods. 2 Trestného zákona, ak sú splnené jeho podmienky, vrátane toho, že vyšetrenie nie je spojené s nebezpečenstvom pre zdravie. Konkrétne okolnosti posudzuje príslušný orgán.',
       },
       {
         question: 'Kedy môžem požiadať súd o vrátenie vodičského preukazu po polovici trestu?',
         answer:
-          'Až po reálnom uplynutí polovice doby zákazu (do ktorej sa započítava aj doba zadržania VP od dňa kontroly). K žiadosti je vhodné doložiť doklad o zaplatení peňažného trestu a potvrdenie o absolvovaní odborného poradenstva.',
+          'Možnosť upustenia závisí od zákonných podmienok a výnimiek. Začiatok výkonu zákazu a započítanie doby zadržania si overte podľa rozhodnutia a s advokátom.',
       },
     ],
     recommendedReason: 'alcohol',
@@ -156,7 +156,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     slug: 'nezaplatena-blokova-pokuta-71',
     title: 'Zadržaný vodičák pre nezaplatenú blokovú pokutu (§ 71): Ako ho získať späť za pár dní',
     metaDescription:
-      'Ak vám policajt zadržal vodičský preukaz podľa § 71 len preto, že ste nemali peniaze na zaplatenie blokovej pokuty, po úhrade do 15 dní vám ho bezodkladne vrátia.',
+      'Postup pri zadržaní preukazu podľa § 71 pre nezaplatenú blokovú pokutu. Lehotu úhrady a spôsob vrátenia overte podľa dokladov a u príslušného orgánu.',
     category: 'pokuty',
     categoryLabel: 'Pokuty & exekúcie',
     legalBasis: '§ 71 ods. 1 až 3 zákona č. 8/2009 Z. z.',
@@ -164,7 +164,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     updatedLabel: 'Aktualizované 2026',
     lead: 'Zadržanie vodičského preukazu podľa § 71 nie je zákazom činnosti. Slúži len ako dočasné zabezpečenie úhrady blokovej pokuty, s ktorou ste na mieste súhlasili, ale nemali ste pri sebe dostatočnú hotovosť alebo funkčnú platobnú kartu.',
     warningNote:
-      'Ak pokutu neuhradíte v zákonnej lehote 15 dní, dopravný inšpektorát ju začne vymáhať a vrátenie preukazu sa zbytočne skomplikuje.',
+      'Lehotu splatnosti pokuty si overte na doklade o pokute. Povolenie ďalšej jazdy na potvrdení podľa § 71 nie je samo osebe lehotou splatnosti pokuty.',
     sections: [
       {
         heading: 'Presný 3-krokový postup vrátenia podľa § 71',
@@ -172,7 +172,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
           'Pri kontrole vám policajt vydá blok na pokutu nezaplatenú na mieste a potvrdenie o zadržaní vodičského preukazu. V potvrdení zvyčajne vyznačí povolenie na ďalšiu jazdu na území SR po dobu 15 dní.',
         ],
         bullets: [
-          'Krok 1: Uhradíte celú sumu pokuty (poštovým poukazom alebo bankovým prevodom so správnym variabilným symbolom) najneskôr do 15 dní.',
+          'Krok 1: Overte lehotu a spôsob úhrady na doklade o pokute a uschovajte si potvrdenie o platbe.',
           'Krok 2: Pripravíte krátku písomnú žiadosť o vrátenie vodičského preukazu podľa § 71 ods. 2 a priložíte doklad o zaplatení.',
           'Krok 3: Dostavíte sa na príslušný okresný dopravný inšpektorát — po overení úhrady vám preukaz bezodkladne vydajú späť.',
         ],
@@ -210,7 +210,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Od akého dňa sa počíta polovica zákazu',
         paragraphs: [
-          'Do doby výkonu zákazu činnosti sa spravidla započítava aj doba, počas ktorej vám bol vodičský preukaz zadržaný ešte pred právoplatnosťou rozhodnutia (ak vám nebola povolená jazda). Žiadosť má zmysel podávať najskôr v deň uplynutia presnej polovice zákazu.',
+          'Začiatok výkonu zákazu a prípadné započítanie doby zadržania závisia od druhu konania a rozhodnutia. Presný dátum a prípadné zákonné výnimky overte u príslušného orgánu alebo s advokátom.',
         ],
       },
       {
@@ -229,7 +229,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Čo ak žiadosť podám o mesiac skôr, pred uplynutím polovice zákazu?',
         answer:
-          'Správny orgán alebo súd takúto predčasnú žiadosť spravidla zamietne pre nesplnenie zákonnej časovej podmienky. Vždy overte presný dátum v našej kalkulačke.',
+          'Predčasná žiadosť nemusí spĺňať zákonné podmienky. Presný dátum, započítanie doby zadržania a zákonné výnimky overte u príslušného orgánu alebo s advokátom; kalkulačka ich spoľahlivo neurčí.',
       },
       {
         question: 'Koľko trvá rozhodnutie o upustení od zvyšku zákazu?',
@@ -367,7 +367,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     updatedLabel: 'Aktualizované 2026',
     lead: 'Veľká časť zadržaných vodičských preukazov na Slovensku nevzniká pri jazde priamo z baru, ale nasledujúce ráno cestou do práce. Vodič sa cíti triezvy a vyspatý, no pečeň ešte nedokončila odbúravanie večerného alkoholu.',
     warningNote:
-      'Žiadna online kalkulačka nemôže garantovať 0,00 ‰ v dychu. Jedinou spoľahlivou ochranou pred rannou kontrolou je kvalitný kalibrovaný elektrochemický alkohol tester.',
+      'Online kalkulačka ani osobný alkohol tester nezaručujú nulovú hladinu ani bezpečnú jazdu. Ak máte pochybnosti, neveďte vozidlo a zvoľte iný spôsob dopravy.',
     sections: [
       {
         heading: 'Biologický limit odbúravania (0,10 – 0,15 ‰ za hodinu)',
@@ -379,7 +379,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Praktický príklad večera a ranného odchodu',
         paragraphs: [
-          'Ak 80 kg muž vypije medzi 20:00 a polnocou 4 dvanásťstupňové pivá a dva poldecáky destilátu, vrcholná hladina sa môže pohybovať okolo 1,30 ‰. Úplné odbúranie na 0,00 ‰ trvá približne 10 až 12 hodín — o 7:00 ráno môže stále nafúkať nad 0,20 mg/l (cca 0,40 ‰), čo znamená okamžité zadržanie vodičského preukazu.',
+          'Po večernej konzumácii môže alkohol pretrvať aj nasledujúce ráno. Čas odbúravania sa medzi ľuďmi líši a podľa počtu nápojov nemožno spoľahlivo určiť, kedy je bezpečné šoférovať.',
         ],
       },
     ],
@@ -387,7 +387,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Aký alkohol tester má zmysel kúpiť na rannú kontrolu?',
         answer:
-          'Vyhnite sa lacným polovodičovým testerom za 20 €, ktoré rýchlo strácajú presnosť. Spoľahlivé sú výlučne testery s elektrochemickým (fuel-cell) senzorom s pravidelnou kalibráciou raz za 6 až 12 mesiacov.',
+          'Výsledok osobného testera môže ovplyvniť jeho kvalita, kalibrácia a spôsob použitia. Riaďte sa pokynmi výrobcu; ani výsledok 0,00 nemusí zaručiť bezpečnú jazdu.',
       },
     ],
     recommendedReason: 'alcohol',
@@ -452,7 +452,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
     priceRangeEur: '320 € – 490 €',
     bestFor: 'Ranné previerky vodičov vo firemných flotilách a logistike',
     highlights: [
-      'Pasívny bezkontaktný režim overí nulu do 3 sekúnd bez spotreby náustkov',
+      'Pasívny režim môže slúžiť na orientačný skríning; jeho možnosti závisia od konkrétneho prístroja',
       'Znižuje riziko pracovných nehôd a straty firemných vodičov',
       'Možnosť exportu záznamov pre internú evidenciu BOZP',
     ],

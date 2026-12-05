@@ -575,7 +575,7 @@ Na základe uvedených skutočností žiadam príslušný orgán o posúdenie mo
     }
 
     // appeal_retention_decision_70
-    return `Dňa ${f.retentionDate} bolo vydané rozhodnutie o zadržaní môjho vodičského preukazu č. ${f.licenseNumber} pod č. k. ${f.caseNumber} podľa § 70 zákona č. 8/2009 Z. z. o cestnej premávke.
+    return `Napádam rozhodnutie o zadržaní môjho vodičského preukazu č. ${f.licenseNumber}, vedené pod č. k. ${f.caseNumber}. Dátum vydania a doručenia rozhodnutia uveďte v odôvodnení podľa skutočnosti.
 
 Proti predmetnému rozhodnutiu týmto podávam
 
@@ -705,7 +705,7 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
 
   private getDefaultArgumentsForTemplate(id: DocumentTemplateId): string {
     if (id === 'return_unpaid_fine_71') {
-      return 'Priloženým potvrdením o úhrade preukazujem, že bloková pokuta bola zaplatená v plnej výške do 15 dní od zadržania vodičského preukazu. Dôvody zadržania podľa § 71 ods. 1 zákona č. 8/2009 Z. z. týmto zanikli.';
+      return 'Uveďte skutočný dátum úhrady a priložte doklad o zaplatení. Pred podaním overte všetky údaje a podmienky vrátenia preukazu.';
     }
     if (id === 'return_after_ban_70') {
       return 'V prílohe predkladám lekársky posudok o zdravotnej spôsobilosti, doklad o psychickej spôsobilosti a potvrdenie o absolvovaní odborného poradenstva u akreditovaného dopravného psychológa.';

@@ -20,6 +20,7 @@ export type SlovakRegion =
 
 export interface CalculationInput {
   reason: RetentionReason;
+  confirmedCalculation?: boolean;
   alcoholValue: number; // e.g., 0.35 permille or mg/l
   alcoholUnit: AlcoholUnit;
   retentionDate: string; // YYYY-MM-DD
@@ -50,7 +51,7 @@ export interface TimelineStep {
 }
 
 export interface CalculationResult {
-  classification: 'priestupok' | 'trestny_cin' | 'administrativne_zadrzanie';
+  classification: 'priestupok' | 'trestny_cin' | 'nejasna' | 'administrativne_zadrzanie';
   classificationTitle: string;
   legalSection: string;
   severityLevel: 'low' | 'medium' | 'high';
@@ -223,7 +224,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'return_unpaid_fine_71',
     title: 'Žiadosť o vrátenie vodičského preukazu po zaplatení blokovej pokuty',
-    legalBasis: '§ 71 ods. 2 a 3 zákona č. 8/2009 Z. z. o cestnej premávke',
+    legalBasis: '§ 71 ods. 2 a 4 až 8 zákona č. 8/2009 Z. z. o cestnej premávke',
     priceEur: 9,
     categoryLabel: 'Všeobecný administratívny vzor',
     requiresLawyerWarning: false,
@@ -239,7 +240,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'return_after_ban_70',
     title: 'Žiadosť o vrátenie vodičského preukazu po uplynutí zákazu činnosti',
-    legalBasis: '§ 70 ods. 7 a § 91 zákona č. 8/2009 Z. z. o cestnej premávke',
+    legalBasis: '§ 70 a § 91 až 92 zákona č. 8/2009 Z. z. o cestnej premávke',
     priceEur: 12,
     categoryLabel: 'Všeobecný administratívny vzor',
     requiresLawyerWarning: false,
@@ -262,9 +263,9 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
     categoryLabel: 'Podanie s odporúčanou kontrolou advokáta',
     requiresLawyerWarning: true,
     shortDescription:
-      'Odôvodnená žiadosť správnemu orgánu alebo súdu o podmienečné upustenie od výkonu zvyšku zákazu viesť motorové vozidlá po vykonaní polovice trestu.',
+      'Vzor žiadosti o upustenie od zvyšku zákazu činnosti. V trestnej veci ide o podmienečné upustenie; podmienky a výnimky závisia od druhu konania.',
     whenToUse:
-      'Najskôr po uplynutí polovice uloženej doby zákazu činnosti, ak vodič preukázal svojim správaním, že ďalší výkon zákazu nie je potrebný a uhradil uloženú pokutu.',
+      'Možnosť podania a príslušné podmienky si overte podľa rozhodnutia, druhu konania a zákonných výnimiek. Započítanie doby zadržania nie je automatické.',
     attachmentsRequired: [
       'Doklad o zaplatení uloženej pokuty alebo trov konania',
       'Potvrdenie zamestnávateľa alebo čestné vyhlásenie o potrebe vodičského oprávnenia pre prácu či rodinu',
@@ -274,12 +275,12 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   {
     id: 'appeal_retention_decision_70',
     title: 'Odvolanie proti rozhodnutiu o zadržaní vodičského preukazu',
-    legalBasis: '§ 70 ods. 4 zákona č. 8/2009 Z. z. v spojení s § 53 a nasl. Správneho poriadku',
+    legalBasis: '§ 70 ods. 7 zákona č. 8/2009 Z. z. v spojení s § 53 a nasl. Správneho poriadku',
     priceEur: 19,
     categoryLabel: 'Podanie s odporúčanou kontrolou advokáta',
     requiresLawyerWarning: true,
     shortDescription:
-      'Štruktúrovaný návrh odvolania v 15-dňovej zákonnej lehote proti rozhodnutiu orgánu Policajného zboru o zadržaní vodičského preukazu.',
+      'Vzor odvolania proti rozhodnutiu o zadržaní vodičského preukazu. Prípustnosť, lehotu a spôsob podania overte podľa poučenia a dátumu doručenia.',
     whenToUse:
       'Ak nesúhlasíte s dôvodmi zadržania uvedenými v rozhodnutí dopravného inšpektorátu, alebo ak pominuli zákonné dôvody na ďalšie zadržiavanie preukazu.',
     attachmentsRequired: [
@@ -504,7 +505,7 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
     timeframe: 'Ihneď po kontrole',
     description:
       'Policajt je povinný vydať vám písomné potvrdenie na mieste. Overte, či je v ňom zaškrtnuté povolenie na ďalšiu jazdu (najviac na 15 dní a len na území SR). Ak povolenie udelené nie je, nesmiete pokračovať v jazde.',
-    legalNote: '§ 70 ods. 2 a 3 zákona č. 8/2009 Z. z.',
+    legalNote: '§ 70 ods. 4 a § 71 ods. 2 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-2',
@@ -518,11 +519,11 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
   {
     id: 'chk-3',
     stepNumber: '03',
-    title: 'Pri nezaplatenej blokovej pokute uhrádzajte do 15 dní',
-    timeframe: 'Do 15 dní (§ 71)',
+    title: 'Overte lehotu úhrady blokovej pokuty',
+    timeframe: 'Podľa dokladu o pokute',
     description:
-      'Ak bol vodičský preukaz zadržaný len pre nedostatok hotovosti pri blokovej pokute (§ 71), po jej úhrade do 15 dní a predložení dokladu na dopravnom inšpektoráte vám preukaz bezodkladne vrátia bez správneho konania.',
-    legalNote: '§ 71 ods. 2 zákona č. 8/2009 Z. z.',
+      'Pri zadržaní podľa § 71 ods. 1 má úhrada v 15-dňovej lehote z potvrdenia význam pre postup vrátenia podľa odsekov 4 a 5. Uschovajte si doklad o úhrade a overte postup u príslušného orgánu.',
+    legalNote: '§ 71 ods. 2, 4 a 5 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-4',
@@ -530,16 +531,16 @@ export const SECOND_START_CHECKLIST: SecondStartChecklistItem[] = [
     title: 'Sledujte poštovú schránku alebo e-Schránku (Slovensko.sk)',
     timeframe: '1. až 15. deň',
     description:
-      'Dopravný inšpektorát spravidla do 15 dní vydá rozhodnutie o zadržaní vodičského preukazu. Nepreberanie zásielok nepomáha — uplatňuje sa fikcia doručenia a plynie 15-dňová lehota na prípadné odvolanie.',
-    legalNote: '§ 70 ods. 4 zákona č. 8/2009 Z. z.',
+      'Rozhodnutie o zadržaní sa nevydáva pri každom dôvode zadržania. Ak vám príde rozhodnutie, overte poučenie o opravnom prostriedku a dátum doručenia; pri splnení zákonných podmienok môže nastať aj fikcia doručenia.',
+    legalNote: '§ 70 ods. 7 zákona č. 8/2009 Z. z.',
   },
   {
     id: 'chk-5',
     stepNumber: '05',
-    title: 'Naplánujte povinné vyšetrenia s predstihom pred koncom zákazu',
-    timeframe: '6–8 týždňov pred návratom',
+    title: 'Overte nariadené vyšetrenia a ich lehoty',
+    timeframe: 'Podľa doručeného rozhodnutia',
     description:
-      'Odborné poradenstvo u dopravného psychológa trvá niekoľko týždňov (viaceré stretnutia v rozostupoch). Nečakajte na posledný deň zákazu činnosti — objednajte sa vopred.',
+      'Ak vám orgán nariadil vyšetrenie alebo poradenstvo, riaďte sa lehotami v rozhodnutí. Pri preskúmaní psychiatrom podľa § 91 ods. 4 zákon stanovuje lehotu 30 dní od doručenia rozhodnutia; nečakajte až na koniec zákazu.',
     legalNote: '§ 91 ods. 4 zákona č. 8/2009 Z. z.',
   },
 ];
@@ -556,15 +557,15 @@ export const PREVENTION_QUIZ_QUESTIONS: PreventionQuizQuestion[] = [
   {
     id: 'q1',
     question:
-      'Od akej nameranej hodnoty alkoholu v dychu ide na Slovensku spravidla o prečin ohrozenia pod vplyvom návykovej látky (§ 289 Trestného zákona)?',
+      'Ako sa posudzuje možné trestnoprávne riziko pri alkohole alebo odmietnutí vyšetrenia?',
     options: [
-      'Od 0,15 mg/l (cca 0,31 ‰)',
-      'Od 0,48 mg/l (cca 1,00 ‰) alebo pri odmietnutí vyšetrenia',
-      'Až od 1,00 mg/l (cca 2,08 ‰)',
+      'Vždy rozhoduje výlučne jedna presná nameraná hodnota',
+      'Podľa zákonných podmienok a okolností konkrétneho prípadu',
+      'Odmietnutie vyšetrenia nikdy nemá právne následky',
     ],
     correctIndex: 1,
     explanation:
-      'Hranica 0,48 mg/l etanolu vo vydychovanom vzduchu (zodpovedá približne 1,00 ‰ v krvi) predstavuje na Slovensku prah trestného činu podľa § 289 TZ SR. Rovnako sa ako trestný čin posudzuje odmietnutie dychovej skúšky alebo lekárskeho vyšetrenia.',
+      'Hodnota 1,00 ‰ je orientačný údaj používaný v praxi, nie automatická zákonná hranica. Pri odmietnutí vyšetrenia sú dôležité aj jeho zákonné podmienky vrátane rizika pre zdravie.',
   },
   {
     id: 'q2',
@@ -577,20 +578,20 @@ export const PREVENTION_QUIZ_QUESTIONS: PreventionQuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Pečeň odbúrava alkohol konštantnou rýchlosťou približne 0,10 až 0,15 ‰ za hodinu. Káva, sprcha či fyzický pohyb len dočasne potlačia únavu, no hladinu alkoholu v dychu neznížia. Po večerných 4 pivách alebo fľaši vína býva vodič o 7:00 ráno stále nad zákonným limitom.',
+      'Rýchlosť odbúravania je individuálna a odhad nezaručuje nulovú hladinu ani bezpečnú jazdu. Káva, sprcha či fyzický pohyb odbúravanie spoľahlivo neurýchlia; pri pochybnostiach nejazdite.',
   },
   {
     id: 'q3',
     question:
-      'Čo sa stane, ak vodičovi zadržia vodičský preukaz podľa § 71 len preto, že nemal pri sebe peniaze na zaplatenie blokovej pokuty, a pokutu uhradí do 15 dní?',
+      'Čo má vodič urobiť po zaplatení blokovej pokuty, pre ktorú mu bol zadržaný vodičský preukaz podľa § 71?',
     options: [
       'Musí absolvovať psychotesty a nové skúšky v autoškole',
-      'Dopravný inšpektorát mu po predložení dokladu o zaplatení vodičský preukaz bezodkladne vráti',
+      'Uschovať doklad o úhrade a overiť postup vrátenia u príslušného orgánu',
       'Preukaz ostáva zadržaný minimálne 6 mesiacov',
     ],
     correctIndex: 1,
     explanation:
-      'Pri zadržaní podľa § 71 (ochota zaplatiť blokovú pokutu, ale chýbajúca hotovosť na mieste) nejde o zákaz činnosti. Ak pokutu uhradíte do 15 dní a preukážete úhradu príslušnému dopravnému inšpektorátu, vodičský preukaz sa vám bezodkladne vráti.',
+      'Pri zadržaní podľa § 71 si overte lehotu úhrady na doklade o pokute a postup vrátenia u príslušného orgánu. Zohľadniť treba aj prípadné iné dôvody zadržania.',
   },
   {
     id: 'q4',
@@ -603,6 +604,6 @@ export const PREVENTION_QUIZ_QUESTIONS: PreventionQuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      'Podľa § 14 zákona o priestupkoch (a obdobne § 69 Trestného zákona) možno po uplynutí polovice zákazu činnosti požiadať o podmienečné upustenie od výkonu jeho zvyšku, ak vodič riadne plnil uložené povinnosti (napr. uhradil pokutu a absolvoval nariadené odborné poradenstvo).',
+      'Možnosť upustenia závisí od druhu konania, splnenia zákonných podmienok a výnimiek. Započítanie doby zadržania a presný dátum overte podľa rozhodnutia a s odborníkom.',
   },
 ];

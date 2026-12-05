@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, HostListener, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -33,7 +33,7 @@ import {
               Kalkulačka vrátenia vodičského preukazu, lehôt a nákladov
             </h1>
             <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-              Zadajte okolnosti zadržania vodičského preukazu. Kalkulačka okamžite vyhodnotí právnu kvalifikáciu (priestupok vs. trestný čin), vypočíta zákonné termíny vrátane polovice zákazu pre žiadosť o upustenie od zvyšku trestu a zostaví odhad povinných nákladov.
+              Zadajte okolnosti zadržania vodičského preukazu. Výsledky, termíny aj náklady sú iba orientačné a nenahrádzajú rozhodnutie úradu ani individuálnu právnu radu.
             </p>
           </div>
 
@@ -75,9 +75,20 @@ import {
             </button>
           </div>
 
+          <div class="mt-4 flex flex-wrap gap-3 text-sm">
+            <button type="button" (click)="wizardMode.set(true)" [attr.aria-pressed]="wizardMode()" class="font-semibold text-[#0F1D36] underline">Sprievodca krok za krokom</button>
+            <button type="button" (click)="wizardMode.set(false)" [attr.aria-pressed]="!wizardMode()" class="font-semibold text-[#0F1D36] underline">Úplný formulár</button>
+          </div>
+          @if (wizardMode()) {
+            <div class="mt-4 rounded-lg bg-[#FBF9F5] p-4" aria-live="polite">
+              <p class="text-xs font-semibold uppercase text-[#B45309]">Krok {{ wizardStep() + 1 }} z 6</p>
+              <h3 class="mt-1 text-lg font-semibold text-[#0F1D36]">{{ wizardTitles[wizardStep()] }}</h3>
+              <p class="mt-1 text-sm text-slate-600">{{ wizardDescriptions[wizardStep()] }}</p>
+            </div>
+          }
           <div class="mt-5 space-y-5">
             <!-- Dôvod zadržania -->
-            <div>
+            <div [hidden]="wizardMode() && wizardStep() !== 0">
               <label for="reason-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                 1. Hlavný dôvod zadržania preukazu
               </label>
@@ -98,7 +109,7 @@ import {
 
             <!-- Alkohol hodnoty (len ak je dôvod alcohol) -->
             @if (currentInput().reason === 'alcohol') {
-              <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
+              <div [hidden]="wizardMode() && wizardStep() !== 1" class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <label for="alcohol-input" class="text-xs font-semibold uppercase tracking-wider text-[#0F1D36]">
                     Nameraná hodnota alkoholu
@@ -194,7 +205,7 @@ import {
 
             <!-- Dátum zadržania a Kraj -->
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+              <div [hidden]="wizardMode() && wizardStep() !== 2">
                 <label for="date-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                   2. Dátum zadržania VP
                 </label>
@@ -207,7 +218,7 @@ import {
                 />
               </div>
 
-              <div>
+              <div [hidden]="wizardMode() && wizardStep() !== 4">
                 <label for="region-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                   3. Kraj konania (ODI)
                 </label>
@@ -226,10 +237,11 @@ import {
 
             <!-- Dĺžka zákazu v mesiacoch (ak nie je § 71 pokuta) -->
             @if (currentInput().reason !== 'unpaid_fine') {
-              <div>
+              <div [hidden]="wizardMode() && wizardStep() !== 3">
+                <p class="text-sm text-slate-600">Zadajte len dĺžku zákazu podľa rozhodnutia. Ak zákaz ešte nebol uložený alebo jeho dĺžku nepoznáte, ponechajte 0; aplikácia ju neodhadne.</p>
                 <div class="flex items-center justify-between">
                   <label for="ban-months" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    4. Uložená alebo očakávaná dĺžka zákazu (v mesiacoch)
+                    4. Dĺžka uloženého zákazu (v mesiacoch)
                   </label>
                   <span class="font-mono-tabular text-sm font-semibold text-[#0F1D36]">
                     {{ currentInput().imposedBanMonths }} mes.
@@ -238,7 +250,7 @@ import {
                 <input
                   id="ban-months"
                   type="range"
-                  min="3"
+                  min="0"
                   max="60"
                   step="1"
                   formControlName="imposedBanMonths"
@@ -246,7 +258,7 @@ import {
                   class="mt-2 w-full accent-[#B45309]"
                 />
                 <div class="mt-1 flex justify-between font-mono-tabular text-[11px] text-slate-500">
-                  <span>3 mes.</span>
+                  <span>0 — neznáme</span>
                   <span>12 mes. (1 rok)</span>
                   <span>24 mes. (2 roky)</span>
                   <span>60 mes.</span>
@@ -256,17 +268,17 @@ import {
 
             <!-- Doplnkové okolnosti -->
             <div class="space-y-2.5 border-t border-[#E5E0D5] pt-4">
-              <label class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
+              <label [hidden]="wizardMode() && wizardStep() !== 2" class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
                 <input
                   type="checkbox"
                   formControlName="tempDrivingAllowed"
                   (change)="onFormChange()"
                   class="mt-0.5 rounded border-slate-300 accent-[#0F1D36]"
                 />
-                <span>Policajt mi v potvrdení povolil dočasnú jazdu na 15 dní (§ 70 ods. 3)</span>
+                <span>V potvrdení mám povolenú ďalšiu jazdu (§ 70 ods. 4 alebo § 71 ods. 2)</span>
               </label>
 
-              <label class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
+              <label [hidden]="wizardMode() && wizardStep() !== 3" class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
                 <input
                   type="checkbox"
                   formControlName="repeatOffenseIn12Months"
@@ -277,7 +289,23 @@ import {
               </label>
             </div>
 
+            @if (wizardMode() && wizardStep() === 5) {
+              <div class="rounded-lg border border-[#E5E0D5] p-4 text-sm text-slate-700">
+                <p>Dátum zadržania: {{ currentInput().retentionDate }} · Kraj: {{ currentInput().region }}</p>
+                <p class="mt-2">{{ liveResult().classificationTitle }}</p>
+                <p class="mt-2">Dĺžka zákazu: {{ currentInput().imposedBanMonths ? currentInput().imposedBanMonths + ' mesiacov (zadaný údaj)' : 'neznáma — bez odhadu' }}.</p>
+                <p class="mt-2">Pred potvrdením si overte všetky odpovede. Termíny a výsledky nie sú právnym posúdením.</p>
+              </div>
+            }
+            @if (wizardError()) { <p role="alert" class="text-sm font-semibold text-[#991B1B]">{{ wizardError() }}</p> }
+            @if (wizardMode()) {
+              <div class="flex gap-3">
+                <button type="button" [disabled]="wizardStep() === 0" (click)="previousStep()" class="rounded-lg border border-[#0F1D36] px-4 py-2 text-sm font-semibold text-[#0F1D36] disabled:opacity-40">Späť</button>
+                @if (wizardStep() < 5) { <button type="button" (click)="nextStep()" class="rounded-lg bg-[#0F1D36] px-4 py-2 text-sm font-semibold text-white">Ďalej</button> }
+              </div>
+            }
             <button
+              [hidden]="wizardMode() && wizardStep() !== 5"
               type="submit"
               class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#92400E]"
             >
@@ -288,17 +316,18 @@ import {
         </form>
 
         <!-- Right 7 Cols: Live Calculation Result & Action Flow -->
-        <div class="space-y-6 lg:col-span-7">
+        <div [hidden]="wizardMode() && wizardStep() !== 5" class="space-y-6 lg:col-span-7">
+          <p class="rounded-lg border border-[#E5E0D5] bg-white p-4 text-sm text-slate-700">Všetky výsledky a termíny sú orientačné. Overte ich s príslušným orgánom alebo odborníkom.</p>
           <!-- Primary Qualification Banner -->
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
               <div class="flex items-center gap-2 text-xs">
-                @if (liveResult().classification === 'trestny_cin') {
+                @if (liveResult().classification === 'trestny_cin' || liveResult().classification === 'nejasna') {
                   <mat-icon class="text-[18px] text-[#991B1B]">warning</mat-icon>
-                  <span class="font-semibold text-[#991B1B]">Trestnoprávny režim (§ 289 TZ)</span>
+                  <span class="font-semibold text-[#991B1B]">Možné právne následky — vyžaduje individuálne posúdenie</span>
                 } @else if (liveResult().classification === 'priestupok') {
                   <mat-icon class="text-[18px] text-[#B45309]">gavel</mat-icon>
-                  <span class="font-semibold text-[#B45309]">Správne / priestupkové konanie</span>
+                  <span class="font-semibold text-[#B45309]">Možné správne alebo priestupkové konanie</span>
                 } @else {
                   <mat-icon class="text-[18px] text-[#166534]">info</mat-icon>
                   <span class="font-semibold text-[#166534]">Administratívny režim zadržania</span>
@@ -335,34 +364,22 @@ import {
               </div>
 
               <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
-                <div class="text-xs text-slate-500">
-                  @if (currentInput().reason === 'unpaid_fine') {
-                    Lehota na úhradu pokuty bez konania (§ 71)
-                  } @else {
-                    Lehota na vydanie rozhodnutia o zadržaní (15 dní)
-                  }
-                </div>
-                <div class="mt-1 font-mono-tabular text-lg font-semibold text-[#B45309]">
-                  do {{ liveResult().decisionDeadlineDate }}
-                </div>
+                <div class="text-xs text-slate-500">Lehoty a ďalší postup</div>
+                <p class="mt-1 text-sm font-semibold text-[#0F1D36]">Overte podľa potvrdenia a rozhodnutia príslušného orgánu.</p>
+                <p class="mt-1 text-xs text-slate-600">Rozhodnutie o zadržaní sa nevydáva vo všetkých prípadoch; lehota na úhradu pokuty sa posudzuje osobitne.</p>
               </div>
 
               <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-4">
-                <div class="text-xs text-slate-500">Najskôr možná žiadosť po 1/2 zákazu</div>
-                <div class="mt-1 font-mono-tabular text-lg font-semibold text-[#0F1D36]">
-                  @if (liveResult().halfBanDate) {
-                    od {{ liveResult().halfBanDate }}
-                  } @else {
-                    Neuplatňuje sa (bez zákazu činnosti)
-                  }
-                </div>
+                <div class="text-xs text-slate-500">Žiadosť po polovici zákazu</div>
+                <p class="mt-1 text-sm font-semibold text-[#0F1D36]">Dátum ani nárok nemožno určiť z dátumu zadržania.</p>
+                <p class="mt-1 text-xs text-slate-600">Začiatok výkonu, započítanie zadržania a výnimky overte podľa rozhodnutia a zákona.</p>
               </div>
             </div>
 
             <!-- Mandatory Requirements Checklist -->
             <div class="mt-6 border-t border-[#E5E0D5] pt-5">
               <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Povinnosti pred vrátením vodičského preukazu
+                Možné povinnosti — overte podľa rozhodnutia
               </h3>
               <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div class="flex items-center gap-2.5 text-xs">
@@ -376,7 +393,7 @@ import {
                   <span class="text-slate-700">
                     Lekárske preskúmanie spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresMedicalExam ? 'Vyžaduje sa' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresMedicalExam ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -392,7 +409,7 @@ import {
                   <span class="text-slate-700">
                     Psychická spôsobilosť (psychotesty):
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresPsychEvaluation ? 'Vyžaduje sa' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresPsychEvaluation ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -408,7 +425,7 @@ import {
                   <span class="text-slate-700">
                     Odborné poradenstvo u psychológa:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresExpertCounseling ? 'Vyžaduje sa (§ 91 ods. 4)' : 'Nevyžaduje sa' }}
+                      {{ liveResult().requiresExpertCounseling ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -424,7 +441,7 @@ import {
                   <span class="text-slate-700">
                     Preskúšanie odbornej spôsobilosti:
                     <strong class="text-[#0F1D36]">
-                      {{ liveResult().requiresDrivingSchoolRetest ? 'Odporúčané / povinné' : 'Zvyčajne sa nevyžaduje' }}
+                      {{ liveResult().requiresDrivingSchoolRetest ? 'Overte podľa rozhodnutia' : 'Overte individuálne' }}
                     </strong>
                   </span>
                 </div>
@@ -440,11 +457,11 @@ import {
                   Orientačný rozpočet nákladov na návrat vodičského preukazu
                 </h3>
                 <p class="text-xs text-slate-500">
-                  Mimo samotnej pokuty uloženej správnym orgánom alebo súdom
+                  Len príklady možných výdavkov, nie určenie povinných nákladov. Výšku pokuty overte v rozhodnutí.
                 </p>
               </div>
               <div class="text-right">
-                <div class="text-xs text-slate-500">Odhad povinných výdavkov</div>
+                <div class="text-xs text-slate-500">Súčet vybraných modelových položiek</div>
                 <div class="font-mono-tabular text-lg font-semibold text-[#0F1D36]">
                   {{ liveResult().totalEstimatedMinEur }} € – {{ liveResult().totalEstimatedMaxEur }} €
                 </div>
@@ -458,7 +475,7 @@ import {
                     <div class="text-sm font-medium text-[#0F1D36]">
                       {{ item.label }}
                       <span class="text-xs font-normal text-slate-500">
-                        · {{ item.mandatory ? 'Povinný náklad' : 'Voliteľná asistencia' }}
+                        · {{ item.mandatory ? 'Možný náklad podľa prípadu' : 'Voliteľná asistencia' }}
                       </span>
                     </div>
                     <div class="text-xs text-slate-500">{{ item.note }}</div>
@@ -478,7 +495,7 @@ import {
             </div>
             <h3 class="mt-1 font-serif-editorial text-xl font-semibold">
               @if (liveResult().requiresLawyerReview) {
-                Váš prípad zahŕňa odvolanie alebo trestnoprávne riziko — využite dokument s kontrolou advokáta
+                Overte ďalší postup s odborníkom; vhodnosť podania závisí od rozhodnutia
               } @else {
                 Pripravte si formálnu žiadosť o vrátenie vodičského preukazu do PDF
               }
@@ -487,14 +504,16 @@ import {
               Všetky zadané údaje z kalkulačky automaticky prenesieme do generátora dokumentov alebo do Advokátskeho matchingu vo vašom kraji ({{ currentInput().region }}).
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              @if (currentInput().reason !== 'execution') {
               <button
                 type="button"
                 (click)="goToRecommendedDocument(liveResult().recommendedDocumentId)"
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[18px] shrink-0">description</mat-icon>
-                <span>Otvoriť odporúčaný dokument (9 – 19 €)</span>
+                <span>Otvoriť vzor podania a overiť jeho vhodnosť (9 – 19 €)</span>
               </button>
+              }
 
               <a
                 routerLink="/odbornici"
@@ -522,38 +541,79 @@ export class CalculatorPage {
   readonly caseState = inject(CaseState);
   private readonly router = inject(Router);
   readonly regions = SLOVAK_REGIONS;
+  readonly wizardMode = signal(true);
+  readonly wizardStep = signal(0);
+  readonly wizardError = signal('');
+  readonly wizardTitles = ['Dôvod zadržania', 'Nameraná hodnota', 'Dátum a povolenie jazdy', 'Zákaz a okolnosti', 'Kraj konania', 'Skontrolujte odpovede'];
+  readonly wizardDescriptions = ['Vyberte dôvod podľa potvrdenia alebo rozhodnutia.', 'Zadajte hodnotu a jednotku podľa výsledku merania.', 'Uveďte dátum z potvrdenia a prípadné povolenie dočasnej jazdy.', 'Zadajte známu dĺžku zákazu alebo ponechajte neznámu.', 'Vyberte kraj príslušného orgánu.', 'Pred uložením overte údaje aj orientačný výsledok.'];
+  private saved = false;
+  private readonly initialInput = this.caseState.calculationDraft() ?? this.caseState.activeInput();
 
   readonly calcForm = new FormGroup({
-    reason: new FormControl<RetentionReason>(this.caseState.activeInput().reason, {
+    reason: new FormControl<RetentionReason>(this.initialInput.reason, {
       nonNullable: true,
     }),
-    alcoholValue: new FormControl<number>(this.caseState.activeInput().alcoholValue, {
-      nonNullable: true,
-      validators: [Validators.min(0), Validators.max(5)],
+    alcoholValue: new FormControl<number | null>(this.caseState.hasConfirmedCalculation() || this.caseState.calculationDraft() ? this.initialInput.alcoholValue : null, {
+      validators: [Validators.required, Validators.min(0), Validators.max(5)],
     }),
-    alcoholUnit: new FormControl<AlcoholUnit>(this.caseState.activeInput().alcoholUnit, {
+    alcoholUnit: new FormControl<AlcoholUnit>(this.initialInput.alcoholUnit, {
       nonNullable: true,
     }),
-    retentionDate: new FormControl<string>(this.caseState.activeInput().retentionDate, {
+    retentionDate: new FormControl<string>(this.caseState.hasConfirmedCalculation() ? this.initialInput.retentionDate : '', {
       nonNullable: true,
       validators: [Validators.required],
     }),
-    tempDrivingAllowed: new FormControl<boolean>(this.caseState.activeInput().tempDrivingAllowed, {
+    tempDrivingAllowed: new FormControl<boolean>(this.initialInput.tempDrivingAllowed, {
       nonNullable: true,
     }),
-    imposedBanMonths: new FormControl<number>(this.caseState.activeInput().imposedBanMonths, {
+    imposedBanMonths: new FormControl<number>(this.caseState.hasConfirmedCalculation() ? this.initialInput.imposedBanMonths : 0, {
       nonNullable: true,
     }),
     repeatOffenseIn12Months: new FormControl<boolean>(
-      this.caseState.activeInput().repeatOffenseIn12Months,
+      this.initialInput.repeatOffenseIn12Months,
       { nonNullable: true }
     ),
-    region: new FormControl<SlovakRegion>(this.caseState.activeInput().region, {
+    region: new FormControl<SlovakRegion>(this.initialInput.region, {
       nonNullable: true,
     }),
   });
 
-  readonly currentInput = signal<CalculationInput>(this.caseState.activeInput());
+  readonly currentInput = signal<CalculationInput>(this.initialInput);
+
+  constructor() {
+    this.onFormChange();
+    this.caseState.calculationDraft.set(null);
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  beforeUnload(event: BeforeUnloadEvent): void {
+    if (this.calcForm.dirty && !this.saved) event.preventDefault();
+  }
+
+  canDeactivate(): boolean {
+    return this.saved || !this.calcForm.dirty || typeof window === 'undefined' || window.confirm('Neuložené odpovede sa stratia. Naozaj chcete odísť?');
+  }
+
+  previousStep(): void {
+    this.wizardError.set('');
+    const previous = this.wizardStep() - 1;
+    this.wizardStep.set(previous === 1 && this.currentInput().reason !== 'alcohol' ? 0 : Math.max(0, previous));
+  }
+
+  nextStep(): void {
+    this.onFormChange();
+    if (this.wizardStep() === 1 && this.calcForm.controls.alcoholValue.invalid) {
+      this.wizardError.set('Zadajte nameranú hodnotu od 0 do 5.');
+      return;
+    }
+    if (this.wizardStep() === 2 && this.calcForm.controls.retentionDate.invalid) {
+      this.wizardError.set('Zadajte dátum zadržania.');
+      return;
+    }
+    this.wizardError.set('');
+    const next = this.wizardStep() + 1;
+    this.wizardStep.set(next === 1 && this.currentInput().reason !== 'alcohol' ? 2 : Math.min(5, next));
+  }
 
   readonly liveResult = computed(() =>
     this.caseState.evaluateCalculation(this.currentInput())
@@ -578,6 +638,7 @@ export class CalculatorPage {
     if (current.alcoholUnit === unit) {
       return;
     }
+    this.calcForm.markAsDirty();
     const converted =
       unit === 'mgl'
         ? Number((current.alcoholValue / 2.083).toFixed(2))
@@ -590,6 +651,7 @@ export class CalculatorPage {
   }
 
   setQuickAlcohol(val: number, unit: AlcoholUnit): void {
+    this.calcForm.markAsDirty();
     this.calcForm.patchValue({
       reason: 'alcohol',
       alcoholValue: val,
@@ -599,14 +661,14 @@ export class CalculatorPage {
   }
 
   resetToDefault(): void {
-    const today = new Date().toISOString().slice(0, 10);
+    this.calcForm.markAsDirty();
     this.calcForm.patchValue({
       reason: 'alcohol',
-      alcoholValue: 0.35,
+      alcoholValue: null,
       alcoholUnit: 'permille',
-      retentionDate: today,
+      retentionDate: '',
       tempDrivingAllowed: false,
-      imposedBanMonths: 12,
+      imposedBanMonths: 0,
       repeatOffenseIn12Months: false,
       region: 'Bratislavský kraj',
     });
@@ -615,13 +677,18 @@ export class CalculatorPage {
 
   saveAndSyncToCase(): void {
     this.onFormChange();
+    if (this.calcForm.controls.retentionDate.invalid || (this.currentInput().reason === 'alcohol' && this.calcForm.controls.alcoholValue.invalid)) {
+      this.wizardError.set('Vyplňte platný dátum a pri alkohole aj nameranú hodnotu.');
+      if (this.wizardMode()) this.wizardStep.set(this.currentInput().reason === 'alcohol' && this.calcForm.controls.alcoholValue.invalid ? 1 : 2);
+      return;
+    }
+    if (this.caseState.hasConfirmedCalculation() && typeof window !== 'undefined' && !window.confirm('Nový výpočet prepíše časovú os a zruší označenia splnených krokov. Pripomienky a dokumenty zostanú zachované. Pokračovať?')) return;
     this.caseState.applyCalculationToCase(this.currentInput());
+    this.saved = true;
     this.router.navigate(['/moj-pripad']);
   }
 
   goToRecommendedDocument(docId: DocumentTemplateId): void {
-    this.onFormChange();
-    this.caseState.applyCalculationToCase(this.currentInput());
     this.caseState.preselectedTemplateId.set(docId);
     this.router.navigate(['/dokumenty']);
   }

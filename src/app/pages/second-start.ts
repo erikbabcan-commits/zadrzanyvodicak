@@ -242,7 +242,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               Centrum právnej pomoci (CPP)
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-600">
-              Občania v materiálnej núdzi (príjem do 1,4-násobku životného minima) majú nárok na bezplatné právne poradenstvo alebo ustanovenie obhajcu. Kancelárie CPP pôsobia vo všetkých krajských a vybraných okresných mestách SR.
+              Centrum právnej pomoci posudzuje splnenie zákonných podmienok vrátane príjmu, majetku a typu veci. Nárok ani bezplatné zastupovanie nie sú automatické; aktuálne podmienky a dostupnú pomoc si overte priamo v centre.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 font-mono-tabular text-xs text-slate-700">
               Infolinka CPP: 0650 105 100 · centrumpravnejpomoci.sk
@@ -255,7 +255,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               Žiadosť o odklad alebo splátky pokuty
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-600">
-              Ak vám bola v správnom konaní uložená pokuta (napr. 300 – 800 €) a jej jednorazová úhrada by ohrozila výživu rodiny, môžete požiadať dopravný inšpektorát o povolenie splátok. Riadne uhrádzanie je podmienkou pre upustenie po 1/2 zákazu.
+              Ak vám bola uložená pokuta a máte ťažkosti s jej úhradou, overte u príslušného orgánu, či možno požiadať o odklad alebo splátky. Podmienky prípadného upustenia od zákazu závisia od druhu konania a zákonných výnimiek.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 text-xs text-slate-700">
               Priložte potvrdenie o príjme alebo evidencii na ÚPSVaR
@@ -363,7 +363,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 Ako bezpečne dochádzať počas zadržania preukazu
               </h2>
               <p class="mt-1 text-xs text-slate-600">
-                Jazda v čase zadržania vodičského preukazu vedie k trestnému činu marenia výkonu úradného rozhodnutia (§ 348 TZ). Využite legálne alternatívy:
+                Ak nemáte povolenú ďalšiu jazdu alebo máte uložený zákaz, neveďte vozidlo. Právne následky závisia od okolností a príslušného rozhodnutia. Využite náhradnú dopravu:
               </p>
 
               <div class="mt-4 divide-y divide-[#E5E0D5] text-xs">
@@ -388,7 +388,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 <div class="py-3">
                   <div class="font-semibold text-[#0F1D36]">Mikromobilita a e-bicykle do 25 km/h</div>
                   <p class="mt-0.5 text-slate-600">
-                    Bicykel s pomocným elektrickým motorčekom do 250 W a 25 km/h nevyžaduje vodičské oprávnenie (platí nulová tolerancia alkoholu v zastavanom území).
+                    Pri elektrobicykli záleží na jeho právnej kategórii a technických parametroch. Aj cyklista musí dodržiavať pravidlá o alkohole; pri pochybnostiach nejazdite.
                   </p>
                 </div>
               </div>
@@ -407,7 +407,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                   <strong class="text-white">1. Potvrdenie o zadržaní:</strong> Policajt vám musí vydať potvrdenie a preukaz odoslať dopravnému inšpektorátu najneskôr nasledujúci pracovný deň.
                 </li>
                 <li>
-                  <strong class="text-white">2. Kontrolná dychová skúška alebo odber krvi:</strong> Pri pochybnostiach o výsledku dychovej skúšky máte právo požiadať o lekárske vyšetrenie odberom krvi.
+                  <strong class="text-white">2. Vyšetrenie a odber krvi:</strong> Ak máte pochybnosti o výsledku, oznámte ich policajtovi. Podmienky a postup vyšetrenia vrátane prípadného odberu krvi závisia od okolností a zákonného postupu.
                 </li>
                 <li>
                   <strong class="text-white">3. Zánik dôvodov zadržania:</strong> Orgán PZ je povinný v každom štádiu konania skúmať, či dôvody zadržania trvajú; ak pominú, preukaz musí bezodkladne vrátiť.

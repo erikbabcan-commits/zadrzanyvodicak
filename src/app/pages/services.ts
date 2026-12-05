@@ -96,7 +96,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>
-                <span>Presný zoznam lekárskych odberov a povinných príloh pred podaním na políciu</span>
+                <span>Orientačný prehľad príloh a vyšetrení; konkrétne požiadavky určia lekár a príslušný orgán</span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>

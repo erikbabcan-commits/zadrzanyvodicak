@@ -19,6 +19,37 @@ import { FirebaseService } from './firebase.service';
 
 const STORAGE_KEY = 'zadrzanyvodicak_case_state_v1';
 
+export function validCaseDate(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+}
+
+export function selectNextAction(timeline: TimelineStep[], reminders: CaseReminder[]) {
+  const items = [
+    ...timeline.filter((step) => step.status !== 'done').map((step) => ({
+      kind: 'step' as const, id: step.id, title: step.title, dueDate: step.dueDate,
+      description: step.description, actionLink: step.actionLink, actionLabel: step.actionLabel,
+    })),
+    ...reminders.filter((reminder) => !reminder.completed && reminder.id !== 'rem-init-1').map((reminder) => ({
+      kind: 'reminder' as const, id: reminder.id, title: reminder.title, dueDate: reminder.dueDate,
+      description: reminder.note, actionLink: undefined, actionLabel: undefined,
+    })),
+  ];
+  return items.sort((a, b) => {
+    const left = validCaseDate(a.dueDate);
+    const right = validCaseDate(b.dueDate);
+    return left && right ? left.localeCompare(right) : left ? -1 : right ? 1 : 0;
+  })[0] ?? null;
+}
+
+export function formatCaseDate(value: string): string {
+  const valid = validCaseDate(value);
+  if (!valid) return value || 'Bez dátumu';
+  const [year, month, day] = valid.split('-');
+  return `${day}.${month}.${year}`;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -36,7 +67,7 @@ export class CaseState {
     alcoholUnit: 'permille',
     retentionDate: this.formatDateIso(new Date()),
     tempDrivingAllowed: false,
-    imposedBanMonths: 12,
+    imposedBanMonths: 0,
     repeatOffenseIn12Months: false,
     region: 'Bratislavský kraj',
   };
@@ -47,9 +78,20 @@ export class CaseState {
   readonly editingDocument = signal<SavedDocument | null>(null);
   readonly cloudSyncing = signal<boolean>(false);
 
+  readonly calculationDraft = signal<CalculationInput | null>(null);
   readonly activeInput = computed(() => this.state().activeInput);
-  readonly lastResult = computed(() => this.state().lastResult);
-  readonly timeline = computed(() => this.state().timeline);
+  readonly hasConfirmedCalculation = computed(() => this.state().activeInput.confirmedCalculation === true);
+  readonly lastResult = computed(() => this.evaluateCalculation(this.state().activeInput));
+  readonly timeline = computed(() => {
+    const savedSteps = this.state().timeline;
+    return this.lastResult().generatedTimeline.map((step) => ({
+      ...step,
+      status: savedSteps.find((saved) => saved.id === step.id)?.status ?? step.status,
+    }));
+  });
+  readonly nextAction = computed(() => this.hasConfirmedCalculation()
+    ? selectNextAction(this.timeline(), this.state().reminders)
+    : null);
   readonly reminders = computed(() => this.state().reminders);
   readonly savedDocuments = computed(() => this.state().savedDocuments);
   readonly inquiries = computed(() => this.state().inquiries);
@@ -58,7 +100,7 @@ export class CaseState {
   readonly isCloudSynced = computed(() => this.firebase.isAuthenticated());
 
   readonly completedTimelineCount = computed(
-    () => this.state().timeline.filter((step) => step.status === 'done').length
+    () => this.timeline().filter((step) => step.status === 'done').length
   );
 
   constructor() {
@@ -101,10 +143,8 @@ export class CaseState {
 
   evaluateCalculation(input: CalculationInput): CalculationResult {
     const retentionDateObj = this.parseDate(input.retentionDate);
-    const decisionDeadlineDate = this.formatDateIso(this.addDays(retentionDateObj, 15));
-    const tempDrivingExpiryDate = input.tempDrivingAllowed
-      ? this.formatDateIso(this.addDays(retentionDateObj, 15))
-      : null;
+    const decisionDeadlineDate = '';
+    const tempDrivingExpiryDate = null;
 
     // Normalize alcohol to mg/l and permille (1 mg/l ≈ 2.083 permille, 0.48 mg/l ≈ 1.00 permille)
     const permille =
@@ -117,12 +157,12 @@ export class CaseState {
         : Number((input.alcoholValue / 2.083).toFixed(2));
 
     let classification: CalculationResult['classification'] = 'priestupok';
-    let classificationTitle = 'Závažný dopravný priestupok v správnom konaní';
+    let classificationTitle = 'Orientačné posúdenie dopravnej situácie';
     let legalSection = '§ 70 ods. 1 zákona č. 8/2009 Z. z. a § 22 zákona o priestupkoch';
     let severityLevel: CalculationResult['severityLevel'] = 'medium';
-    let fineRangeEur = '150 € – 800 €';
-    let banRangeText = 'Zákaz činnosti do 3 rokov (zvyčajne 6 – 18 mesiacov)';
-    let estimatedBanMonths = input.imposedBanMonths > 0 ? input.imposedBanMonths : 12;
+    let fineRangeEur = 'Závisí od skutku, právnej kvalifikácie a rozhodnutia';
+    let banRangeText = 'Závisí od rozhodnutia príslušného orgánu';
+    let estimatedBanMonths = input.imposedBanMonths > 0 ? input.imposedBanMonths : 0;
     let requiresPsychEvaluation = false;
     let requiresMedicalExam = false;
     let requiresExpertCounseling = false;
@@ -136,71 +176,48 @@ export class CaseState {
       classificationTitle = 'Prechodné zadržanie pre nezaplatenú blokovú pokutu (§ 71)';
       legalSection = '§ 71 ods. 1 a 2 zákona č. 8/2009 Z. z. o cestnej premávke';
       severityLevel = 'low';
-      fineRangeEur = 'Len uhradenie uloženej blokovej pokuty (bez novej sankcie)';
-      banRangeText = 'Bez zákazu činnosti (ak pokutu uhradíte v lehote)';
+      fineRangeEur = 'Výšku pokuty overte na doklade; ďalšie následky závisia od okolností';
+      banRangeText = 'Zadržanie podľa § 71 nie je samo osebe zákazom činnosti';
       estimatedBanMonths = 0;
       recommendedDocumentId = 'return_unpaid_fine_71';
       summaryAdvice =
-        'Ak pokutu uloženú na mieste uhradíte do 15 dní a predložíte doklad o zaplatení príslušnému dopravnému inšpektorátu, vodičský preukaz vám bezodkladne vrátia bez správneho konania a bez skúšok.';
-    } else if (input.reason === 'refusal' || (input.reason === 'alcohol' && (mgl >= 0.48 || permille >= 1.0))) {
-      classification = 'trestny_cin';
-      classificationTitle =
-        input.reason === 'refusal'
-          ? 'Podozrenie z prečinu ohrozenia pod vplyvom návykovej látky (odmietnutie vyšetrenia)'
-          : `Podozrenie z prečinu ohrozenia pod vplyvom návykovej látky (${permille.toFixed(2)} ‰ / ${mgl.toFixed(2)} mg/l)`;
-      legalSection = '§ 289 Trestného zákona č. 300/2005 Z. z. a § 70 zákona č. 8/2009 Z. z.';
+        'Podľa § 71 ods. 4 a 5 má úhrada počas 15 dní uvedených v potvrdení význam pre postup vrátenia. Po zaplatení informujte príslušný orgán; overte aj ďalšie nezaplatené pokuty a prípadné iné dôvody zadržania.';
+    } else if (input.reason === 'refusal' || input.reason === 'alcohol') {
+      classification = 'nejasna';
+      classificationTitle = input.reason === 'refusal'
+        ? 'Odmietnutie vyšetrenia — právne posúdenie závisí od okolností'
+        : `Alkohol za volantom — právne posúdenie závisí od okolností (${permille.toFixed(2)} ‰ / cca ${mgl.toFixed(2)} mg/l)`;
+      legalSection = '§ 289 Trestného zákona, § 22 zákona o priestupkoch a § 91 zákona č. 8/2009 Z. z.';
       severityLevel = 'high';
-      fineRangeEur = 'Peňažný trest alebo podmienečný trest odňatia slobody až na 1 rok';
-      banRangeText = 'Zákaz činnosti 1 rok až 10 rokov (v praxi pri prvom skutku často 18 – 36 mesiacov)';
-      estimatedBanMonths = input.imposedBanMonths > 0 ? input.imposedBanMonths : 24;
-      requiresPsychEvaluation = true;
       requiresMedicalExam = true;
       requiresExpertCounseling = true;
-      requiresDrivingSchoolRetest = estimatedBanMonths >= 24;
+      requiresPsychEvaluation = input.imposedBanMonths >= 24;
+      requiresDrivingSchoolRetest = input.imposedBanMonths > 0;
       requiresLawyerReview = true;
       recommendedDocumentId = 'appeal_retention_decision_70';
       summaryAdvice =
-        'Pri hodnote od 0,48 mg/l (cca 1,00 ‰) alebo pri odmietnutí skúšky ide o trestné konanie. Dôrazne odporúčame konzultáciu s dopravným advokátom ešte pred výsluchom a povinné naplánovanie lekárskeho posúdenia a odborného poradenstva u dopravného psychológa.';
-    } else if (input.reason === 'alcohol') {
-      classification = 'priestupok';
-      classificationTitle = `Dopravný priestupok — alkohol pod trestnou hranicou (${permille.toFixed(2)} ‰ / ${mgl.toFixed(2)} mg/l)`;
-      legalSection = '§ 22 ods. 1 písm. e) zákona č. 372/1990 Zb. o priestupkoch';
-      severityLevel = 'medium';
-      fineRangeEur = '150 € – 800 € (v správnom konaní)';
-      banRangeText = 'Zákaz činnosti do 3 rokov (orientačne 6 – 16 mesiacov podľa okolností)';
-      estimatedBanMonths = input.imposedBanMonths > 0 ? input.imposedBanMonths : 12;
-      requiresPsychEvaluation = true;
-      requiresMedicalExam = true;
-      requiresExpertCounseling = true;
-      requiresDrivingSchoolRetest = input.repeatOffenseIn12Months || estimatedBanMonths >= 24;
-      requiresLawyerReview = true;
-      recommendedDocumentId = 'waiver_half_ban_14';
-      summaryAdvice =
-        'Ide o závažný priestupok riešený pred dopravným inšpektorátom. Pred vrátením vodičského preukazu bude potrebné preskúmanie zdravotnej a psychickej spôsobilosti a odborné poradenstvo. Po uplynutí polovice zákazu môžete požiadať o upustenie od zvyšku.';
+        'Možný priestupok aj trestný čin sa posudzujú podľa okolností a dôkazov, nie automaticky podľa nameranej hodnoty alebo jej orientačného prepočtu. Pri dôvodnom podozrení z alkoholu alebo odmietnutia zákon upravuje preskúmanie psychiatrom a následné poradenstvo; riaďte sa doručeným rozhodnutím. Preskúšanie a ďalšie vyšetrenia závisia aj od uloženého zákazu a príslušného právneho režimu.';
     } else if (input.reason === 'serious_offense') {
-      classification = 'priestupok';
-      classificationTitle = 'Závažné porušenie pravidiel cestnej premávky (rýchlosť / nehoda / 3× závažný priestupok)';
-      legalSection = '§ 70 ods. 1 písm. a) a § 91 ods. 3 zákona č. 8/2009 Z. z.';
+      classification = 'nejasna';
+      classificationTitle = 'Možné porušenie pravidiel cestnej premávky';
+      legalSection = '§ 70 a § 91 zákona č. 8/2009 Z. z. · § 22 zákona o priestupkoch';
       severityLevel = 'medium';
-      fineRangeEur = '150 € – 800 € (pri dopravnej nehode až do 1 300 €)';
-      banRangeText = 'Zákaz činnosti 6 mesiacov až 3 roky (pri nehode až 5 rokov)';
-      estimatedBanMonths = input.imposedBanMonths > 0 ? input.imposedBanMonths : 8;
-      requiresPsychEvaluation = input.repeatOffenseIn12Months;
-      requiresMedicalExam = false;
-      requiresExpertCounseling = input.repeatOffenseIn12Months;
-      requiresDrivingSchoolRetest = input.repeatOffenseIn12Months || estimatedBanMonths >= 24;
+      requiresPsychEvaluation = input.imposedBanMonths >= 24;
+      requiresMedicalExam = input.imposedBanMonths >= 24;
+      requiresExpertCounseling = false;
+      requiresDrivingSchoolRetest = input.imposedBanMonths > 0;
       requiresLawyerReview = true;
       recommendedDocumentId = 'waiver_half_ban_14';
       summaryAdvice =
-        'Dopravný inšpektorát vydá do 15 dní rozhodnutie o zadržaní. Ak ide o tri závažné priestupky počas 12 mesiacov, zákon vyžaduje doškoľovací kurz v autoškole, preskúmanie spôsobilosti a preskúšanie.';
+        'Postup závisí od dôvodu zadržania; rozhodnutie podľa § 70 sa nevydáva vo všetkých prípadoch. Nariadené kurzy a vyšetrenia aj lehoty si overte v rozhodnutí príslušného orgánu.';
     } else if (input.reason === 'medical_psych') {
       classification = 'administrativne_zadrzanie';
       classificationTitle = 'Zadržanie pri preskúmaní zdravotnej alebo psychickej spôsobilosti';
       legalSection = '§ 70 ods. 1 písm. c) a § 91 zákona č. 8/2009 Z. z.';
       severityLevel = 'medium';
-      fineRangeEur = 'Bez pokuty (administratívne konanie o spôsobilosti)';
-      banRangeText = 'Zadržanie trvá do preukázania zdravotnej a psychickej spôsobilosti';
-      estimatedBanMonths = 2;
+      fineRangeEur = 'Prípadné sankcie závisia od okolností a rozhodnutia';
+      banRangeText = 'Trvanie zadržania a podmienky vrátenia overte u príslušného orgánu';
+      estimatedBanMonths = 0;
       requiresPsychEvaluation = true;
       requiresMedicalExam = true;
       requiresExpertCounseling = false;
@@ -213,11 +230,11 @@ export class CaseState {
       // execution
       classification = 'administrativne_zadrzanie';
       classificationTitle = 'Zadržanie vodičského preukazu na základe exekučného príkazu';
-      legalSection = '§ 70 ods. 1 zákona č. 8/2009 Z. z. v spojení s Exekučným poriadkom';
+      legalSection = '§ 70 ods. 10 a 11 zákona č. 8/2009 Z. z. a príslušné exekučné predpisy';
       severityLevel = 'medium';
       fineRangeEur = 'Podľa výšky vymáhaného nedoplatku / výživného v exekúcii';
-      banRangeText = 'Trvá do zrušenia exekučného príkazu súdnym exekútorom';
-      estimatedBanMonths = 3;
+      banRangeText = 'Postup závisí od exekučného príkazu a rozhodnutia príslušného orgánu';
+      estimatedBanMonths = 0;
       requiresPsychEvaluation = false;
       requiresMedicalExam = false;
       requiresExpertCounseling = false;
@@ -225,31 +242,19 @@ export class CaseState {
       requiresLawyerReview = true;
       recommendedDocumentId = 'appeal_retention_decision_70';
       summaryAdvice =
-        'Dopravný inšpektorát preukaz vráti až po doručení príkazu exekútora na vrátenie vodičského preukazu (po úhrade dlhu alebo uzatvorení schválenej splátkovej dohody s exekútorom).';
+        'Postup a podmienky zrušenia exekučného príkazu si overte u exekútora. Samotná splátková dohoda nemusí znamenať automatické vrátenie preukazu.';
     }
 
-    const halfBanDate =
-      estimatedBanMonths > 0 && input.reason !== 'unpaid_fine' && input.reason !== 'medical_psych' && input.reason !== 'execution'
-        ? this.formatDateIso(this.addMonths(retentionDateObj, Math.max(1, Math.round(estimatedBanMonths / 2))))
-        : null;
+    const halfBanDate = null;
 
     const costBreakdown: CostItem[] = [];
-    if (input.reason === 'unpaid_fine') {
-      costBreakdown.push({
-        label: 'Úhrada uloženej blokovej pokuty',
-        amountMin: 30,
-        amountMax: 150,
-        mandatory: true,
-        note: 'Podľa sumy uvedenej na bloku na pokutu nezaplatenú na mieste',
-      });
-    }
     if (requiresMedicalExam) {
       costBreakdown.push({
-        label: 'Lekárske vyšetrenie zdravotnej spôsobilosti (vrátane odberov)',
+        label: 'Lekárske vyšetrenie zdravotnej spôsobilosti',
         amountMin: 40,
         amountMax: 90,
         mandatory: true,
-        note: 'Posudkový lekár / psychiater podľa § 89 zákona o cestnej premávke',
+        note: 'Rozsah vyšetrenia a prípadné odbery určí príslušný lekár',
       });
     }
     if (requiresPsychEvaluation) {
@@ -276,7 +281,7 @@ export class CaseState {
         amountMin: 75,
         amountMax: 150,
         mandatory: true,
-        note: 'Teoretický test a praktická jazda',
+        note: 'Rozsah preskúšania a prípadná príprava závisia od rozhodnutia; cenu overte u poskytovateľa',
       });
     }
     costBreakdown.push({
@@ -336,7 +341,7 @@ export class CaseState {
     this.preselectedTemplateId.set(result.recommendedDocumentId);
     this.state.update((prev) => ({
       ...prev,
-      activeInput: input,
+      activeInput: { ...input, confirmedCalculation: true },
       lastResult: result,
       timeline: result.generatedTimeline,
       updatedAt: new Date().toISOString(),
@@ -646,15 +651,7 @@ export class CaseState {
       activeInput: this.defaultInput,
       lastResult: initialResult,
       timeline: initialResult.generatedTimeline,
-      reminders: [
-        {
-          id: 'rem-init-1',
-          title: 'Skontrolovať potvrdenie o zadržaní VP a platnosť dočasnej jazdy',
-          dueDate: this.formatDateIso(new Date()),
-          note: 'Overiť spisovú značku a príslušný Okresný dopravný inšpektorát.',
-          completed: false,
-        },
-      ],
+      reminders: [],
       savedDocuments: [],
       inquiries: [],
       serviceOrders: [],
@@ -679,10 +676,10 @@ export class CaseState {
         id: 'step-1',
         order: 1,
         title: 'Prevzatie potvrdenia o zadržaní vodičského preukazu',
-        legalBasis: '§ 70 ods. 2 / § 71 ods. 1 zákona č. 8/2009 Z. z.',
+        legalBasis: '§ 70 ods. 4 / § 71 ods. 2 zákona č. 8/2009 Z. z.',
         dueDate: input.retentionDate,
         description: input.tempDrivingAllowed
-          ? 'Policajt vydal potvrdenie s povolením dočasnej jazdy na území SR najviac na 15 dní.'
+          ? 'Rozsah a trvanie povolenej jazdy si overte na potvrdení; povolenie platí len na území SR.'
           : 'Potvrdenie bez povolenia ďalšej jazdy — od tohto momentu nesmiete viesť motorové vozidlo.',
         status: 'done',
       },
@@ -693,7 +690,7 @@ export class CaseState {
         {
           id: 'step-2-fine',
           order: 2,
-          title: 'Úhrada uloženej blokovej pokuty v 15-dňovej lehote',
+          title: 'Overenie lehoty a úhrada uloženej pokuty',
           legalBasis: '§ 71 ods. 2 zákona č. 8/2009 Z. z.',
           dueDate: decisionDeadlineDate,
           description:
@@ -704,10 +701,10 @@ export class CaseState {
           id: 'step-3-fine-doc',
           order: 3,
           title: 'Podanie žiadosti o bezodkladné vrátenie vodičského preukazu',
-          legalBasis: '§ 71 ods. 2 zákona č. 8/2009 Z. z.',
+          legalBasis: '§ 71 ods. 4 až 8 zákona č. 8/2009 Z. z.',
           dueDate: decisionDeadlineDate,
           description:
-            'Predložte dopravnému inšpektorátu písomnú žiadosť spolu s dokladom o zaplatení pokuty.',
+            'Postupujte podľa potvrdenia a informujte príslušný orgán o úhrade. Písomná žiadosť nie je vždy podmienkou; zohľadnite aj prípadné ďalšie neuhradené pokuty a iné dôvody zadržania.',
           status: 'pending',
           actionLink: '/dokumenty',
           actionLabel: 'Vygenerovať žiadosť (§ 71)',
@@ -719,20 +716,20 @@ export class CaseState {
     steps.push({
       id: 'step-2-decision',
       order: 2,
-      title: 'Doručenie rozhodnutia o zadržaní vodičského preukazu',
-      legalBasis: '§ 70 ods. 4 zákona č. 8/2009 Z. z.',
+      title: input.reason === 'execution' ? 'Overenie exekučného príkazu a ďalšieho postupu' : 'Overenie ďalšieho postupu po zadržaní',
+      legalBasis: '§ 70 zákona č. 8/2009 Z. z.',
       dueDate: decisionDeadlineDate,
       description:
-        'Dopravný inšpektorát spravidla do 15 dní vydá rozhodnutie o zadržaní. Od doručenia plynie 15-dňová lehota na prípadné odvolanie.',
+        input.reason === 'execution'
+          ? 'Postup riešte s príslušným exekútorom alebo správcom dane; vzor odvolania proti rozhodnutiu o zadržaní nemusí byť vhodný.'
+          : 'Pri niektorých dôvodoch zadržania sa rozhodnutie o zadržaní nevydáva. Ak rozhodnutie dostanete, riaďte sa jeho poučením a lehotu na opravný prostriedok overte podľa dátumu doručenia.',
       status: 'urgent',
-      actionLink: '/dokumenty',
-      actionLabel: 'Pripraviť odvolanie / kontrolu',
+      actionLink: input.reason === 'execution' ? '/odbornici' : '/dokumenty',
+      actionLabel: input.reason === 'execution' ? 'Vyhľadať odborníka' : 'Pripraviť odvolanie / kontrolu',
     });
 
     if (requiresMedical || requiresPsych) {
-      const examDate = this.formatDateIso(
-        this.addMonths(retentionDateObj, Math.max(1, Math.floor(estimatedBanMonths / 3)))
-      );
+      const examDate = '';
       steps.push({
         id: 'step-3-exams',
         order: 3,
@@ -740,45 +737,46 @@ export class CaseState {
         legalBasis: '§ 89, § 90 a § 91 ods. 4 zákona č. 8/2009 Z. z.',
         dueDate: examDate,
         description:
-          'Objednajte sa s predstihom 6–8 týždňov. Odborné poradenstvo prebieha vo viacerých sedeniach a je podmienkou vrátenia oprávnenia.',
+          'Podľa rozhodnutia si overte, ktoré vyšetrenia alebo odborné poradenstvo sú vo vašom prípade nariadené a dokedy ich treba absolvovať.',
         status: 'pending',
         actionLink: '/odbornici',
         actionLabel: 'Vyhľadať psychológa / lekára',
       });
     }
 
-    if (halfBanDate) {
+    if (input.reason !== 'medical_psych' && input.reason !== 'execution') {
       steps.push({
         id: 'step-4-half',
         order: 4,
         title: 'Možnosť podať žiadosť o upustenie od výkonu zvyšku zákazu (1/2 trestu)',
         legalBasis: '§ 14 ods. 3 zákona o priestupkoch / § 69 TZ',
-        dueDate: halfBanDate,
+        dueDate: halfBanDate ?? '',
         description:
-          'Najskôr po uplynutí polovice zákazu činnosti a zaplatení pokuty môžete požiadať o podmienečné upustenie od zvyšku zákazu.',
+          'Možnosť žiadosti, započítanie doby zadržania a presný dátum si overte podľa právoplatného rozhodnutia a okolností prípadu. Vyhovenie nie je automatické.',
         status: 'pending',
         actionLink: '/dokumenty',
         actionLabel: 'Pripraviť žiadosť po 1/2 zákazu',
       });
     }
 
-    const fullEndDate = this.formatDateIso(
-      this.addMonths(retentionDateObj, Math.max(1, estimatedBanMonths))
-    );
+    const fullEndDate = '';
     steps.push({
       id: 'step-5-return',
       order: 5,
-      title: requiresRetest
-        ? 'Preskúšanie odbornej spôsobilosti a žiadosť o vrátenie vodičského preukazu'
-        : 'Podanie žiadosti o vrátenie vodičského preukazu na dopravnom inšpektoráte',
-      legalBasis: '§ 70 ods. 7 zákona č. 8/2009 Z. z.',
+      title: input.reason === 'execution'
+        ? 'Overenie vrátenia preukazu po exekúcii'
+        : requiresRetest
+          ? 'Overenie preskúšania a vrátenia vodičského preukazu'
+          : 'Overenie postupu vrátenia vodičského preukazu',
+      legalBasis: '§ 70 a § 91 až 92 zákona č. 8/2009 Z. z.',
       dueDate: fullEndDate,
       description:
-        'Priložte právoplatné rozhodnutie a kladné posudky o zdravotnej a psychickej spôsobilosti.',
+        'Podmienky vrátenia a požadované prílohy overte podľa rozhodnutia a u príslušného orgánu.',
       status: 'pending',
-      actionLink: '/dokumenty',
-      actionLabel:
-        recommendedDocId === 'return_after_ban_70' ? 'Vygenerovať žiadosť o vrátenie' : 'Otvoriť generátor',
+      actionLink: input.reason === 'execution' ? '/odbornici' : '/dokumenty',
+      actionLabel: input.reason === 'execution'
+        ? 'Vyhľadať odborníka'
+        : recommendedDocId === 'return_after_ban_70' ? 'Vygenerovať žiadosť o vrátenie' : 'Otvoriť generátor',
     });
 
     return steps;

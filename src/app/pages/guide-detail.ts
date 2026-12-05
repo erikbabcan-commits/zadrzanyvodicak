@@ -56,6 +56,9 @@ import { SeoMeta } from '../core/seo-meta';
             </div>
           </div>
 
+          <p class="mt-4 text-sm leading-relaxed text-slate-700">Informácie vychádzajú zo znenia predpisov účinného k 5. 12. 2026. Pri starších prípadoch sa môže uplatniť iné časové znenie a prechodné ustanovenia. Nejde o individuálne právne poradenstvo.</p>
+          <p class="mt-2 text-sm"><a href="https://static.slov-lex.sk/static/SK/ZZ/2009/8/20261201.html" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#B45309] underline">Zákon o cestnej premávke</a> · <a href="https://static.slov-lex.sk/static/SK/ZZ/1990/372/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#B45309] underline">Zákon o priestupkoch</a> · <a href="https://static.slov-lex.sk/static/SK/ZZ/2005/300/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#B45309] underline">Trestný zákon</a> (Slov-Lex)</p>
+
           <!-- Editorial Article Sections -->
           <div class="mt-8 max-w-2xl space-y-8">
             @for (sec of article().sections; track sec.heading; let idx = $index) {
@@ -141,14 +144,16 @@ import { SeoMeta } from '../core/seo-meta';
                 <span>Spustiť kalkulačku pre túto situáciu</span>
               </button>
 
+              @if (article().recommendedReason !== 'execution') {
               <button
                 type="button"
                 (click)="launchRecommendedDocument()"
                 class="flex w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
               >
                 <mat-icon class="text-[18px]">description</mat-icon>
-                <span>Otvoriť odporúčaný dokument (9–19 €)</span>
+                <span>Otvoriť vzor a overiť jeho vhodnosť (9–19 €)</span>
               </button>
+              }
 
               <a
                 routerLink="/odbornici"
@@ -239,7 +244,7 @@ export class GuideDetailPage {
   launchScenarioInCalculator(): void {
     const a = this.article();
     const current = this.caseState.activeInput();
-    this.caseState.applyCalculationToCase({
+    this.caseState.calculationDraft.set({
       ...current,
       reason: a.recommendedReason,
       alcoholValue: a.recommendedAlcoholPermille ?? current.alcoholValue,

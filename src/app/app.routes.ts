@@ -8,6 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'kalkulacka',
+    canDeactivate: [(component: { canDeactivate: () => boolean }) => component.canDeactivate()],
     loadComponent: () => import('./pages/calculator').then((m) => m.CalculatorPage),
     title: 'Kalkulačka vrátenia vodičáku, lehôt a nákladov — zadrzanyvodicak.sk',
   },

@@ -30,7 +30,7 @@ import { RetentionReason } from '../core/legal-data';
                   Zadržali vám vodičský preukaz? Zistite presný zákonný postup od prvého dňa až po návrat za volant.
                 </h1>
                 <p class="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700">
-                  Prevedieme vás lehotami podľa § 70, § 71 a § 289 Trestného zákona, vypočítame orientačné náklady a termín možného skrátenia zákazu po polovici trestu, pripravíme formálne písomné podania a prepojíme vás s overeným dopravným advokátom alebo psychológom.
+                  Zorientujte sa v možných postupoch podľa § 70, § 71 a § 289 Trestného zákona, v príkladoch nákladov a vzoroch podaní. Lehoty, prípadné upustenie od zákazu a povinnosti overte podľa rozhodnutia a s odborníkom.
                 </p>
               </div>
 
@@ -47,9 +47,12 @@ import { RetentionReason } from '../core/legal-data';
                   class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
                 >
                   <mat-icon class="text-[20px] shrink-0">folder_special</mat-icon>
-                  <span>Otvoriť Môj prípad ({{ caseState.timeline().length }} krokov)</span>
+                  <span>Otvoriť Môj prípad</span>
                 </a>
               </div>
+              @if (caseState.hasConfirmedCalculation() && caseState.nextAction(); as next) {
+                <a routerLink="/moj-pripad" fragment="dalsi-krok" class="mt-4 text-sm font-semibold text-[#B45309] underline">Čo mám urobiť teraz? {{ next.title }}</a>
+              }
             </div>
 
             <!-- Right 5 Cols: Quick Situation Selector Card -->
@@ -77,7 +80,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Alkohol do 1,00 ‰ (pod 0,48 mg/l)</div>
-                        <div class="text-xs text-slate-600">Priestupok v správnom konaní · § 22 zákona o priestupkoch</div>
+                        <div class="text-xs text-slate-600">Možné správne alebo trestné konanie · závisí od okolností</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -89,7 +92,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Alkohol nad 1,00 ‰ alebo odmietnutie skúšky</div>
-                        <div class="text-xs text-slate-600">Trestné konanie · § 289 Trestného zákona · Nutná obhajoba</div>
+                        <div class="text-xs text-slate-600">Možné trestnoprávne riziko · Individuálne posúdenie podľa § 289</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -101,7 +104,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Nezaplatená bloková pokuta na mieste (§ 71)</div>
-                        <div class="text-xs text-slate-600">15-dňová lehota na úhradu a bezodkladné vrátenie VP</div>
+                        <div class="text-xs text-slate-600">Lehotu úhrady a spôsob vrátenia si overte podľa dokladov</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -113,7 +116,7 @@ import { RetentionReason } from '../core/legal-data';
                     >
                       <div>
                         <div class="text-sm font-semibold text-[#0F1D36]">Prekročenie rýchlosti, nehoda alebo spôsobilosť</div>
-                        <div class="text-xs text-slate-600">Rozhodnutie do 15 dní · Odvolanie · Upustenie po 1/2</div>
+                        <div class="text-xs text-slate-600">Postup závisí od dôvodu zadržania a rozhodnutia</div>
                       </div>
                       <mat-icon class="text-slate-500">arrow_forward</mat-icon>
                     </button>
@@ -133,15 +136,15 @@ import { RetentionReason } from '../core/legal-data';
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">15 dní</div>
               <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Rozhodnutie o zadržaní (§ 70)</div>
               <p class="mt-1 text-xs text-slate-600">
-                Zákonná lehota, v ktorej orgán PZ spravidla vydá rozhodnutie o zadržaní preukazu a maximálna doba dočasnej jazdy.
+                Pri niektorých dôvodoch zadržania zákon ustanovuje lehotu na vydanie rozhodnutia; existujú výnimky. Povolenie jazdy platí len v rozsahu uvedenom v potvrdení.
               </p>
             </div>
 
             <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">0,48 mg/l (1,00 ‰)</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Trestnoprávna hranica (§ 289 TZ)</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Orientačná hodnota pri posúdení (§ 289 TZ)</div>
               <p class="mt-1 text-xs text-slate-600">
-                Koncentrácia alkoholu v dychu (alebo odmietnutie testu), od ktorej sa prípad posudzuje ako prečin v trestnom konaní.
+                Hodnota nie je automatickou zákonnou hranicou. Stav vodiča a okolnosti prípadného odmietnutia sa posudzujú individuálne.
               </p>
             </div>
 
@@ -149,7 +152,7 @@ import { RetentionReason } from '../core/legal-data';
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">1/2 zákazu</div>
               <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Žiadosť o upustenie od zvyšku</div>
               <p class="mt-1 text-xs text-slate-600">
-                Po vykonaní polovice trestu a splnení povinností možno požiadať o podmienečné upustenie od zvyšku zákazu činnosti.
+                V niektorých prípadoch možno po vykonaní polovice zákazu požiadať o upustenie od jeho zvyšku. Platia zákonné podmienky a výnimky.
               </p>
             </div>
 
@@ -232,7 +235,7 @@ import { RetentionReason } from '../core/legal-data';
                 Kalkulačka lehôt, sankcií a povinných vyšetrení
               </h3>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Zadajte nameranú hodnotu alkoholu (v mg/l alebo ‰), nezaplatenú blokovú pokutu alebo iný dôvod zadržania. Okamžite uvidíte, či ide o priestupok alebo trestný čin, kedy uplynie 15-dňová lehota na rozhodnutie, kedy môžete žiadať o skrátenie zákazu na polovicu a koľko stoja psychotesty či lekárske posudky.
+                Zadajte údaje o svojom prípade a získajte orientačný prehľad možných krokov a nákladov. Právnu kvalifikáciu, lehoty a povinnosti si overte podľa rozhodnutia a s odborníkom.
               </p>
             </div>
             <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E0D5] pt-4">
@@ -415,7 +418,7 @@ import { RetentionReason } from '../core/legal-data';
                 Kalkulačka odbúravania alkoholu (zostatkový alkohol)
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                Widmarkov model s hodinovým grafom poklesu na 0,00 ‰ a vyznačenou hranicou § 289 TZ (0,48 mg/l).
+                Orientačný Widmarkov model s grafom poklesu alkoholu. Model neurčuje bezpečný čas na vedenie vozidla ani právnu kvalifikáciu.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-xs font-semibold text-[#0F1D36]">
@@ -469,7 +472,7 @@ export class HomePage {
 
   quickStartScenario(reason: RetentionReason, alcoholPermille: number): void {
     const current = this.caseState.activeInput();
-    this.caseState.applyCalculationToCase({
+    this.caseState.calculationDraft.set({
       ...current,
       reason,
       alcoholValue: alcoholPermille,

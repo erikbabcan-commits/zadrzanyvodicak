@@ -14,6 +14,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  DocumentReference,
   Firestore,
   getDoc,
   getDocFromServer,
@@ -46,22 +47,18 @@ export enum OperationType {
   WRITE = 'write',
 }
 
-export interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
+/** Chyba databázy bez pôvodného textu, ktorý môže obsahovať identifikátory. */
+export class CloudError extends Error {
+  constructor(readonly code: string) {
+    super(`Operácia s databázou sa nepodarila (${code}).`);
+    this.name = 'CloudError';
+  }
 }
+
+/** Kódy, pri ktorých ide o spojenie alebo dočasnú nedostupnosť a pomôže ďalší pokus. */
+const OUTAGE_CODES = new Set(['unavailable', 'deadline-exceeded', 'resource-exhausted', 'aborted', 'internal', 'cancelled', 'unknown']);
+const OUTAGE_MESSAGE = 'Účet je teraz nedostupný. Údaje máte v zariadení, skúsime to znova.';
+const ADMIN_MESSAGE = 'Údaje sa nepodarilo načítať alebo uložiť. Obnovte stránku a skúste to znova.';
 
 const BOOTSTRAPPED_ADMIN_EMAIL = 'erikbabcan@gmail.com';
 
@@ -81,7 +78,6 @@ export class FirebaseService {
   readonly authLoading = signal<boolean>(false);
   readonly authError = signal<string | null>(null);
   readonly syncError = signal<string | null>(null);
-  readonly connectionChecked = signal<boolean>(false);
 
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
   readonly isAdmin = computed(() => {
@@ -107,8 +103,6 @@ export class FirebaseService {
         this.currentUser.set(user);
         this.authReady.set(true);
       });
-
-      void this.testConnection();
     } catch (error) {
       this.authReady.set(true);
       this.syncError.set(
@@ -117,48 +111,22 @@ export class FirebaseService {
     }
   }
 
-  private async testConnection(): Promise<void> {
-    if (!this.db) {
-      return;
-    }
-    try {
-      await getDocFromServer(doc(this.db, 'test', 'connection'));
-    } catch (error) {
-      if (error instanceof Error && error.message.includes('the client is offline')) {
-        console.error('Please check your Firebase configuration.');
-        this.syncError.set('Firebase klient je offline. Skontrolujte prosím pripojenie.');
-      }
-    } finally {
-      this.connectionChecked.set(true);
-    }
+  /** Do konzoly ide iba kód, operácia a kolekcia. E-mail ani identifikátory tam nepatria. */
+  private reportError(error: unknown, operationType: OperationType, path: string | null): CloudError {
+    const code = (error as { code?: unknown } | null)?.code;
+    const result = new CloudError(typeof code === 'string' ? code : 'unknown');
+    const collections = path?.split('/').filter((_, index) => index % 2 === 0).join('/') ?? '';
+    console.error(`Firestore ${operationType} ${collections}: ${result.code}`);
+    this.syncError.set(
+      OUTAGE_CODES.has(result.code)
+        ? OUTAGE_MESSAGE
+        : 'Údaje sa nepodarilo uložiť do vášho účtu. V zariadení ich stále máte.'
+    );
+    return result;
   }
 
-  handleFirestoreError(
-    error: unknown,
-    operationType: OperationType,
-    path: string | null
-  ): never {
-    const user = this.auth?.currentUser;
-    const errInfo: FirestoreErrorInfo = {
-      error: error instanceof Error ? error.message : String(error),
-      authInfo: {
-        userId: user?.uid,
-        email: user?.email,
-        emailVerified: user?.emailVerified,
-        isAnonymous: user?.isAnonymous,
-        tenantId: user?.tenantId,
-        providerInfo:
-          user?.providerData?.map((provider) => ({
-            providerId: provider.providerId,
-            email: provider.email,
-          })) || [],
-      },
-      operationType,
-      path,
-    };
-    console.error('Firestore Error: ', JSON.stringify(errInfo));
-    this.syncError.set('Nepodarilo sa zosynchronizovať údaje s databázou Firestore.');
-    throw new Error(JSON.stringify(errInfo));
+  handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
+    throw this.reportError(error, operationType, path);
   }
 
   clearErrors(): void {
@@ -251,7 +219,9 @@ export class FirebaseService {
     }
     const path = `users/${uid}`;
     try {
-      const snap = await getDoc(doc(this.db, 'users', uid));
+      // Iba odpoveď servera smie povedať, že účet je prázdny.
+      const snap = await getDocFromServer(doc(this.db, 'users', uid));
+      this.syncError.set(null);
       if (!snap.exists()) {
         return null;
       }
@@ -273,7 +243,8 @@ export class FirebaseService {
 
   subscribeUserCase(
     uid: string,
-    onData: (partial: Partial<DriverCaseState> | null) => void
+    onData: (partial: Partial<DriverCaseState> | null) => void,
+    onError?: (error: CloudError) => void
   ): Unsubscribe {
     if (!this.db) {
       return () => undefined;
@@ -299,7 +270,7 @@ export class FirebaseService {
         });
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.GET, path);
+        onError?.(this.reportError(error, OperationType.GET, path));
       }
     );
   }
@@ -363,7 +334,8 @@ export class FirebaseService {
 
   subscribeUserDocuments(
     uid: string,
-    onData: (docs: SavedDocument[]) => void
+    onData: (docs: SavedDocument[]) => void,
+    onError?: (error: CloudError) => void
   ): Unsubscribe {
     if (!this.db) {
       return () => undefined;
@@ -392,7 +364,7 @@ export class FirebaseService {
         onData(docs);
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.LIST, path);
+        onError?.(this.reportError(error, OperationType.LIST, path));
       }
     );
   }
@@ -426,13 +398,18 @@ export class FirebaseService {
       });
       this.syncError.set(null);
     } catch (error) {
+      if (await this.alreadyStored(error, doc(this.db, 'inquiries', safeId))) {
+        this.syncError.set(null);
+        return;
+      }
       this.handleFirestoreError(error, OperationType.CREATE, path);
     }
   }
 
   subscribeUserInquiries(
     uid: string,
-    onData: (items: PartnerInquiry[]) => void
+    onData: (items: PartnerInquiry[]) => void,
+    onError?: (error: CloudError) => void
   ): Unsubscribe {
     if (!this.db) {
       return () => undefined;
@@ -448,7 +425,7 @@ export class FirebaseService {
         onData(items);
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.LIST, path);
+        onError?.(this.reportError(error, OperationType.LIST, path));
       }
     );
   }
@@ -467,7 +444,8 @@ export class FirebaseService {
         onData(items);
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.LIST, path);
+        this.reportError(error, OperationType.LIST, path);
+        this.syncError.set(ADMIN_MESSAGE);
       }
     );
   }
@@ -485,7 +463,9 @@ export class FirebaseService {
       });
       this.syncError.set(null);
     } catch (error) {
-      this.handleFirestoreError(error, OperationType.UPDATE, path);
+      const failure = this.reportError(error, OperationType.UPDATE, path);
+      this.syncError.set(ADMIN_MESSAGE);
+      throw failure;
     }
   }
 
@@ -518,13 +498,18 @@ export class FirebaseService {
       });
       this.syncError.set(null);
     } catch (error) {
+      if (await this.alreadyStored(error, doc(this.db, 'serviceOrders', safeId))) {
+        this.syncError.set(null);
+        return;
+      }
       this.handleFirestoreError(error, OperationType.CREATE, path);
     }
   }
 
   subscribeUserServiceOrders(
     uid: string,
-    onData: (items: ServicePackageOrder[]) => void
+    onData: (items: ServicePackageOrder[]) => void,
+    onError?: (error: CloudError) => void
   ): Unsubscribe {
     if (!this.db) {
       return () => undefined;
@@ -540,7 +525,7 @@ export class FirebaseService {
         onData(items);
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.LIST, path);
+        onError?.(this.reportError(error, OperationType.LIST, path));
       }
     );
   }
@@ -559,7 +544,8 @@ export class FirebaseService {
         onData(items);
       },
       (error) => {
-        this.handleFirestoreError(error, OperationType.LIST, path);
+        this.reportError(error, OperationType.LIST, path);
+        this.syncError.set(ADMIN_MESSAGE);
       }
     );
   }
@@ -580,7 +566,9 @@ export class FirebaseService {
       });
       this.syncError.set(null);
     } catch (error) {
-      this.handleFirestoreError(error, OperationType.UPDATE, path);
+      const failure = this.reportError(error, OperationType.UPDATE, path);
+      this.syncError.set(ADMIN_MESSAGE);
+      throw failure;
     }
   }
 
@@ -620,6 +608,18 @@ export class FirebaseService {
       status: data['status'] as ServiceOrderStatus,
       createdAt: this.timestampToIso(data['createdAt']),
     };
+  }
+
+  /** Pravidlá nedovolia zapísať ten istý záznam druhýkrát. Odmietnutie preto môže znamenať, že už v účte je. */
+  private async alreadyStored(error: unknown, ref: DocumentReference): Promise<boolean> {
+    if ((error as { code?: unknown } | null)?.code !== 'permission-denied') {
+      return false;
+    }
+    try {
+      return (await getDocFromServer(ref)).exists();
+    } catch {
+      return false;
+    }
   }
 
   private sanitizeId(raw: string): string {

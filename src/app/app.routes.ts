@@ -15,17 +15,17 @@ export const routes: Routes = [
   {
     path: 'dokumenty',
     loadComponent: () => import('./pages/documents').then((m) => m.DocumentsPage),
-    title: 'Generátor žiadostí a odvolaní do PDF (9–19 €) — zadrzanyvodicak.sk',
+    title: 'Všeobecné vzory žiadostí a odvolaní do PDF (9–19 €) — zadrzanyvodicak.sk',
   },
   {
     path: 'odbornici',
     loadComponent: () => import('./pages/specialists').then((m) => m.SpecialistsPage),
-    title: 'Katalóg odborníkov a advokátov — zadrzanyvodicak.sk',
+    title: 'Odborníci pre vodičov podľa kraja — zadrzanyvodicak.sk',
   },
   {
     path: 'sluzby',
     loadComponent: () => import('./pages/services').then((m) => m.ServicesPage),
-    title: 'Kompletný servis pre vodičov (49–99 €) — zadrzanyvodicak.sk',
+    title: 'Asistencia pre vodičov (49 € a 99 €) — zadrzanyvodicak.sk',
   },
   {
     path: 'druhy-start',

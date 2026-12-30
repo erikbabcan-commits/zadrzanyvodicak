@@ -12,7 +12,6 @@ import {
   PartnerInquiry,
   SavedDocument,
   ServicePackageOrder,
-  SPECIALISTS_CATALOG,
   TimelineStep,
 } from './legal-data';
 import { FirebaseService } from './firebase.service';
@@ -285,11 +284,11 @@ export class CaseState {
       });
     }
     costBreakdown.push({
-      label: 'Vzor podania alebo kompletná koordinácia na zadrzanyvodicak.sk',
+      label: 'Vzor podania alebo organizačná asistencia na zadrzanyvodicak.sk',
       amountMin: 9,
       amountMax: 99,
       mandatory: false,
-      note: 'Voliteľný generátor dokumentov (9–19 €) alebo Kompletný servis (49–99 €)',
+      note: 'Voliteľný všeobecný vzor (9–19 €) alebo balík asistencie (49 € alebo 99 €). Bez služieb advokáta.',
     });
 
     const totalEstimatedMinEur = costBreakdown
@@ -463,11 +462,11 @@ export class CaseState {
     if (user) {
       void this.firebase.createPartnerInquiry(user, created).catch(() => undefined);
       this.showNotification(
-        `Kvalifikovaný dopyt pre ${created.specialistName} bol odoslaný do databázy Firestore.`
+        `Bezplatný dopyt (${created.specialistName}) bol odoslaný.`
       );
     } else {
       this.showNotification(
-        `Dopyt pre ${created.specialistName} bol uložený lokálne. Prihláste sa v Môj prípad pre odoslanie do cloudu.`
+        `Dopyt (${created.specialistName}) je uložený iba v tomto zariadení. Odošle sa až po prihlásení v Môj prípad.`
       );
     }
     return created;
@@ -492,11 +491,11 @@ export class CaseState {
     if (user) {
       void this.firebase.createServiceOrder(user, created).catch(() => undefined);
       this.showNotification(
-        `Objednávka balíka „${created.packageName}“ bola zapísaná do produkčnej databázy.`
+        `Objednávka „${created.packageName}“ bola odoslaná.`
       );
     } else {
       this.showNotification(
-        `Objednávka balíka „${created.packageName}“ bola uložená lokálne. Prihláste sa v Môj prípad pre jej synchronizáciu.`
+        `Objednávka „${created.packageName}“ je uložená iba v tomto zariadení. Odošle sa až po prihlásení v Môj prípad.`
       );
     }
     return created;
@@ -516,15 +515,6 @@ export class CaseState {
     });
     this.saveToStorage();
     this.syncCaseToCloud();
-  }
-
-  findMatchedLawyers(region: string, requiresCriminalDefense: boolean) {
-    const lawyers = SPECIALISTS_CATALOG.filter((s) => s.category === 'advokat');
-    const exactRegion = lawyers.filter((l) => l.region === region);
-    if (exactRegion.length > 0) {
-      return exactRegion;
-    }
-    return requiresCriminalDefense ? lawyers.slice(0, 2) : lawyers;
   }
 
   exportCaseJson(): string {
@@ -577,7 +567,7 @@ export class CaseState {
           await this.firebase.createServiceOrder(user, ord);
         }
         this.showNotification(
-          'Účet Google bol pripojený — váš prípad je teraz synchronizovaný vo Firebase Firestore.'
+          'Účet Google bol pripojený — váš prípad je teraz uložený vo vašom účte.'
         );
       }
 

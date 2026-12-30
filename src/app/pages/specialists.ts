@@ -8,8 +8,33 @@ import {
   SlovakRegion,
   SpecialistCategory,
   SpecialistProfile,
+  SPECIALIST_CATEGORY_LABELS,
   SPECIALISTS_CATALOG,
 } from '../core/legal-data';
+
+/** Pevné predplatné za prezentáciu. Nikdy ho neviažte na počet klientov ani na odmenu odborníka. */
+export const PARTNER_PLANS = [
+  { name: 'Základný zápis', priceEur: 0, features: ['Základný kontakt v katalógu'] },
+  {
+    name: 'Overený partner (kraj)',
+    priceEur: 49,
+    features: [
+      'Zvýraznený profil',
+      'Odznak overenia po kontrole zápisu v registri',
+      'Priamy dopytový formulár',
+      'Štatistiky zobrazení profilu',
+    ],
+  },
+  {
+    name: 'Regionálny líder',
+    priceEur: 99,
+    features: [
+      'Prednostné umiestnenie pre celý kraj, označené ako „Sponzorovaný profil“',
+      'Zvýraznenie v poradni',
+      'Odborný profilový článok, označený ako „Platená spolupráca“',
+    ],
+  },
+] as const;
 
 @Component({
   selector: 'app-specialists',
@@ -20,21 +45,20 @@ import {
       <!-- Page Header -->
       <div class="border-b border-[#E5E0D5] pb-6">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span class="font-semibold text-[#B45309]">Katalóg overených odborníkov</span>
+          <span class="font-semibold text-[#B45309]">Pre vodičov zadarmo</span>
           <span aria-hidden="true">·</span>
           <span>Dopravní advokáti, psychológovia, posudkoví lekári a autoškoly</span>
-          <span aria-hidden="true">·</span>
-          <span>Overené registrácie SAK / SKP / SLK</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
-          Vyhľadávač odborníkov a advokátov podľa vášho kraja
+          Odborníci pre vodičov podľa kraja
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Prepojte sa s dopravným advokátom na kontrolu odvolania či obhajobu v trestnom konaní (§ 289 TZ), objednajte sa na odborné poradenstvo k akreditovanému dopravnému psychológovi alebo zabezpečte prípravu na preskúšanie v autoškole.
+          Vyhľadávanie aj odoslanie dopytu je pre vodičov bezplatné. Na službe, termíne a cene sa dohodnete priamo s odborníkom a platíte priamo jemu. EB-EU s. r. o. nie je advokátska kancelária a neposkytuje právne služby.
         </p>
       </div>
 
       <!-- Interactive Filter Bar (Functional Segmented Buttons + Region Select + Search) -->
+      @if (hasSpecialists) {
       <div class="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-[#E5E0D5] bg-white p-4 shadow-xs lg:flex-row lg:items-center">
         <!-- Segmented Category Tabs -->
         <div class="flex flex-wrap items-center gap-1 rounded-lg bg-[#FBF9F5] p-1">
@@ -130,18 +154,31 @@ import {
         </div>
       </div>
 
-      <!-- Main Split Layout: Left 8 Cols Directory Grid + Right 4 Cols Advokátsky Matching Desk -->
+      }
+
+      <!-- Main Split Layout: Left 8 Cols Directory Grid + Right 4 Cols Inquiry Form -->
       <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <!-- Left 8 Cols: Specialist Cards (Minted Directory structure + Counsel editorial style) -->
         <div class="space-y-4 lg:col-span-8">
-          @if (filteredSpecialists().length === 0) {
+          @if (!hasSpecialists) {
+            <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 sm:p-8">
+              <h2 class="font-serif-editorial text-xl font-semibold text-[#0F1D36]">Katalóg pripravujeme</h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                Zverejníme iba odborníkov, ktorí so zápisom súhlasili a ktorých oprávnenie sme overili v príslušnom registri. Zatiaľ nám môžete poslať bezplatný dopyt.
+              </p>
+              <div class="mt-5 rounded-lg border border-[#B45309]/30 bg-amber-50/60 p-4 text-sm leading-relaxed text-slate-700">
+                <strong class="text-[#0F1D36]">Plynie vám lehota?</strong> Nečakajte na našu odpoveď. Odoslanie dopytu lehotu nezastaví. Advokáta si môžete nájsť hneď v oficiálnom
+                <a href="https://www.sak.sk/zoznam-advokatov/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#B45309] underline underline-offset-2 hover:text-[#92400E]">zozname Slovenskej advokátskej komory</a>.
+              </div>
+            </div>
+          } @else if (filteredSpecialists().length === 0) {
             <div class="rounded-xl border border-[#E5E0D5] bg-white p-10 text-center">
               <mat-icon class="text-slate-400">search_off</mat-icon>
               <h3 class="mt-2 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
                 Pre zvolené filtre sme nenašli priamu zhodu v katalógu
               </h3>
               <p class="mt-1 text-xs text-slate-600">
-                Zrušte obmedzenie kraja alebo využite formulár napravo, kde vám pomôžeme nájsť vhodného špecialistu.
+                Zrušte obmedzenie kraja alebo nám pošlite bezplatný dopyt cez formulár.
               </p>
               <button
                 type="button"
@@ -165,7 +202,7 @@ import {
                     <span class="font-mono-tabular">{{ sp.verifiedBarOrChamberId }}</span>
                   </div>
                   <div class="font-mono-tabular text-xs text-slate-600">
-                    Prax {{ sp.experienceYears }} r. · Odpoveď do {{ sp.responseHours }} h
+                    Prax {{ sp.experienceYears }} r.
                   </div>
                 </div>
 
@@ -205,7 +242,7 @@ import {
                       class="inline-flex items-center gap-1.5 rounded-lg bg-[#0F1D36] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D] whitespace-nowrap shrink-0"
                     >
                       <mat-icon class="text-[16px]">send</mat-icon>
-                      <span>Požiadať o termín / posúdenie</span>
+                      <span>Poslať bezplatný dopyt</span>
                     </button>
                   </div>
                 </div>
@@ -214,22 +251,22 @@ import {
           }
         </div>
 
-        <!-- Right 4 Cols: Advokátsky Matching & Qualified Lead Form -->
+        <!-- Right 4 Cols: Inquiry Form -->
         <div class="lg:col-span-4">
           <div class="lg:sticky lg:top-24 rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm">
             <div class="border-b border-[#E5E0D5] pb-4">
               <div class="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                Výber advokáta a odborníka
+                Bezplatný dopyt
               </div>
               <h2 class="mt-1 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
                 @if (targetedSpecialist()) {
-                  Priamy dopyt: {{ targetedSpecialist()!.name }}
+                  Dopyt: {{ targetedSpecialist()!.name }}
                 } @else {
-                  Získajte kvalifikovaný kontakt do niekoľkých hodín
+                  Napíšte, s čím potrebujete pomôcť
                 }
               </h2>
               <p class="mt-1 text-xs text-slate-600">
-                Prepojíme váš prípad s overeným špecialistom vo vašom kraji bez zbytočného obvolávania.
+                Za dopyt nič neplatíte a k ničomu vás nezaväzuje. Prijme ho prevádzkovateľ portálu; údaje odovzdá konkrétnemu odborníkovi až s vaším súhlasom.
               </p>
             </div>
 
@@ -241,12 +278,29 @@ import {
                   (click)="clearTargetedSpecialist()"
                   class="text-slate-500 underline hover:text-[#0F1D36]"
                 >
-                  Zmeniť na automatický výber
+                  Zrušiť výber odborníka
                 </button>
               </div>
             }
 
             <form [formGroup]="matchingForm" (ngSubmit)="submitMatching()" class="mt-4 space-y-3.5">
+              @if (!targetedSpecialist()) {
+                <div>
+                  <label for="match-category" class="block text-xs font-semibold text-slate-700">
+                    Koho hľadáte
+                  </label>
+                  <select
+                    id="match-category"
+                    formControlName="category"
+                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  >
+                    @for (cat of categories; track cat.id) {
+                      <option [value]="cat.id">{{ cat.label }}</option>
+                    }
+                  </select>
+                </div>
+              }
+
               <div>
                 <label for="match-region" class="block text-xs font-semibold text-slate-700">
                   Kraj riešenia prípadu
@@ -337,10 +391,14 @@ import {
 
               @if (lastSubmittedSpecialist()) {
                 <div class="rounded-lg border border-[#166534]/30 bg-emerald-50/70 p-3 text-xs text-[#166534]">
-                  <div class="font-semibold">Dopyt bol úspešne priradený a uložený v Môj prípad</div>
-                  <div class="mt-0.5">
-                    Priradený partner: <strong>{{ lastSubmittedSpecialist() }}</strong>
+                  <div class="font-semibold">
+                    @if (caseState.isCloudSynced()) {
+                      Dopyt sme odoslali a uložili do Môj prípad
+                    } @else {
+                      Dopyt je uložený iba v tomto zariadení. Odošle sa až po prihlásení.
+                    }
                   </div>
+                  <div class="mt-0.5">{{ lastSubmittedSpecialist() }}</div>
                 </div>
               }
 
@@ -351,7 +409,7 @@ import {
               } @else {
                 <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
                   <span>
-                    Pre okamžité odoslanie do centrálnej evidencie a sledovanie stavu dopytu sa môžete prihlásiť cez Google (alebo dopyt najprv uložiť lokálne).
+                    Bez prihlásenia sa dopyt uloží iba v tomto zariadení a my ho nedostaneme. Ak ho chcete odoslať, prihláste sa cez Google.
                   </span>
                   <button
                     type="button"
@@ -360,7 +418,7 @@ import {
                     class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
                   >
                     <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google a odoslať dopyt</span>
+                    <span>Prihlásiť sa cez Google</span>
                   </button>
                 </div>
               }
@@ -370,12 +428,60 @@ import {
                 class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[18px]">handshake</mat-icon>
-                <span>Odoslať kvalifikovaný dopyt</span>
+                <span>{{ caseState.isCloudSynced() ? 'Odoslať bezplatný dopyt' : 'Uložiť dopyt v zariadení' }}</span>
               </button>
             </form>
           </div>
         </div>
       </div>
+
+      <!-- Partner plans: separate from the free service for drivers -->
+      <section id="pre-odbornikov" aria-labelledby="partner-heading" class="mt-14 scroll-mt-24 border-t border-[#E5E0D5] pt-10">
+        <div class="text-xs font-semibold text-[#B45309]">Táto časť nie je pre vodičov</div>
+        <h2 id="partner-heading" class="mt-1 font-serif-editorial text-2xl font-semibold text-[#0F1D36] sm:text-3xl">
+          Pre odborníkov a firmy
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Ste advokát, dopravný psychológ, posudkový lekár alebo autoškola? Predstavte svoju prax vodičom vo vašom kraji. Platíte len za prezentáciu profilu, nikdy nie za získaného klienta.
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+          @for (plan of partnerPlans; track plan.name) {
+            <div class="flex flex-col rounded-xl border border-[#E5E0D5] bg-white p-6">
+              <h3 class="text-base font-semibold text-[#0F1D36]">{{ plan.name }}</h3>
+              <div class="mt-2 text-[#0F1D36]">
+                <span class="font-mono-tabular text-3xl font-bold">{{ plan.priceEur }} €</span>
+                <span class="text-xs text-slate-500"> / mesiac</span>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs leading-relaxed text-slate-700">
+                @for (feature of plan.features; track feature) {
+                  <li class="flex items-start gap-2">
+                    <mat-icon class="shrink-0 text-[16px] text-[#166534]">check</mat-icon>
+                    <span>{{ feature }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        <div class="mt-5 space-y-2 rounded-xl border border-[#E5E0D5] bg-[#FBF9F5] p-5 text-xs leading-relaxed text-slate-600">
+          <p>
+            <strong class="text-[#0F1D36]">Pevná cena bez provízií.</strong> Predplatné je za technicko-marketingovú prezentáciu. Nezávisí od počtu získaných klientov ani od odmeny odborníka a počet dopytov nezaručujeme. EB-EU s. r. o. nie je platiteľom DPH, ceny sú konečné.
+          </p>
+          <p>
+            <strong class="text-[#0F1D36]">Overenie a označenie.</strong> Odznak znamená, že sme skontrolovali zápis v príslušnom registri; nie je hodnotením kvality. Platené umiestnenie označujeme ako „Sponzorovaný profil“ a platený článok ako „Platená spolupráca“.
+          </p>
+        </div>
+
+        <a
+          href="mailto:support@vorkei.com?subject=Z%C3%A1pis%20do%20katal%C3%B3gu%20odborn%C3%ADkov"
+          class="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F1D36] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D]"
+        >
+          <mat-icon class="text-[18px]">mail</mat-icon>
+          <span>Napísať na support&#64;vorkei.com</span>
+        </a>
+      </section>
     </div>
   `,
 })
@@ -384,6 +490,11 @@ export class SpecialistsPage {
   private readonly route = inject(ActivatedRoute);
   readonly regions = SLOVAK_REGIONS;
   readonly allSpecialists = SPECIALISTS_CATALOG;
+  readonly hasSpecialists = SPECIALISTS_CATALOG.length > 0;
+  readonly partnerPlans = PARTNER_PLANS;
+  readonly categories = (
+    Object.entries(SPECIALIST_CATEGORY_LABELS) as [SpecialistCategory, string][]
+  ).map(([id, label]) => ({ id, label }));
 
   readonly selectedCategory = signal<'all' | SpecialistCategory>('all');
   readonly selectedRegion = signal<'all' | SlovakRegion>('all');
@@ -403,6 +514,7 @@ export class SpecialistsPage {
       param === 'autoskola'
     ) {
       this.selectedCategory.set(param);
+      this.matchingForm.patchValue({ category: param });
     }
   }
 
@@ -433,6 +545,7 @@ export class SpecialistsPage {
   });
 
   readonly matchingForm = new FormGroup({
+    category: new FormControl<SpecialistCategory>('advokat', { nonNullable: true }),
     region: new FormControl<SlovakRegion>(this.caseState.activeInput().region, {
       nonNullable: true,
     }),
@@ -483,7 +596,7 @@ export class SpecialistsPage {
     this.targetedSpecialist.set(sp);
     this.matchingForm.patchValue({
       region: sp.region,
-      message: `Mám záujem o termín / posúdenie u ${sp.name} (${sp.categoryLabel}). Môj prípad: ${this.caseState.lastResult().classificationTitle}.`,
+      message: `Mám záujem o službu: ${sp.name} (${sp.categoryLabel}). Môj prípad: ${this.caseState.lastResult().classificationTitle}.`,
     });
     this.lastSubmittedSpecialist.set(null);
   }
@@ -499,17 +612,12 @@ export class SpecialistsPage {
     }
     this.formError.set(null);
     const raw = this.matchingForm.getRawValue();
-    const target =
-      this.targetedSpecialist() ??
-      this.caseState.findMatchedLawyers(
-        raw.region,
-        raw.urgency === 'criminal_defense'
-      )[0];
+    const target = this.targetedSpecialist();
 
     const created = this.caseState.submitPartnerInquiry({
       specialistId: target?.id,
-      specialistName: target ? target.name : 'Partnerský dopravný advokát (' + raw.region + ')',
-      category: target ? target.category : 'advokat',
+      specialistName: target?.name ?? `${SPECIALIST_CATEGORY_LABELS[raw.category]} – ${raw.region}`,
+      category: target?.category ?? raw.category,
       region: raw.region,
       caseClassification: this.caseState.lastResult().classificationTitle,
       urgency: raw.urgency,

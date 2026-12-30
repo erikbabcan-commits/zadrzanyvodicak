@@ -220,7 +220,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
             <div class="mt-1 font-mono-tabular text-2xl font-semibold text-[#166534]">
               {{ totalOrdersValueEur() }} €
             </div>
-            <div class="mt-1 text-xs text-slate-500">Súčet balíkov 49 € / 99 € a doplnkov</div>
+            <div class="mt-1 text-xs text-slate-500">Súčet balíkov 49 € / 99 €</div>
           </div>
         </div>
 
@@ -406,7 +406,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
 
                         @if (ord.addLawyerAppealReview) {
                           <div class="text-xs font-medium text-[#B45309]">
-                            Vrátane kontroly odvolania dopravným advokátom
+                            Záujem o kontrolu advokátom (účtuje priamo advokát, nie EB-EU s. r. o.)
                           </div>
                         }
 
@@ -672,7 +672,7 @@ export class AdminPage {
         'Kraj',
         'Balik',
         'CenaEUR',
-        'KontrolaAdvokata',
+        'ZaujemOAdvokata',
         'Stav',
         'Poznamka',
       ];

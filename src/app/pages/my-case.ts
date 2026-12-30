@@ -11,7 +11,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState, formatCaseDate } from '../core/case-state';
 import { PwaService } from '../core/pwa.service';
-import { SavedDocument } from '../core/legal-data';
+import { PartnerInquiry, SavedDocument } from '../core/legal-data';
 import { LoadingSpinner } from '../shared/loading-spinner';
 
 @Component({
@@ -524,7 +524,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                           Spis. zn.: <span class="font-mono-tabular">{{ doc.formValues.caseNumber }}</span>
                           · {{ doc.priceEur }} €
                           @if (doc.lawyerReviewRequested) {
-                            · <span class="text-[#B45309] font-semibold">S kontrolou advokáta</span>
+                            · <span class="text-[#B45309] font-semibold">Záujem o kontrolu advokátom</span>
                           }
                         </div>
                       </div>
@@ -560,7 +560,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
 
             @if (caseState.inquiries().length === 0 && caseState.serviceOrders().length === 0) {
               <p class="mt-3 text-xs text-slate-500">
-                Zatiaľ ste neodoslali žiadny dopyt odborníkovi ani objednávku Kompletného servisu.
+                Zatiaľ ste neodoslali žiadny dopyt odborníkovi ani objednávku asistencie.
               </p>
             } @else {
               <div class="mt-4 divide-y divide-[#E5E0D5] text-xs">
@@ -571,7 +571,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                       <span class="font-mono-tabular text-[#B45309]">{{ ord.totalPriceEur }} €</span>
                     </div>
                     <div class="mt-0.5 text-slate-500">
-                      {{ ord.clientName }} · {{ ord.region }} · {{ ord.status }}
+                      {{ ord.clientName }} · {{ ord.region }} · {{ ord.uid ? ord.status : 'Uložené iba v tomto zariadení' }}
                     </div>
                   </div>
                 }
@@ -579,10 +579,10 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                 @for (inq of caseState.inquiries(); track inq.id) {
                   <div class="py-3">
                     <div class="font-semibold text-[#0F1D36]">
-                      Matching: {{ inq.specialistName }}
+                      Dopyt: {{ inq.specialistName }}
                     </div>
                     <div class="mt-0.5 text-slate-500">
-                      {{ inq.region }} · {{ inq.status }}
+                      {{ inq.region }} · {{ inquiryStatusLabel(inq) }}
                     </div>
                   </div>
                 }
@@ -596,6 +596,10 @@ import { LoadingSpinner } from '../shared/loading-spinner';
 })
 export class MyCasePage {
   readonly formatDate = formatCaseDate;
+  inquiryStatusLabel(inquiry: PartnerInquiry): string {
+    if (!inquiry.uid) return 'Uložené iba v tomto zariadení';
+    return inquiry.status === 'Odoslaný kvalifikovaný dopyt' ? 'Odoslaný dopyt' : inquiry.status;
+  }
   completeNextAction(kind: 'step' | 'reminder', id: string): void {
     if (kind === 'step') this.caseState.toggleTimelineStep(id);
     else this.caseState.toggleReminder(id);

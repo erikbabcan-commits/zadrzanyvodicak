@@ -51,7 +51,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     slug: 'alkohol-za-volantom-pod-1-promile',
     title: 'Zadržaný vodičský preukaz za alkohol do 1 promile: Postup, pokuta a lehota',
     metaDescription:
-      'Ako postupovať po zadržaní vodičského preukazu za alkohol pod 0,48 mg/l (do 1,00 ‰) na Slovensku. Prehľad pokút, zákazu činnosti, psychotestov a žiadosti po polovici trestu.',
+      'Ako postupovať po zadržaní vodičského preukazu za alkohol pod orientačnou hodnotou 0,48 mg/l (1,00 ‰) na Slovensku. Prehľad pokút, zákazu činnosti, psychotestov a žiadosti po polovici trestu.',
     category: 'alkohol',
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 22 zákona o priestupkoch',
@@ -105,9 +105,9 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
   },
   {
     slug: 'trestny-cin-289-alkohol-nad-1-promile',
-    title: 'Alkohol nad 1 promile (0,48 mg/l) alebo odmietnutie skúšky: § 289 Trestného zákona',
+    title: 'Vyššia hodnota alkoholu alebo odmietnutie skúšky: § 289 Trestného zákona',
     metaDescription:
-      'Čo znamená hranica 0,48 mg/l (1,00 ‰) a odmietnutie dychovej skúšky na Slovensku. Priebeh trestného konania podľa § 289 TZ, superrýchle konanie a úloha obhajcu.',
+      'Čo znamená orientačná hodnota 0,48 mg/l (1,00 ‰), ktorá nie je zákonnou hranicou a odmietnutie dychovej skúšky na Slovensku. Priebeh trestného konania podľa § 289 TZ, superrýchle konanie a úloha obhajcu.',
     category: 'alkohol',
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: '§ 289 Trestného zákona č. 300/2005 Z. z.',
@@ -167,13 +167,13 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       'Pri zadržaní podľa § 71 ods. 1 zákon rozlišuje úhradu v 15-dňovej lehote uvedenej v potvrdení a neskoršiu úhradu. Splatnosť pokuty si overte aj na doklade a ďalší postup u príslušného orgánu.',
     sections: [
       {
-        heading: 'Presný 3-krokový postup vrátenia podľa § 71',
+        heading: 'Orientačný 3-krokový postup vrátenia podľa § 71',
         paragraphs: [
           'Pri zadržaní podľa § 71 ods. 1 policajt vydá potvrdenie s povolením ďalšej jazdy na 15 dní na území SR a uvedie spôsob vrátenia. Podľa § 71 ods. 4 a 5 má úhrada v tejto lehote význam pre ďalší postup; ak lehota uplynula, kontaktujte príslušný orgán.',
         ],
         bullets: [
           'Krok 1: Overte lehotu a spôsob úhrady na doklade o pokute a uschovajte si potvrdenie o platbe.',
-          'Krok 2: Informujte príslušný orgán o zaplatení a riaďte sa spôsobom vrátenia uvedeným v potvrdení. Písomná žiadosť nie je všeobecnou zákonnou podmienkou.',
+          'Krok 2: Informujte príslušný orgán o zaplatení a riaďte sa spôsobom vrátenia uvedeným v potvrdení. Či je písomná žiadosť v tomto prípade potrebná, overte v potvrdení o zadržaní.',
           'Krok 3: V prípade úhrady v lehote sa preukaz vracia bezodkladne po tom, čo sa polícia o úhrade dozvie, ak nebránia ďalšie nezaplatené pokuty alebo iný dôvod. Preukaz sa spravidla preberá osobne; zákon upravuje aj výnimky pre cudzincov.'
         ],
       },
@@ -415,7 +415,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
     name: 'Elektrochemický tester — Osobná prevencia (trieda AlcoForce / Sentech)',
     tierLabel: 'Osobný základ s fuel-cell senzorom',
     sensorType: 'Elektrochemický (Fuel-Cell)',
-    accuracy: '± 0,05 ‰ pri 0,50 ‰',
+    accuracy: 'Údaj výrobcu, overte v dátovom liste',
     calibrationInterval: 'Každých 12 mesiacov alebo 500 meraní',
     priceRangeEur: '69 € – 95 €',
     bestFor: 'Ranná kontrola zostatkového alkoholu pred cestou do práce',
@@ -431,12 +431,12 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
     name: 'Profesionálny tester s certifikáciou EN 16280 (trieda Dräger / AlcoQuant)',
     tierLabel: 'Najvyššia presnosť pre vodičov',
     sensorType: 'Prémiový elektrochemický senzor (EN 16280)',
-    accuracy: '± 0,03 ‰ (meracia stabilita ako policajný prístroj)',
+    accuracy: 'Údaj výrobcu, overte v dátovom liste',
     calibrationInterval: 'Každých 12 mesiacov (autorizovaný servis SR)',
     priceRangeEur: '159 € – 249 €',
     bestFor: 'Vodiči po návrate za volant, profesionálni vodiči a intenzívne používanie',
     highlights: [
-      'Európska certifikácia EN 16280 zaručujúca stabilné meranie aj v chladnom počasí',
+      'Certifikácia EN 16280 podľa výrobcu; overte ju v dokumentácii predajcu',
       'Pamäť posledných meraní a hygienické vymeniteľné náustky',
       'Dlhá životnosť senzora a rýchla lokálna kalibrácia na Slovensku',
     ],
@@ -447,7 +447,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
     name: 'Firemný a flotilový dychový analyzátor (rýchly skríning bez náustka)',
     tierLabel: 'Pre firmy, BOZP a autodopravcov',
     sensorType: 'Priemyselný elektrochemický senzor (pasívny + aktívny režim)',
-    accuracy: '± 0,03 ‰ s možnosťou pasívneho skríningu',
+    accuracy: 'Údaj výrobcu, overte v dátovom liste',
     calibrationInterval: 'Každých 6 mesiacov (metrológia)',
     priceRangeEur: '320 € – 490 €',
     bestFor: 'Ranné previerky vodičov vo firemných flotilách a logistike',

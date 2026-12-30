@@ -74,7 +74,6 @@ import { MatIconModule } from '@angular/material/icon';
             <li><strong>Google LLC / Firebase</strong> (autentifikácia Google Sign-In a cloudová databáza Firestore).</li>
             <li><strong>Vercel Inc.</strong> (hosting a doručovanie webovej aplikácie).</li>
             <li><strong>Websupport</strong> (poskytovateľ e-mailovej schránky, do ktorej prichádzajú dopyty a objednávky).</li>
-            <li><strong>Stripe Payments Europe</strong> (spracovanie online platieb po ich aktivácii).</li>
             <li><strong>Konkrétny odborník</strong> (advokát, dopravný psychológ, lekár alebo autoškola) — výlučne na základe súhlasu, ktorý zaškrtnete pri odoslaní dopytu. Súhlas môžete kedykoľvek odvolať na support@vorkei.com.</li>
           </ul>
         </section>

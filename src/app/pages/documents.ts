@@ -618,14 +618,14 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
 
   fillSampleSlovakData(): void {
     this.docForm.patchValue({
-      fullName: 'Mgr. Lukáš Kováč',
-      birthDate: '22.09.1991',
-      address: 'Štefánikova 18, 917 01 Trnava',
-      phone: '+421 911 240 618',
-      email: 'lukas.kovac@example.sk',
+      fullName: 'Vzorová Osoba',
+      birthDate: '01.01.1990',
+      address: 'Vzorová 1, 000 00 Mesto',
+      phone: '+421 900 000 000',
+      email: 'vzor@example.com',
       authorityName: `Okresné riaditeľstvo PZ — Okresný dopravný inšpektorát (${this.caseState.activeInput().region})`,
-      caseNumber: 'ORPZ-TT-ODI-2026/009184',
-      licenseNumber: 'TT 918273',
+      caseNumber: 'VZOR/0000',
+      licenseNumber: 'XX 000000',
       customArguments: this.getDefaultArgumentsForTemplate(this.selectedTemplateId()),
       placeAndDate: `V Trnave dňa ${new Date().toLocaleDateString('sk-SK')}`,
     });

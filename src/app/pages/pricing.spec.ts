@@ -20,12 +20,22 @@ const firebaseStub = {
   syncError: signal(null),
 };
 
+/** Novší Node má vlastné prázdne `localStorage`, ktoré prekryje to z jsdom. */
+const memoryStorage = () => {
+  const items = new Map<string, string>();
+  return {
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, value),
+    removeItem: (key: string) => void items.delete(key),
+  };
+};
+
 const respond = (ok: boolean) =>
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok, json: async () => ({ ok }) })));
 
 describe('separation of portal fees from the independent lawyer', () => {
   beforeEach(() => {
-    localStorage.clear();
+    vi.stubGlobal('localStorage', memoryStorage());
     respond(true);
     TestBed.configureTestingModule({
       providers: [

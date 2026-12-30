@@ -59,7 +59,11 @@ import {
         <form
           [formGroup]="calcForm"
           (ngSubmit)="saveAndSyncToCase()"
-          class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm lg:col-span-5"
+          [class]="
+            wizardMode() && wizardStep() !== 5
+              ? 'mx-auto w-full max-w-2xl rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm lg:col-span-12'
+              : 'rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm lg:col-span-5'
+          "
         >
           <div class="flex items-center justify-between border-b border-[#E5E0D5] pb-4">
             <h2 class="font-serif-editorial text-xl font-semibold text-[#0F1D36]">

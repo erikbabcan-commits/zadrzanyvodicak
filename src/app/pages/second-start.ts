@@ -115,7 +115,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
           <div class="max-w-2xl">
             <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
               <img src="/brand/logo-mark.svg" alt="" width="22" height="22" class="h-5.5 w-5.5 rounded-full" />
-              <span>Verejnoprospešná iniciatíva · Bez recidívy</span>
+              <span>Verejnoprospešná iniciatíva</span>
             </div>
             <h2 class="mt-1.5 font-serif-editorial text-xl font-semibold text-white sm:text-2xl">
               Druhý štart za volantom: bezpečný a informovaný návrat na cesty
@@ -369,13 +369,13 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 <div class="py-3">
                   <div class="font-semibold text-[#0F1D36]">Integrované dopravné systémy (IDS BK, IDS Východ, Žilina)</div>
                   <p class="mt-0.5 text-slate-600">
-                    Predplatné mesačné alebo štvrťročné lístky kombinujúce vlak, prímestský autobus a MHD so zľavou až 50 % oproti jednorazovým cestovným lístkom.
+                    Predplatné mesačné alebo štvrťročné lístky kombinujúce vlak, prímestský autobus a MHD. Cenu a zľavy overte u dopravcu.
                   </p>
                 </div>
                 <div class="py-3">
                   <div class="font-semibold text-[#0F1D36]">ZSSK — Regionálne vlaky a traťové predplatné</div>
                   <p class="mt-0.5 text-slate-600">
-                    Týždenné a mesačné traťové lístky na dochádzanie do zamestnania s garanciou prestupových uzlov.
+                    Týždenné a mesačné traťové lístky na dochádzanie do zamestnania. Dostupnosť prestupov overte u dopravcu.
                   </p>
                 </div>
                 <div class="py-3">

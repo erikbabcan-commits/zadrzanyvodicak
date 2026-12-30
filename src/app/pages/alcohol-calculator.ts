@@ -461,16 +461,17 @@ const DRINK_PRESETS: DrinkPreset[] = [
               Nadväzujúce kroky pre vodiča
             </div>
             <h3 class="mt-1 font-serif-editorial text-xl font-semibold">
-              Riešite už policajnú kontrolu alebo sa chcete spoľahlivo chrániť pred zostatkovým alkoholom?
+              Riešite už policajnú kontrolu alebo potrebujete ďalšie informácie?
             </h3>
             <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-              Vypočítanú hodnotu ({{ peakPermille().toFixed(2) }} ‰) môžete jedným kliknutím preniesť do Kalkulačky vrátenia vodičského preukazu na overenie sankcií, alebo si pozrieť porovnanie certifikovaných elektrochemických alkohol testerov.
+              Vypočítanú hodnotu ({{ peakPermille().toFixed(2) }} ‰) môžete jedným kliknutím preniesť do Kalkulačky vrátenia vodičského preukazu na orientačné posúdenie, alebo si pozrieť porovnanie elektrochemických alkohol testerov.
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 (click)="transferToRetentionCalculator()"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
+                [disabled]="!hasDrinks()"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#B45309]"
               >
                 <mat-icon class="text-[18px] shrink-0">calculate</mat-icon>
                 <span>Preniesť {{ peakPermille().toFixed(2) }} ‰ do Kalkulačky VP</span>
@@ -481,7 +482,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
               >
                 <mat-icon class="text-[18px] shrink-0">verified</mat-icon>
-                <span>Porovnať certifikované alkohol testery</span>
+                <span>Porovnať alkohol testery</span>
               </a>
 
               <a
@@ -542,6 +543,8 @@ export class AlcoholCalculatorPage {
     return this.presets.reduce((sum, item) => sum + (counts[item.id] || 0) * item.gramsAlcohol, 0);
   });
 
+  readonly hasDrinks = computed(() => this.totalGramsAlcohol() > 0);
+
   readonly eliminationRate = computed(() => {
     const base = this.gender() === 'male' ? 0.12 : 0.1;
     return this.slowMetabolismSafety() ? base * 0.8 : base;
@@ -563,7 +566,8 @@ export class AlcoholCalculatorPage {
     }
 
     const theoreticalTotalPermille = (grams * stomachFactor) / (weight * r);
-    const totalHoursNeeded = Math.min(24, Math.ceil(theoreticalTotalPermille / elim) + 1);
+    // Bez horného limitu: krivka končí až pri nulovej hladine, aj keď to trvá dlhšie ako 24 hodín.
+    const totalHoursNeeded = Math.ceil(theoreticalTotalPermille / elim) + 1;
     const points: { hourOffset: number; permille: number; mgl: number }[] = [];
 
     for (let h = 0; h <= totalHoursNeeded; h++) {
@@ -616,15 +620,24 @@ export class AlcoholCalculatorPage {
   });
 
   readonly soberClockLabel = computed(() => {
+    if (!this.hasDrinks()) {
+      return '—';
+    }
     return this.formatClockOffset(this.startTime(), this.totalHoursToSober()).clock;
   });
 
   readonly soberDaySuffix = computed(() => {
-    const info = this.formatClockOffset(this.startTime(), this.totalHoursToSober());
-    if (this.totalHoursToSober() === 0) {
-      return 'Môžete šoférovať (0,00 ‰)';
+    if (!this.hasDrinks()) {
+      return 'Nezadali ste žiadny nápoj';
     }
-    return info.dayOffset === 0 ? 'V rovnaký deň' : info.dayOffset === 1 ? 'Nasledujúci deň (zajtra)' : `O ${info.dayOffset} dni`;
+    const info = this.formatClockOffset(this.startTime(), this.totalHoursToSober());
+    if (info.dayOffset === 0) {
+      return 'V rovnaký deň';
+    }
+    if (info.dayOffset === 1) {
+      return 'Nasledujúci deň (zajtra)';
+    }
+    return `O ${info.dayOffset} ${info.dayOffset >= 5 ? 'dní' : 'dni'}`;
   });
 
   readonly maxChartY = computed(() => {
@@ -705,17 +718,20 @@ export class AlcoholCalculatorPage {
     const len = this.curvePoints().length;
     if (len <= 8) return 1;
     if (len <= 14) return 2;
-    return 3;
+    // Dlhá krivka: najviac okolo 12 popiskov osi, aby sa čísla neprekrývali.
+    return Math.ceil(len / 12);
   });
 
+  /** Najviac 8 riadkov; posledný riadok je vždy bod nulovej hladiny (koniec odbúravania). */
   readonly keyHourlySnapshots = computed(() => {
     const pts = this.curvePoints();
     if (pts.length <= 8) {
       return pts;
     }
-    const stride = Math.ceil(pts.length / 8);
-    const filtered = pts.filter((_, i) => i % stride === 0 || i === pts.length - 1);
-    return filtered.slice(0, 8);
+    const last = pts.length - 1;
+    const stride = Math.ceil(last / 7);
+    const picked = pts.filter((_, i) => i < last && i % stride === 0);
+    return [...picked, pts[last]];
   });
 
   adjustDrink(id: string, delta: number): void {
@@ -758,6 +774,9 @@ export class AlcoholCalculatorPage {
   }
 
   transferToRetentionCalculator(): void {
+    if (!this.hasDrinks()) {
+      return;
+    }
     const current = this.caseState.activeInput();
     const val = Math.max(0.1, this.peakPermille());
     this.caseState.calculationDraft.set({

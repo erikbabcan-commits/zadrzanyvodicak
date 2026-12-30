@@ -337,7 +337,7 @@ export class SolutionsPage {
     this.seoMeta.updatePageMeta({
       title: 'Alkohol testery, kondičné jazdy a náhradná doprava — zadrzanyvodicak.sk',
       description:
-        'Porovnanie certifikovaných elektrochemických alkohol testerov (EN 16280), možností preskúšania v autoškole a legálnej náhradnej dopravy počas zadržania vodičského preukazu.',
+        'Porovnanie elektrochemických alkohol testerov (EN 16280 podľa údajov výrobcu), možností preskúšania v autoškole a legálnej náhradnej dopravy počas zadržania vodičského preukazu.',
     });
   }
 

@@ -21,7 +21,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
       <!-- Page Header -->
       <div class="border-b border-[#E5E0D5] pb-6">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span class="font-semibold text-[#B45309]">Doplnkové P2 riešenia pre vodičov</span>
+          <span class="font-semibold text-[#B45309]">Praktické riešenia pre vodičov</span>
           <span aria-hidden="true">·</span>
           <span>Prevencia, kondičné jazdy a bezpečná náhradná mobilita</span>
           <span aria-hidden="true">·</span>

@@ -356,7 +356,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                   routerLink="/riesenia"
                   class="text-xs font-semibold text-[#B45309] hover:text-[#92400E] whitespace-nowrap shrink-0"
                 >
-                  Celý prehľad P2 →
+                  Celý prehľad riešení →
                 </a>
               </div>
               <h2 class="mt-1 font-serif-editorial text-xl font-semibold text-[#0F1D36]">

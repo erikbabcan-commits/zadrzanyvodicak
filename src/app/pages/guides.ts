@@ -20,7 +20,7 @@ import { SeoMeta } from '../core/seo-meta';
           <span>Bezplatný prístup</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
-          SEO poradňa a sprievodcovia po zadržaní vodičského preukazu
+          Poradňa a sprievodcovia po zadržaní vodičského preukazu
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
           Zrozumiteľné a vecné rozbory najčastejších situácií slovenských vodičov — od alkoholu pod aj nad 1 promile (§ 289 TZ), cez nezaplatenú blokovú pokutu (§ 71), až po žiadosť o upustenie po polovici zákazu a dopravného psychológa.
@@ -218,7 +218,7 @@ export class GuidesPage {
 
   constructor() {
     this.seoMeta.updatePageMeta({
-      title: 'SEO poradňa a sprievodcovia po zadržaní vodičáku — zadrzanyvodicak.sk',
+      title: 'Poradňa a sprievodcovia po zadržaní vodičáku — zadrzanyvodicak.sk',
       description:
         'Kompletná slovenská poradňa k zadržaniu vodičského preukazu: alkohol pod aj nad 1 promile (§ 289 TZ), bloková pokuta § 71, vrátenie po polovici zákazu, psychotesty a exekúcia.',
     });

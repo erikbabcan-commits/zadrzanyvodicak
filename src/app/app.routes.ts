@@ -20,7 +20,7 @@ export const routes: Routes = [
   {
     path: 'odbornici',
     loadComponent: () => import('./pages/specialists').then((m) => m.SpecialistsPage),
-    title: 'Vyhľadávač odborníkov a Advokátsky matching — zadrzanyvodicak.sk',
+    title: 'Katalóg odborníkov a advokátov — zadrzanyvodicak.sk',
   },
   {
     path: 'sluzby',
@@ -41,7 +41,7 @@ export const routes: Routes = [
   {
     path: 'poradna',
     loadComponent: () => import('./pages/guides').then((m) => m.GuidesPage),
-    title: 'SEO poradňa a sprievodcovia po zadržaní vodičáku — zadrzanyvodicak.sk',
+    title: 'Poradňa a sprievodcovia po zadržaní vodičáku — zadrzanyvodicak.sk',
   },
   {
     path: 'poradna/:slug',

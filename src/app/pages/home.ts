@@ -288,7 +288,7 @@ import { RetentionReason } from '../core/legal-data';
                 Advokáti, dopravní psychológovia, lekári a autoškoly
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                Overení špecialisti podľa vášho kraja. Využite rýchly Advokátsky matching pre zastupovanie v konaní alebo vyhľadajte akreditovaného dopravného psychológa pre odborné poradenstvo.
+                Overení špecialisti podľa vášho kraja. Rýchlo nájdite dopravného advokáta pre zastupovanie v konaní alebo akreditovaného dopravného psychológa pre odborné poradenstvo.
               </p>
             </div>
             <div class="mt-6 border-t border-[#E5E0D5] pt-4">
@@ -402,7 +402,7 @@ import { RetentionReason } from '../core/legal-data';
             routerLink="/poradna"
             class="inline-flex items-center gap-1 text-xs font-semibold text-[#0F1D36] hover:text-[#B45309] whitespace-nowrap shrink-0"
           >
-            <span>Všetci sprievodcovia v SEO poradni (8)</span>
+            <span>Všetci sprievodcovia v poradni (8)</span>
             <mat-icon class="text-[16px]">arrow_forward</mat-icon>
           </a>
         </div>
@@ -440,7 +440,7 @@ import { RetentionReason } from '../core/legal-data';
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-xs font-semibold text-[#0F1D36]">
-              Otvoriť SEO poradňu →
+              Otvoriť poradňu →
             </div>
           </a>
 
@@ -449,7 +449,7 @@ import { RetentionReason } from '../core/legal-data';
             class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50"
           >
             <div>
-              <div class="text-xs font-semibold text-[#B45309]">P2 moduly · Prevencia & mobilita</div>
+              <div class="text-xs font-semibold text-[#B45309]">Prevencia a mobilita</div>
               <h3 class="mt-1.5 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
                 Certifikované alkohol testery, kondičné jazdy a náhradná doprava
               </h3>
@@ -458,7 +458,7 @@ import { RetentionReason } from '../core/legal-data';
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-xs font-semibold text-[#0F1D36]">
-              Prejsť na P2 riešenia →
+              Pozrieť riešenia →
             </div>
           </a>
         </div>

@@ -215,7 +215,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                   />
                   <span>
                     Doplniť expresnú kontrolu odvolania dopravným advokátom
-                    <strong class="font-mono-tabular text-[#0F1D36]">(+30 €)</strong>
+                    <strong class="font-mono-tabular text-[#0F1D36]">(+35 €)</strong>
                   </span>
                 </label>
               }
@@ -296,7 +296,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                 @if (selectedPackageId() === 'basic_49' && addAppealLawyerReview()) {
                   <div class="mt-1 flex items-center justify-between text-xs text-[#B45309]">
                     <span>+ Kontrola odvolania advokátom</span>
-                    <span class="font-mono-tabular font-semibold">30 €</span>
+                    <span class="font-mono-tabular font-semibold">35 €</span>
                   </div>
                 }
                 <div class="mt-2 flex items-center justify-between border-t border-[#E5E0D5] pt-2 text-sm font-semibold text-[#0F1D36]">
@@ -313,7 +313,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
 
               @if (caseState.isCloudSynced()) {
                 <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-[11px] text-[#166534]">
-                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — objednávka bude priamo zapísaná do databázy Firestore.
+                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — objednávka sa uloží do vášho účtu.
                 </div>
               } @else {
                 <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
@@ -327,7 +327,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                     class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
                   >
                     <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google pre cloudové odoslanie</span>
+                    <span>Prihlásiť sa cez Google a odoslať objednávku</span>
                   </button>
                 </div>
               }
@@ -368,7 +368,7 @@ export class ServicesPage {
   readonly totalPriceEur = computed(() => {
     const base = this.basePriceEur();
     if (this.selectedPackageId() === 'basic_49' && this.addAppealLawyerReview()) {
-      return base + 30;
+      return base + 35;
     }
     return base;
   });

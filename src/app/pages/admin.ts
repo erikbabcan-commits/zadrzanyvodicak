@@ -56,7 +56,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
             Správa dopytov na odborníkov a objednávok Kompletného servisu
           </h1>
           <p class="mt-2 max-w-2xl text-sm text-slate-600">
-            Centrálny prehľad prichádzajúcich leadov z Advokátskeho matchingu a balíkov asistencie (49–99 €) s priamou aktualizáciou stavu a exportom do CSV.
+            Centrálny prehľad prichádzajúcich dopytov od vodičov a objednávok balíkov asistencie (49–99 €) s priamou aktualizáciou stavu a exportom do CSV.
           </p>
         </div>
 

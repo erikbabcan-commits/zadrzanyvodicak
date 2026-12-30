@@ -424,7 +424,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
       'Kompaktný rozmer do priehradky alebo tašky, rýchly nábeh do 15 sekúnd',
       'Počítadlo meraní upozorňujúce na termín kalibrácie',
     ],
-    partnerDisclosure: 'Orientačné porovnanie (P2 partnerská kategória bez prirážky pre vodiča)',
+    partnerDisclosure: 'Orientačné porovnanie partnerských produktov bez prirážky pre vodiča',
   },
   {
     id: 'bt-pro-driver',
@@ -440,7 +440,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
       'Pamäť posledných meraní a hygienické vymeniteľné náustky',
       'Dlhá životnosť senzora a rýchla lokálna kalibrácia na Slovensku',
     ],
-    partnerDisclosure: 'Orientačné porovnanie (P2 partnerská kategória bez prirážky pre vodiča)',
+    partnerDisclosure: 'Orientačné porovnanie partnerských produktov bez prirážky pre vodiča',
   },
   {
     id: 'bt-fleet',
@@ -456,7 +456,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
       'Znižuje riziko pracovných nehôd a straty firemných vodičov',
       'Možnosť exportu záznamov pre internú evidenciu BOZP',
     ],
-    partnerDisclosure: 'Orientačné porovnanie (P2/B2B kategória)',
+    partnerDisclosure: 'Orientačné porovnanie pre firmy a flotily',
   },
 ];
 

@@ -20,14 +20,14 @@ import {
       <!-- Page Header -->
       <div class="border-b border-[#E5E0D5] pb-6">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span class="font-semibold text-[#B45309]">Katalóg partnerov & Advokátsky matching</span>
+          <span class="font-semibold text-[#B45309]">Katalóg overených odborníkov</span>
           <span aria-hidden="true">·</span>
           <span>Dopravní advokáti, psychológovia, posudkoví lekári a autoškoly</span>
           <span aria-hidden="true">·</span>
           <span>Overené registrácie SAK / SKP / SLK</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
-          Vyhľadávač odborníkov a advokátsky matching podľa vášho kraja
+          Vyhľadávač odborníkov a advokátov podľa vášho kraja
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
           Prepojte sa s dopravným advokátom na kontrolu odvolania či obhajobu v trestnom konaní (§ 289 TZ), objednajte sa na odborné poradenstvo k akreditovanému dopravnému psychológovi alebo zabezpečte prípravu na preskúšanie v autoškole.
@@ -141,7 +141,7 @@ import {
                 Pre zvolené filtre sme nenašli priamu zhodu v katalógu
               </h3>
               <p class="mt-1 text-xs text-slate-600">
-                Zrušte obmedzenie kraja alebo využite formulár Advokátsky matching napravo, kde vám pridelíme celoslovenského špecialistu.
+                Zrušte obmedzenie kraja alebo využite formulár napravo, kde vám pomôžeme nájsť vhodného špecialistu.
               </p>
               <button
                 type="button"
@@ -219,7 +219,7 @@ import {
           <div class="lg:sticky lg:top-24 rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm">
             <div class="border-b border-[#E5E0D5] pb-4">
               <div class="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                Advokátsky & odborný matching
+                Výber advokáta a odborníka
               </div>
               <h2 class="mt-1 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
                 @if (targetedSpecialist()) {
@@ -346,7 +346,7 @@ import {
 
               @if (caseState.isCloudSynced()) {
                 <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-[11px] text-[#166534]">
-                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — dopyt sa uloží priamo do databázy Firestore.
+                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — dopyt sa uloží do vášho účtu.
                 </div>
               } @else {
                 <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
@@ -360,7 +360,7 @@ import {
                     class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
                   >
                     <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google pre cloudové odoslanie</span>
+                    <span>Prihlásiť sa cez Google a odoslať dopyt</span>
                   </button>
                 </div>
               }

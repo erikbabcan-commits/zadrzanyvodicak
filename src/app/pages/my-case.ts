@@ -24,24 +24,20 @@ import { LoadingSpinner } from '../shared/loading-spinner';
       <div class="flex flex-col justify-between gap-4 border-b border-[#E5E0D5] pb-6 lg:flex-row lg:items-end">
         <div>
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-            <span class="font-semibold text-[#166534]">Súkromná používateľská aplikácia</span>
-            <span aria-hidden="true">·</span>
             @if (caseState.isCloudSynced()) {
-              <span class="font-semibold text-[#0F1D36]">Cloudová synchronizácia (Firebase Firestore)</span>
+              <span class="font-semibold text-[#166534]">Zálohované pod vaším Google účtom</span>
             } @else {
-              <span>Lokálne úložisko v prehliadači (bez registrácie)</span>
+              <span>Uložené len v tomto zariadení (bez registrácie)</span>
             }
-            <span aria-hidden="true">·</span>
-            <span>Oddelené od analytických dát</span>
           </div>
           <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
             Môj prípad — časová os, dokumenty, pripomienky a dopyty
           </h1>
           <p class="mt-2 max-w-2xl text-sm text-slate-600">
             @if (caseState.isCloudSynced()) {
-              Váš prípad, uložené podania aj odoslané dopyty sú bezpečne synchronizované pod vaším Google účtom s prístupom naprieč zariadeniami.
+              Váš prípad, uložené podania aj odoslané dopyty máte bezpečne uložené pod vaším Google účtom s prístupom z každého zariadenia.
             } @else {
-              Údaje o vašom prípade sú predvolene uložené lokálne vo vašom zariadení. Prihlásením cez Google ich jedným kliknutím zálohujete a zosynchronizujete do databázy Firestore.
+              Údaje o vašom prípade sú zatiaľ uložené len v tomto zariadení. Prihlásením cez Google ich jedným kliknutím zálohujete do svojho účtu.
             }
           </p>
         </div>
@@ -53,7 +49,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
           >
             <mat-icon class="text-[16px]">download</mat-icon>
-            <span>Stiahnuť zálohu (JSON)</span>
+            <span>Stiahnuť zálohu prípadu</span>
           </button>
 
           <button
@@ -111,10 +107,10 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                       <app-loading-spinner
                         variant="inline"
                         size="sm"
-                        label="Synchronizujem s Firebase Firestore..."
+                        label="Ukladám do vášho účtu..."
                       />
                     } @else {
-                      Synchronizované vo Firebase Firestore
+                      Zálohované v Google účte
                     }
                   </span>
                   <span aria-hidden="true" class="text-slate-400">·</span>
@@ -159,13 +155,13 @@ import { LoadingSpinner } from '../shared/loading-spinner';
               </div>
               <div>
                 <div class="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                  Voliteľná synchronizácia účtu
+                  Prepojenie s Google účtom
                 </div>
                 <h2 class="mt-0.5 font-serif-editorial text-lg font-semibold text-[#0F1D36]">
-                  Zálohujte svoj prípad a dopyty do bezpečného cloudu
+                  Uložte si prípad a majte ho dostupný na každom zariadení
                 </h2>
                 <p class="mt-0.5 max-w-2xl text-xs leading-relaxed text-slate-600">
-                  Momentálne pracujete v lokálnom režime prehliadača. Po prihlásení cez Google automaticky prenesieme vaše doterajšie výpočty, uložené žiadosti aj dopyty do vášho súkromného účtu v databáze Firestore.
+                  Údaje sú zatiaľ uložené len v tomto zariadení. Po prihlásení cez Google automaticky prenesieme vaše výpočty, uložené žiadosti aj dopyty do vášho účtu.
                 </p>
               </div>
             </div>
@@ -218,7 +214,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             />
             <div>
               <div class="text-sm font-semibold text-[#0F1D36]">
-                Majte Môj prípad a termíny priamo na ploche mobilu (PWA)
+                Majte Môj prípad a termíny priamo na ploche mobilu
               </div>
               <p class="text-xs text-slate-600">
                 Funguje aj bez internetu — okamžitý prístup ku kalkulačke lehôt, uloženým žiadostiam a zoznamu úloh.
@@ -241,7 +237,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         <div class="rounded-xl border border-[#E5E0D5] bg-white p-5">
           <div class="flex items-center justify-between">
             <h2 class="font-serif-editorial text-lg font-semibold text-[#0F1D36]">
-              Obnoviť prípad z JSON zálohy
+              Obnoviť prípad zo zálohy
             </h2>
             <button
               type="button"
@@ -277,7 +273,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
       <section id="dalsi-krok" class="rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6" aria-labelledby="next-action-title">
         <h2 id="next-action-title" class="font-serif-editorial text-2xl font-semibold text-[#0F1D36]">Čo mám urobiť teraz?</h2>
         @if (!caseState.hasConfirmedCalculation()) {
-          <p class="mt-2 text-sm text-slate-700">Zatiaľ nemáte potvrdený výpočet. Staršie alebo ukážkové údaje môžu byť neaktuálne; skontrolujte ich v kalkulačke a potvrďte svoj prípad.</p>
+          <p class="mt-2 text-sm text-slate-700">Zatiaľ nemáte uložený výpočet. Vyplňte kalkulačku a potvrďte svoj prípad.</p>
           <a routerLink="/kalkulacka" class="mt-3 inline-block font-semibold text-[#B45309] underline">Otvoriť sprievodcu</a>
         } @else if (caseState.nextAction(); as action) {
           <p class="mt-3 text-xs font-semibold uppercase text-[#B45309]">{{ action.kind === 'reminder' ? 'Vaša pripomienka' : 'Odporúčaný krok' }}</p>
@@ -476,7 +472,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                         class="font-semibold text-[#0F1D36]"
                         [class.line-through]="rem.completed"
                       >
-                        {{ rem.title }} @if (rem.id === 'rem-init-1') { <span>(ukážková pripomienka)</span> }
+                        {{ rem.title }}
                       </div>
                       <div class="font-mono-tabular text-[11px] text-slate-500">
                         Termín: {{ formatDate(rem.dueDate) }}
@@ -564,7 +560,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
 
             @if (caseState.inquiries().length === 0 && caseState.serviceOrders().length === 0) {
               <p class="mt-3 text-xs text-slate-500">
-                Zatiaľ ste neodoslali dopyt cez Advokátsky matching ani objednávku Kompletného servisu.
+                Zatiaľ ste neodoslali žiadny dopyt odborníkovi ani objednávku Kompletného servisu.
               </p>
             } @else {
               <div class="mt-4 divide-y divide-[#E5E0D5] text-xs">
@@ -654,7 +650,7 @@ export class MyCasePage {
     link.download = `zadrzanyvodicak-pripad-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
-    this.caseState.showNotification('Záloha prípadu (JSON) bola stiahnutá do vášho zariadenia.');
+    this.caseState.showNotification('Záloha prípadu bola stiahnutá do vášho zariadenia.');
   }
 
   toggleImportPanel(): void {
@@ -669,7 +665,7 @@ export class MyCasePage {
   applyJsonImport(): void {
     const ok = this.caseState.importCaseJson(this.importJsonText());
     if (!ok) {
-      this.importError.set('Neplatný formát JSON zálohy. Skontrolujte prosím vložený obsah.');
+      this.importError.set('Súbor zálohy sa nepodarilo načítať. Skontrolujte prosím vložený obsah.');
       return;
     }
     this.importError.set(null);

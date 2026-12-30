@@ -25,7 +25,9 @@ import { LoadingSpinner } from '../shared/loading-spinner';
       <div class="flex flex-col justify-between gap-4 border-b border-[#E5E0D5] pb-6 lg:flex-row lg:items-end">
         <div>
           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-            @if (caseState.isCloudSynced()) {
+            @if (caseState.hasUnsentChanges()) {
+              <span>Niektoré zmeny sú zatiaľ iba v tomto zariadení</span>
+            } @else if (caseState.isCloudSynced()) {
               <span class="font-semibold text-[#166534]">Zálohované pod vaším Google účtom</span>
             } @else {
               <span>Uložené len v tomto zariadení (bez registrácie)</span>
@@ -110,6 +112,8 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                         size="sm"
                         label="Ukladám do vášho účtu..."
                       />
+                    } @else if (caseState.hasUnsentChanges()) {
+                      Čaká na uloženie do účtu
                     } @else {
                       Zálohované v Google účte
                     }

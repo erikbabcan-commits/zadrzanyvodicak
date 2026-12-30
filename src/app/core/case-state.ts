@@ -1,4 +1,4 @@
-import { inject, Injectable, PLATFORM_ID, signal, computed, effect } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID, signal, computed, DestroyRef, effect, untracked } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Unsubscribe } from 'firebase/firestore';
 import { User } from 'firebase/auth';
@@ -14,11 +14,16 @@ import {
   ServicePackageOrder,
   TimelineStep,
 } from './legal-data';
+import { CaseFields, caseFields, CloudPendingService, mergeCase, PendingRecord, same } from './cloud-pending.service';
 import { FirebaseService } from './firebase.service';
 import { OutboxService, submissionKind, SubmissionRecord } from './outbox.service';
 import { withInquiryConsent } from './submission-mail';
 
 const STORAGE_KEY = 'zadrzanyvodicak_case_state_v1';
+/** Čakanie pred ďalším pokusom o načítanie z účtu. Posledná hodnota sa opakuje. */
+const RETRY_DELAYS_MS = [5_000, 15_000, 60_000];
+/** Po takomto čase bez potvrdenia povieme, že dokument je zatiaľ iba v zariadení. */
+const CONFIRM_WITHIN_MS = 8_000;
 
 export function validCaseDate(value: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -62,6 +67,17 @@ export class CaseState {
 
   private activeUnsubscribers: Unsubscribe[] = [];
   private activeSyncedUid: string | null = null;
+  private readonly pending = inject(CloudPendingService);
+  /** Do účtu sa zapisuje až po jeho načítaní, inak by ho prepísali staršie údaje zo zariadenia. */
+  private cloudReady = false;
+  /** Zvýši sa pri každom novom načítaní a odhlásení. Staršie rozbehnuté kroky sa podľa neho ukončia. */
+  private syncRun = 0;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private failedAttempts = 0;
+  /** Podoba prípadu pred zmenami, ktoré ešte nie sú v účte. */
+  private lastCloudCase: CaseFields | null = null;
+  private readonly sending = new Map<string, Promise<boolean>>();
+  private readonly deletedDocuments = new Set<string>();
 
   private readonly defaultInput: CalculationInput = {
     reason: 'alcohol',
@@ -100,6 +116,10 @@ export class CaseState {
   readonly serviceOrders = computed(() => this.state().serviceOrders);
   readonly secondStartChecklistDoneIds = computed(() => this.state().secondStartChecklistDoneIds);
   readonly isCloudSynced = computed(() => this.firebase.isAuthenticated());
+  readonly hasUnsentChanges = computed(() => {
+    const user = this.firebase.currentUser();
+    return user !== null && !this.pending.isEmpty(user.uid);
+  });
 
   readonly completedTimelineCount = computed(
     () => this.timeline().filter((step) => step.status === 'done').length
@@ -115,15 +135,27 @@ export class CaseState {
         if (!ready) {
           return;
         }
-        if (user) {
-          if (this.activeSyncedUid !== user.uid) {
-            this.activeSyncedUid = user.uid;
-            void this.activateCloudSync(user);
-          }
-        } else {
-          this.activeSyncedUid = null;
-          this.detachCloudListeners();
+        const uid = user?.uid ?? null;
+        if (this.activeSyncedUid === uid) {
+          return;
         }
+        this.activeSyncedUid = uid;
+        this.failedAttempts = 0;
+        this.lastCloudCase = null;
+        untracked(() => {
+          if (user) {
+            void this.activateCloudSync(user);
+          } else {
+            this.stopCloudSync();
+          }
+        });
+      });
+
+      const onOnline = () => this.resumeCloudSync();
+      window.addEventListener('online', onOnline);
+      inject(DestroyRef).onDestroy(() => {
+        window.removeEventListener('online', onOnline);
+        this.stopCloudSync();
       });
     }
   }
@@ -350,11 +382,7 @@ export class CaseState {
     }));
     this.saveToStorage();
     this.syncCaseToCloud();
-    this.showNotification(
-      this.isCloudSynced()
-        ? 'Výpočet a harmonogram lehôt boli zosynchronizované do vášho účtu.'
-        : 'Výpočet a harmonogram lehôt boli uložené do sekcie Môj prípad.'
-    );
+    this.showNotification('Výpočet a harmonogram lehôt boli uložené do sekcie Môj prípad.');
     return result;
   }
 
@@ -420,16 +448,12 @@ export class CaseState {
     }));
     this.saveToStorage();
 
+    this.showNotification(`Dokument „${doc.title}“ bol uložený do archívu v Môj prípad.`);
     const user = this.firebase.currentUser();
     if (user) {
-      void this.firebase.saveUserDocument(user, doc, this.state()).catch(() => undefined);
+      this.deletedDocuments.delete(doc.id);
+      void this.confirmDocument(doc.title, this.storeInAccount(user, { type: 'document', item: doc }));
     }
-
-    this.showNotification(
-      user
-        ? `Dokument „${doc.title}“ bol uložený a zosynchronizovaný vo vašom účte.`
-        : `Dokument „${doc.title}“ bol uložený do archívu v Môj prípad.`
-    );
   }
 
   deleteSavedDocument(docId: string): void {
@@ -442,6 +466,8 @@ export class CaseState {
 
     const user = this.firebase.currentUser();
     if (user) {
+      this.deletedDocuments.add(docId);
+      this.pending.remove(user.uid, docId);
       void this.firebase.deleteUserDocument(user.uid, docId).catch(() => undefined);
     }
   }
@@ -472,7 +498,7 @@ export class CaseState {
     this.saveToStorage();
 
     if (user) {
-      void this.firebase.createPartnerInquiry(user, created).catch(() => undefined);
+      void this.storeInAccount(user, { type: 'inquiry', item: created });
     }
     void this.deliver(created, trap);
     return created;
@@ -498,7 +524,7 @@ export class CaseState {
     this.saveToStorage();
 
     if (user) {
-      void this.firebase.createServiceOrder(user, created).catch(() => undefined);
+      void this.storeInAccount(user, { type: 'order', item: created });
     }
     void this.deliver(created, trap);
     return created;
@@ -569,97 +595,315 @@ export class CaseState {
     if (this.isBrowser) {
       window.localStorage.removeItem(STORAGE_KEY);
       this.outbox.clear();
+      this.pending.clear();
     }
-    this.syncCaseToCloud();
+    if (this.cloudReady) {
+      this.syncCaseToCloud();
+    } else {
+      // Prípad v účte sme nevideli, preto vymazanie zariadenia nesmie vymazať aj ten.
+      this.lastCloudCase = caseFields(fresh);
+    }
     this.showNotification('Lokálne údaje z prehliadača boli vymazané a prípad bol resetovaný.');
   }
 
   private async activateCloudSync(user: User): Promise<void> {
-    this.detachCloudListeners();
+    this.stopCloudSync();
+    const run = this.syncRun;
+    const isCurrent = () => run === this.syncRun;
     this.cloudSyncing.set(true);
+    // Staršia verzia stránky vlastníka nezapisovala, účet je však uvedený pri dopytoch a objednávkach.
+    const owner =
+      this.pending.owner() ?? [...this.inquiries(), ...this.serviceOrders()].find((record) => record.uid)?.uid;
+    const belongsToOther = owner !== undefined && owner !== user.uid;
+    if (belongsToOther) {
+      this.openEmptyDevice(user);
+    }
+    this.lastCloudCase ??= caseFields(this.state());
     try {
-      const existingCloud = await this.firebase.getUserCaseOnce(user.uid);
-      if (!existingCloud) {
-        // First sign-in: migrate current local state + documents + inquiries + orders into Firestore
-        const localSnapshot = this.state();
-        await this.firebase.ensureAndSaveUserCase(user, localSnapshot);
-
-        for (const docItem of localSnapshot.savedDocuments) {
-          await this.firebase.saveUserDocument(user, docItem, localSnapshot);
-        }
-        for (const inq of localSnapshot.inquiries) {
-          await this.firebase.createPartnerInquiry(user, inq);
-        }
-        for (const ord of localSnapshot.serviceOrders) {
-          await this.firebase.createServiceOrder(user, ord);
-        }
-        this.showNotification(
-          'Účet Google bol pripojený — váš prípad je teraz uložený vo vašom účte.'
-        );
+      const cloud = await this.firebase.getUserCaseOnce(user.uid);
+      if (!isCurrent()) {
+        return;
       }
-
-      const unsubCase = this.firebase.subscribeUserCase(user.uid, (partial) => {
-        if (!partial || !partial.activeInput || !partial.lastResult) {
+      if (cloud) {
+        this.applyCloudCase(user, cloud);
+      } else {
+        await this.fillNewAccount(user, belongsToOther);
+        if (!isCurrent()) {
           return;
         }
-        this.state.update((prev) => ({
-          ...prev,
-          activeInput: partial.activeInput ?? prev.activeInput,
-          lastResult: partial.lastResult ?? prev.lastResult,
-          timeline: partial.timeline ?? prev.timeline,
-          reminders: partial.reminders ?? prev.reminders,
-          secondStartChecklistDoneIds:
-            partial.secondStartChecklistDoneIds ?? prev.secondStartChecklistDoneIds,
-          updatedAt: partial.updatedAt ?? prev.updatedAt,
-        }));
-        this.saveToStorage();
-      });
-
-      const unsubDocs = this.firebase.subscribeUserDocuments(user.uid, (docs) => {
-        this.state.update((prev) => ({
-          ...prev,
-          savedDocuments: docs,
-        }));
-        this.saveToStorage();
-      });
-
-      const unsubInquiries = this.firebase.subscribeUserInquiries(user.uid, (inquiries) => {
-        this.state.update((prev) => ({
-          ...prev,
-          inquiries,
-        }));
-        this.saveToStorage();
-      });
-
-      const unsubOrders = this.firebase.subscribeUserServiceOrders(user.uid, (orders) => {
-        this.state.update((prev) => ({
-          ...prev,
-          serviceOrders: orders,
-        }));
-        this.saveToStorage();
-      });
-
-      this.activeUnsubscribers = [unsubCase, unsubDocs, unsubInquiries, unsubOrders];
-    } catch {
-      // Structured error already recorded by FirebaseService.handleFirestoreError
+      }
+      this.pending.setOwner(user.uid);
+      this.cloudReady = true;
+      this.subscribeToAccount(user);
+      if (this.pending.caseChange(user.uid)) {
+        void this.saveCase(user);
+      }
+      this.sendPendingRecords(user);
+    } catch (error) {
+      if (isCurrent()) {
+        this.scheduleRetry(user, error);
+      }
     } finally {
-      this.cloudSyncing.set(false);
+      if (isCurrent()) {
+        this.cloudSyncing.set(false);
+      }
     }
   }
 
-  private detachCloudListeners(): void {
+  /** V zariadení sú údaje iného účtu. Do tohto nepatria, ostane z nich len to, čo sem ešte nebolo odoslané. */
+  private openEmptyDevice(user: User): void {
+    const { uid } = user;
+    const change = this.pending.caseChange(uid);
+    this.state.set({
+      ...this.createInitialState(),
+      ...change?.local,
+      savedDocuments: this.unsentDocuments(uid),
+      inquiries: this.unsentInquiries(uid),
+      serviceOrders: this.unsentOrders(uid),
+    });
+    this.saveToStorage();
+    this.pending.setOwner(uid);
+  }
+
+  /** Prvé prihlásenie: do prázdneho účtu sa prenesie to, čo je v zariadení. */
+  private async fillNewAccount(user: User, belongedToOther: boolean): Promise<void> {
+    const local = this.state();
+    await this.firebase.ensureAndSaveUserCase(user, local);
+    this.lastCloudCase = caseFields(local);
+    const records: PendingRecord[] = [
+      ...local.savedDocuments.map((item) => ({ type: 'document' as const, item })),
+      ...local.inquiries.map((item) => ({ type: 'inquiry' as const, item })),
+      ...local.serviceOrders.map((item) => ({ type: 'order' as const, item })),
+    ];
+    for (const record of records.reverse()) {
+      this.pending.add(user.uid, record);
+    }
+    this.showNotification(
+      belongedToOther
+        ? 'Účet Google bol pripojený. Údaje iného účtu z tohto zariadenia sme doň nepreniesli.'
+        : 'Účet Google bol pripojený — váš prípad je teraz uložený vo vašom účte.'
+    );
+  }
+
+  private subscribeToAccount(user: User): void {
+    const { uid } = user;
+    const run = this.syncRun;
+    const onError = (error: unknown) => {
+      if (run === this.syncRun) {
+        this.scheduleRetry(user, error);
+      }
+    };
+    this.activeUnsubscribers = [
+      this.firebase.subscribeUserCase(uid, (partial) => {
+        if (partial) {
+          this.applyCloudCase(user, partial);
+        }
+      }, onError),
+      this.firebase.subscribeUserDocuments(uid, (items) => {
+        this.replaceRecords({ savedDocuments: this.withUnsent(items, this.unsentDocuments(uid)) });
+      }, onError),
+      this.firebase.subscribeUserInquiries(uid, (items) => {
+        this.replaceRecords({ inquiries: this.withUnsent(items, this.unsentInquiries(uid)) });
+      }, onError),
+      this.firebase.subscribeUserServiceOrders(uid, (items) => {
+        this.replaceRecords({ serviceOrders: this.withUnsent(items, this.unsentOrders(uid)) });
+      }, onError),
+    ];
+  }
+
+  private unsentDocuments(uid: string): SavedDocument[] {
+    return this.pending.records(uid).flatMap((record) => (record.type === 'document' ? [record.item] : []));
+  }
+
+  private unsentInquiries(uid: string): PartnerInquiry[] {
+    return this.pending.records(uid).flatMap((record) => (record.type === 'inquiry' ? [record.item] : []));
+  }
+
+  private unsentOrders(uid: string): ServicePackageOrder[] {
+    return this.pending.records(uid).flatMap((record) => (record.type === 'order' ? [record.item] : []));
+  }
+
+  private withUnsent<T extends { id: string; createdAt: string }>(cloud: T[], unsent: T[]): T[] {
+    return [...unsent, ...cloud.filter((item) => !unsent.some((mine) => mine.id === item.id))].sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt)
+    );
+  }
+
+  private replaceRecords(
+    records: Partial<Pick<DriverCaseState, 'savedDocuments' | 'inquiries' | 'serviceOrders'>>
+  ): void {
+    this.state.update((prev) => ({ ...prev, ...records }));
+    this.saveToStorage();
+  }
+
+  /** Ukáže prípad z účtu. Zmeny zo zariadenia, ktoré v ňom ešte nie sú, ostanú zachované. */
+  private applyCloudCase(user: User, partial: Partial<DriverCaseState>): void {
+    if (!partial.activeInput || !partial.lastResult) {
+      return;
+    }
+    const cloud: CaseFields = {
+      activeInput: partial.activeInput,
+      lastResult: partial.lastResult,
+      timeline: partial.timeline ?? [],
+      reminders: partial.reminders ?? [],
+      secondStartChecklistDoneIds: partial.secondStartChecklistDoneIds ?? [],
+    };
+    const change = this.pending.caseChange(user.uid);
+    const shown = change ? mergeCase(cloud, change) : cloud;
+    if (change) {
+      // `base` sa nemení: databázová knižnica hlási aj vlastný zápis, ktorý ešte neodišiel zo zariadenia.
+      this.pending.setCaseChange(user.uid, { base: change.base, local: shown });
+    } else {
+      this.lastCloudCase = cloud;
+    }
+    this.state.update((prev) => ({ ...prev, ...shown, updatedAt: partial.updatedAt ?? prev.updatedAt }));
+    this.saveToStorage();
+  }
+
+  private scheduleRetry(user: User, error: unknown): void {
+    if (this.retryTimer !== null) {
+      return;
+    }
+    const attempt = this.failedAttempts++;
+    // Odmietnutý prístup čakanie nevyrieši, výpadok spojenia áno.
+    if ((error as { code?: unknown } | null)?.code === 'permission-denied' && attempt >= RETRY_DELAYS_MS.length) {
+      return;
+    }
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      void this.activateCloudSync(user);
+    }, RETRY_DELAYS_MS[Math.min(attempt, RETRY_DELAYS_MS.length - 1)]);
+  }
+
+  private resumeCloudSync(): void {
+    const user = this.firebase.currentUser();
+    if (!user || this.activeSyncedUid !== user.uid) {
+      return;
+    }
+    if (!this.cloudReady || this.retryTimer !== null) {
+      this.failedAttempts = 0;
+      void this.activateCloudSync(user);
+      return;
+    }
+    if (this.pending.caseChange(user.uid)) {
+      void this.saveCase(user);
+    }
+    this.sendPendingRecords(user);
+  }
+
+  private stopCloudSync(): void {
+    this.syncRun += 1;
+    this.cloudReady = false;
+    this.cloudSyncing.set(false);
+    if (this.retryTimer !== null) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = null;
+    }
     for (const unsub of this.activeUnsubscribers) {
       unsub();
     }
     this.activeUnsubscribers = [];
   }
 
+  /** Volá sa po každej zmene prípadu. Zmena ostáva zapísaná v zariadení, kým ju účet nepotvrdí. */
   private syncCaseToCloud(): void {
     const user = this.firebase.currentUser();
     if (!user) {
       return;
     }
-    void this.firebase.ensureAndSaveUserCase(user, this.state()).catch(() => undefined);
+    const local = caseFields(this.state());
+    const base = this.pending.caseChange(user.uid)?.base ?? this.lastCloudCase ?? local;
+    this.pending.setOwner(user.uid);
+    this.pending.setCaseChange(user.uid, { base, local });
+    if (this.cloudReady) {
+      void this.saveCase(user);
+    }
+  }
+
+  private async saveCase(user: User): Promise<void> {
+    const run = this.syncRun;
+    const sent = caseFields(this.state());
+    try {
+      await this.firebase.ensureAndSaveUserCase(user, this.state());
+    } catch {
+      // Zmena ostáva medzi neodoslanými.
+      return;
+    }
+    const change = this.pending.caseChange(user.uid);
+    if (change && same(change.local, sent)) {
+      this.pending.setCaseChange(user.uid, undefined);
+      if (run === this.syncRun) {
+        this.lastCloudCase = sent;
+      }
+    }
+  }
+
+  /** Vráti true, až keď je záznam v účte. Dovtedy ho drží medzi neodoslanými. */
+  private storeInAccount(user: User, record: PendingRecord): Promise<boolean> {
+    this.pending.setOwner(user.uid);
+    this.pending.add(user.uid, record);
+    return this.cloudReady ? this.sendRecord(user, record.item.id) : Promise.resolve(false);
+  }
+
+  private sendPendingRecords(user: User): void {
+    for (const { item } of this.pending.records(user.uid)) {
+      void this.sendRecord(user, item.id);
+    }
+  }
+
+  /** Jeden záznam sa naraz odosiela iba raz. Novšia podoba sa odošle hneď po staršej. */
+  private sendRecord(user: User, id: string): Promise<boolean> {
+    const key = `${user.uid}:${id}`;
+    const running = this.sending.get(key);
+    if (running) {
+      return running;
+    }
+    const job = this.writeUntilStored(user, id).finally(() => this.sending.delete(key));
+    this.sending.set(key, job);
+    return job;
+  }
+
+  private async writeUntilStored(user: User, id: string): Promise<boolean> {
+    try {
+      for (let record = this.pending.find(user.uid, id); record; record = this.pending.find(user.uid, id)) {
+        await this.writeRecord(user, record);
+        if (same(this.pending.find(user.uid, id), record)) {
+          this.pending.remove(user.uid, id);
+        }
+      }
+      if (this.deletedDocuments.has(id)) {
+        // Vymazaný, kým sa ešte odosielal.
+        await this.firebase.deleteUserDocument(user.uid, id);
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private writeRecord(user: User, record: PendingRecord): Promise<void> {
+    switch (record.type) {
+      case 'document':
+        return this.firebase.saveUserDocument(user, record.item, this.state());
+      case 'inquiry':
+        return this.firebase.createPartnerInquiry(user, record.item);
+      case 'order':
+        return this.firebase.createServiceOrder(user, record.item);
+    }
+  }
+
+  private async confirmDocument(title: string, stored: Promise<boolean>): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<false>((resolve) => {
+      timer = setTimeout(() => resolve(false), CONFIRM_WITHIN_MS);
+    });
+    const confirmed = await Promise.race([stored, late]);
+    clearTimeout(timer);
+    this.showNotification(
+      confirmed
+        ? `Dokument „${title}“ bol uložený a zosynchronizovaný vo vašom účte.`
+        : `Dokument „${title}“ je uložený v zariadení. Do účtu ho odošleme po obnovení spojenia.`
+    );
   }
 
   private createInitialState(): DriverCaseState {

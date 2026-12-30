@@ -451,7 +451,7 @@ import { RetentionReason } from '../core/legal-data';
             <div>
               <div class="text-xs font-semibold text-[#B45309]">Prevencia a mobilita</div>
               <h3 class="mt-1.5 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-                Certifikované alkohol testery, kondičné jazdy a náhradná doprava
+                Alkohol testery, kondičné jazdy a náhradná doprava
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-slate-600">
                 Porovnanie elektrochemických testerov (EN 16280), autoškôl na preskúšanie a legálnej dopravy počas zákazu.

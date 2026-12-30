@@ -359,7 +359,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     slug: 'zostatkovy-alkohol-rano-po-oslave',
     title: 'Zostatkový alkohol ráno po oslave: Prečo káva nefunguje a kedy je bezpečné šoférovať',
     metaDescription:
-      'Ako rýchlo ľudské telo odbúrava alkohol, prečo je ranný zostatkový alkohol najčastejšou príčinou straty vodičáku a ako spoľahlivo overiť nulu pred jazdou.',
+      'Ako rýchlo ľudské telo odbúrava alkohol, prečo je ranný zostatkový alkohol častou príčinou straty vodičáku a prečo sa na odhad pred jazdou nedá spoľahnúť.',
     category: 'alkohol',
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: 'Nulová tolerancia (0,00 ‰) · § 4 zákona č. 8/2009 Z. z.',

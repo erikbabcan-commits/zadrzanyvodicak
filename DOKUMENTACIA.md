@@ -13,7 +13,7 @@
 ### Hlavné ciele platformy
 1. **Rýchla orientácia v strese:** previesť vodiča krok za krokom tým, čo sa deje po zadržaní vodičského preukazu (§ 70, § 71 zákona č. 8/2009 Z. z., § 289 Trestného zákona), aké lehoty a náklady môže očakávať.
 2. **Praktické podklady na jednom mieste:** umožniť vodičovi pripraviť si základné žiadosti a návrhy podaní do PDF (9–19 €) s jasným oddelením všeobecných vzorov od individuálnej právnej pomoci.
-3. **Prepojenie na odborníkov:** sprostredkovať kontakt na dopravných advokátov, dopravných psychológov, posudkových lekárov a autoškoly podľa kraja.
+3. **Katalóg odborníkov:** umožniť vodičom bezplatne vyhľadať dopravných advokátov, dopravných psychológov, posudkových lekárov a autoškoly podľa kraja a poslať im dopyt.
 4. **Asistovaná koordinácia prípadu:** ponúknuť platené balíky administratívnej koordinácie a prípravy podkladov (49 € / 99 €).
 5. **Osobný priestor „Môj prípad“:** udržať časovú os, pripomienky, uložené dokumenty a odoslané dopyty na jednom mieste (lokálne v prehliadači alebo po prihlásení cez Google synchronizované v cloude).
 6. **Prevencia a verejnoprospešná vrstva („Druhý štart za volantom“):** bezplatný krízový návod, kalkulačka zostatkového alkoholu, vzdelávací kvíz a nasmerovanie pre vodičov v hmotnej tiesni.
@@ -44,16 +44,16 @@
 | `/` | Domovská stránka | Vstupný rozcestník a vysvetlenie hodnoty platformy | Bezplatné |
 | `/kalkulacka` | Kalkulačka vrátenia VP | Orientačné vyhodnotenie situácie, lehôt, povinných vyšetrení a nákladov (sprievodca v 6 krokoch alebo úplný formulár) | Bezplatné |
 | `/alkohol-kalkulacka` | Kalkulačka zostatkového alkoholu | Konzervatívny Widmarkov model odbúravania alkoholu s bezpečnostným upozornením | Bezplatné |
-| `/dokumenty` | Generátor žiadostí a odvolaní | Živý náhľad a export do PDF pre 4 šablóny podaní + voliteľná požiadavka na kontrolu advokátom | 9–19 € (+ kontrola advokátom)* |
-| `/odbornici` | Katalóg odborníkov & matching | Filtrovanie podľa kategórie (advokát, psychológ, lekár, autoškola), kraja a dostupnosti pre nízkopríjmových + odoslanie dopytu | Bezplatné pre vodiča (B2B model) |
-| `/sluzby` | Kompletný servis | Dva balíky asistencie a objednávkový formulár | 49 € / 99 € (+ voliteľný doplnok)* |
+| `/dokumenty` | Generátor žiadostí a odvolaní | Živý náhľad a export do PDF pre 4 šablóny podaní + bezplatný dopyt na nezávislého advokáta | 9–19 € (advokát účtuje samostatne) |
+| `/odbornici` | Katalóg odborníkov | Filtrovanie podľa kategórie (advokát, psychológ, lekár, autoškola), kraja a dostupnosti pre nízkopríjmových + odoslanie dopytu | Bezplatné pre vodiča; odborníci 0 / 49 / 99 € mesačne |
+| `/sluzby` | Kompletný servis | Dva balíky asistencie a objednávkový formulár | 49 € / 99 € (bez služieb advokáta) |
 | `/druhy-start` | Druhý štart za volantom | Bezplatný 5-krokový checklist po zadržaní VP, preventívny kvíz (4 otázky), pomoc pri nízkom príjme a balík bannerov na stiahnutie | Bezplatné (CSR / prevencia) |
 | `/poradna` a `/poradna/:slug` | SEO poradňa | 8 odborných článkov (alkohol, § 289 TZ, § 71, 1/2 zákazu, psychotesty, 3× a dosť, exekúcia, zostatkový alkohol) | Bezplatné (akvizícia) |
 | `/riesenia` | Doplnkové riešenia (P2) | Porovnanie elektrochemických alkohol testerov, kondičných jázd v autoškolách a legálnej náhradnej dopravy | Partnerské / affiliate porovnanie |
 | `/moj-pripad` | Môj prípad | Súkromná aplikácia: časová os, vlastné pripomienky, archív dokumentov, dopyty, objednávky, JSON záloha/obnova, Google prihlásenie | Bezplatné |
 | `/admin` | Administrácia | Správa dopytov z matchingu a objednávok balíkov, zmena stavov, CSV export (len pre overený admin účet, `noindex`) | Interný nástroj |
 
-\* **Zistený nesúlad v kóde:** príplatok za odbornú kontrolu advokátom je v `src/app/pages/documents.ts` uvedený ako **+35 €**, zatiaľ čo v `src/app/pages/services.ts` ako **+30 €**. Pred spustením je potrebné sumy zjednotiť.
+Kontrola podania advokátom (orientačne 35 €) nie je produktom EB-EU s. r. o. Cenu určuje, účtuje a prijíma priamo advokát a k sumám portálu sa nepripočítava.
 
 ### 4 šablóny v generátore dokumentov (`/dokumenty`)
 
@@ -71,10 +71,11 @@
 - **Akvizičná a bezplatná vrstva:** SEO poradňa, obe kalkulačky, Druhý štart, Môj prípad.
 - **Priamy B2C príjem (cez Stripe):**
   - Generované PDF vzory podaní: **9 € / 12 € / 15 € / 19 €** (jednorazová platba).
-  - Voliteľná advokátska kontrola podania: **+30 € / +35 €** *(zjednotiť cenu a presne nastaviť, kto ju fakturuje — pozri sekciu pre právnika)*.
+  - Kontrola podania advokátom sem nepatrí: orientačne 35 €, platí sa priamo advokátovi.
   - Balíky Kompletný servis: **49 €** (*Štandardný sprievodca*) a **99 €** (*Kompletný servis*).
 - **B2B / partnerská vrstva (mimo priamej platby na webe):**
-  - Kvalifikované dopyty na partnerov (advokáti, dopravní psychológovia, lekári, autoškoly).
+  - Pevné predplatné odborníkov za prezentáciu: 0 / 49 / 99 € mesačne, bez provízií a bez platby za klienta.
+  - Dopyty vodičov na odborníkov sú vždy bezplatné.
   - Partnerské/affiliate porovnania v sekcii `/riesenia` (alkohol testery, náhradná doprava).
 
 ---
@@ -98,7 +99,7 @@
 | `/inquiries/{inquiryId}` | Dopyty odoslané odborníkom z `/odbornici` alebo z `/dokumenty` | Vysoká (kontaktné údaje + klasifikácia prípadu) |
 | `/serviceOrders/{orderId}` | Objednávky balíkov 49 € / 99 € | Vysoká (kontaktné údaje + zhrnutie prípadu) |
 
-*(Poznámka: bez prihlásenia sa údaje ukladajú len lokálne do `localStorage` pod kľúčom `zadrzanyvodicak_case_state_v1`.)*
+*(Poznámka: bez prihlásenia sa údaje ukladajú len lokálne do `localStorage` pod kľúčom `zadrzanyvodicak_case_state_v1`. Dopyty a nezáväzné objednávky navyše vždy odošle funkcia `api/dopyt.ts` e-mailom na `support@vorkei.com`; potrebuje `SMTP_USER` a `SMTP_PASS` vo Verceli.)*
 
 ### Bezpečnostné pravidlá (`firestore.rules` + `security_spec.md`)
 - **Default deny:** všetko mimo definovaných ciest je zamietnuté.
@@ -115,9 +116,10 @@
 Veci, ktoré **nie sú právna práca**, ale treba ich dokončiť pred spustením:
 - [ ] Integrovať reálne platby cez **Stripe** (Checkout / Payment Intents + webhooky) a napojiť ich na sprístupnenie PDF / evidenciu zaplatenej objednávky.
 - [ ] Napojiť automatické **fakturovanie** a potvrdenia objednávok e-mailom (pre Stripe platby).
-- [ ] Zjednotiť cenu príplatku za kontrolu advokátom (`documents.ts` **+35 €** vs. `services.ts` **+30 €**).
-- [ ] Nahradiť ukážkové údaje v `SPECIALISTS_CATALOG` (`src/app/core/legal-data.ts`) reálnymi overenými partnermi.
-- [ ] Pridať produkčnú doménu `zadrzanyvodicak.sk` do Firebase Auth *Authorized domains* a nastaviť `APP_URL`.
+- [x] Odmena advokáta sa nepripočítava k sumám portálu.
+- [x] Ukážkové profily sú odstránené zo `SPECIALISTS_CATALOG` (`src/app/core/legal-data.ts`).
+- [ ] Doplniť skutočných odborníkov so súhlasom na zverejnenie a overeným zápisom v registri.
+- [ ] Skontrolovať, že je doména `zadrzanyvodicak.vorkei.com` vo Firebase Auth *Authorized domains* a nastaviť `APP_URL`.
 - [ ] Pridať do UI pätičky/hlavičky odkazy na nové právne stránky (VOP, GDPR, Cookies, Reklamačný poriadok, Kontakt/Impressum) hneď po ich dodaní právnikom.
 
 ---
@@ -169,8 +171,8 @@ Prosíme o písomnú revíziu nasledujúcich častí (s vyznačením rizika: **b
    - **Skontrolovať:** či má spoločnosť zapísané príslušné voľné živnosti pre prevádzku webového portálu, reklamné/marketingové služby, sprostredkovanie služieb, spracovanie údajov, administratívne služby a tvorbu/predaj digitálnych šablón. Ak nie, uviesť presný zoznam živností na doplnenie.
    - **Skontrolovať:** EB-EU s. r. o. **nie je platcom DPH** — overiť režim fakturácie cez Stripe (najmä prípadnú povinnosť registrácie podľa § 7a zák. o DPH kvôli prijímaniu služieb zo zahraničia, napr. Stripe / Google Cloud / Firebase, alebo predaj mimo SR).
 2. **Hranica výkonu advokácie a fakturačný model:**
-   - **Skontrolovať:** popis balíka **99 €** (*„Úvodná 20-minútová konzultácia a kontrola podania u partnerského dopravného advokáta“*) a príplatok za kontrolu podania (+30 € / +35 €).
-   - Určiť bezpečný model: môže to inkasovať EB-EU s. r. o. cez Stripe a následne uhradiť advokátovi, alebo musí časť pre advokáta fakturovať priamo advokát (napr. split/samostatná platba)?
+   - **Skontrolovať:** popis balíkov **49 €** a **99 €** (iba organizačno-technická asistencia, bez advokáta) a informáciu o samostatnej kontrole advokátom (orientačne 35 €).
+   - Potvrdiť zvolený model: odmenu účtuje a prijíma priamo advokát, EB-EU s. r. o. z nej nič neprijíma. Potvrdiť aj predplatné odborníkov 0 / 49 / 99 €.
 3. **4 šablóny dokumentov** (`src/app/core/legal-data.ts` -> `DOCUMENT_TEMPLATES` a `src/app/pages/documents.ts` -> `renderedDocumentBody`):
    - **Skontrolovať:** vecnú a legislatívnu správnosť citovaných paragrafov, povinných náležitostí podania a upozornení na lehoty/prílohy pre rok 2026.
    - **Skontrolovať:** či texty jasne odlišujú všeobecný vzor od individuálnej právnej rady a neobsahujú nesprávne automatické tvrdenia.
@@ -181,13 +183,13 @@ Prosíme o písomnú revíziu nasledujúcich častí (s vyznačením rizika: **b
 6. **Odborný obsah a kvíz** (`src/app/core/seo-content.ts` — 8 článkov poradne; `src/app/core/legal-data.ts` — `SECOND_START_CHECKLIST` a `PREVENTION_QUIZ_QUESTIONS`):
    - **Skontrolovať:** aktuálnosť citácií zákonov (zák. č. 8/2009 Z. z., zák. č. 372/1990 Zb., zák. č. 300/2005 Z. z., Exekučný poriadok) a neprítomnosť zavádzajúcich/absolútnych tvrdení.
 7. **Katalóg odborníkov** (`src/app/core/legal-data.ts` -> `SPECIALISTS_CATALOG`):
-   - **Skontrolovať / upozorniť:** aktuálne sú v kóde ukážkové mená a registračné čísla (`SAK`, `SKP`, `SLK`, `SKVZA`). Pred spustením musia byť odstránené alebo nahradené reálnymi zmluvnými partnermi so súhlasom na zverejnenie údajov (riziko nekalej súťaže, klamlivej reklamy a zásahu do práv).
+   - **Skontrolovať / upozorniť:** ukážkové mená a registračné čísla boli odstránené. Doplniť možno iba reálnych odborníkov so súhlasom na zverejnenie údajov (riziko nekalej súťaže, klamlivej reklamy a zásahu do práv).
 8. **Používanie názvov a ochrana pred zámenou s štátnymi orgánmi:**
    - **Skontrolovať:** či vizuál, názov domény, logo a texty nespôsobujú zameniteľnosť s Policajným zborom SR, MV SR alebo portálom Slovensko.sk.
 9. **Ochrana osobných údajov v reálnom toku dát:**
    - **Skontrolovať:** rozsah zbieraných polí v `/dokumenty`, `/odbornici`, `/sluzby`, `/moj-pripad` (zásada minimalizácie), prístup správcu (`/admin`, export do CSV) a nastavenie mazania/exportu údajov používateľa (právo na výmaz a prenosnosť).
 10. **Cenové údaje a spotrebiteľské náležitosti:**
-    - **Skontrolovať:** zjednotenie ceny príplatku za advokátsku kontrolu (+30 € vs. +35 €), uviesť konečné ceny s jasnou informáciou, že EB-EU s. r. o. nie je platcom DPH, a splnenie informačných povinností pred kliknutím na tlačidlo *„Objednať s povinnosťou platby“*.
+    - **Skontrolovať:** konečné ceny s jasnou informáciou, že EB-EU s. r. o. nie je platcom DPH, a splnenie informačných povinností pred kliknutím na tlačidlo *„Objednať s povinnosťou platby“*.
 
 ---
 

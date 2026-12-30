@@ -83,6 +83,7 @@
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
+              "api/**/*.ts",
               "src/**/*.ts",
               "src/**/*.html"
             ]

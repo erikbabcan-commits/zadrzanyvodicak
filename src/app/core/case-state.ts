@@ -12,10 +12,11 @@ import {
   PartnerInquiry,
   SavedDocument,
   ServicePackageOrder,
-  SPECIALISTS_CATALOG,
   TimelineStep,
 } from './legal-data';
 import { FirebaseService } from './firebase.service';
+import { OutboxService, submissionKind, SubmissionRecord } from './outbox.service';
+import { withInquiryConsent } from './submission-mail';
 
 const STORAGE_KEY = 'zadrzanyvodicak_case_state_v1';
 
@@ -57,6 +58,7 @@ export class CaseState {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
   readonly firebase = inject(FirebaseService);
+  private readonly outbox = inject(OutboxService);
 
   private activeUnsubscribers: Unsubscribe[] = [];
   private activeSyncedUid: string | null = null;
@@ -285,11 +287,11 @@ export class CaseState {
       });
     }
     costBreakdown.push({
-      label: 'Vzor podania alebo kompletná koordinácia na zadrzanyvodicak.sk',
+      label: 'Vzor podania alebo organizačná asistencia na zadrzanyvodicak.sk',
       amountMin: 9,
       amountMax: 99,
       mandatory: false,
-      note: 'Voliteľný generátor dokumentov (9–19 €) alebo Kompletný servis (49–99 €)',
+      note: 'Voliteľný všeobecný vzor (9–19 €) alebo balík asistencie (49 € alebo 99 €). Bez služieb advokáta.',
     });
 
     const totalEstimatedMinEur = costBreakdown
@@ -444,13 +446,22 @@ export class CaseState {
     }
   }
 
-  submitPartnerInquiry(inquiry: Omit<PartnerInquiry, 'id' | 'createdAt' | 'status'>): PartnerInquiry {
+  /**
+   * Volajte iba po zaškrtnutí súhlasu s odovzdaním údajov. Záznam o súhlase sa ukladá priamo do správy.
+   * `trap` je hodnota skrytého poľa proti robotom.
+   */
+  submitPartnerInquiry(
+    inquiry: Omit<PartnerInquiry, 'id' | 'createdAt' | 'status'>,
+    trap = '',
+  ): PartnerInquiry {
     const user = this.firebase.currentUser();
+    const createdAt = new Date().toISOString();
     const created: PartnerInquiry = {
       ...inquiry,
+      message: withInquiryConsent(inquiry.message, createdAt),
       id: 'inq-' + Date.now(),
       uid: user?.uid,
-      createdAt: new Date().toISOString(),
+      createdAt,
       status: 'Odoslaný kvalifikovaný dopyt',
     };
     this.state.update((prev) => ({
@@ -462,18 +473,15 @@ export class CaseState {
 
     if (user) {
       void this.firebase.createPartnerInquiry(user, created).catch(() => undefined);
-      this.showNotification(
-        `Kvalifikovaný dopyt pre ${created.specialistName} bol odoslaný do databázy Firestore.`
-      );
-    } else {
-      this.showNotification(
-        `Dopyt pre ${created.specialistName} bol uložený lokálne. Prihláste sa v Môj prípad pre odoslanie do cloudu.`
-      );
     }
+    void this.deliver(created, trap);
     return created;
   }
 
-  submitServiceOrder(order: Omit<ServicePackageOrder, 'id' | 'createdAt' | 'status'>): ServicePackageOrder {
+  submitServiceOrder(
+    order: Omit<ServicePackageOrder, 'id' | 'createdAt' | 'status'>,
+    trap = '',
+  ): ServicePackageOrder {
     const user = this.firebase.currentUser();
     const created: ServicePackageOrder = {
       ...order,
@@ -491,15 +499,32 @@ export class CaseState {
 
     if (user) {
       void this.firebase.createServiceOrder(user, created).catch(() => undefined);
-      this.showNotification(
-        `Objednávka balíka „${created.packageName}“ bola zapísaná do produkčnej databázy.`
-      );
-    } else {
-      this.showNotification(
-        `Objednávka balíka „${created.packageName}“ bola uložená lokálne. Prihláste sa v Môj prípad pre jej synchronizáciu.`
-      );
     }
+    void this.deliver(created, trap);
     return created;
+  }
+
+  /** Zhrnutie do dopytu. Bez potvrdeného výpočtu je prázdne, aby sa neodosielali predvolené hodnoty kalkulačky. */
+  confirmedCaseSummary(): string {
+    return this.hasConfirmedCalculation()
+      ? `${this.lastResult().classificationTitle} (zadržanie dňa ${formatCaseDate(this.activeInput().retentionDate)})`
+      : '';
+  }
+
+  resend(record: SubmissionRecord): void {
+    void this.deliver(record);
+  }
+
+  private async deliver(record: SubmissionRecord, trap = ''): Promise<void> {
+    const sent = await this.outbox.send(record, trap);
+    const order = submissionKind(record) === 'objednavka';
+    this.showNotification(
+      sent
+        ? order
+          ? 'Nezáväzná objednávka je odoslaná. Ozveme sa vám s potvrdením.'
+          : 'Dopyt je odoslaný. Ozveme sa vám.'
+        : `${order ? 'Objednávku' : 'Dopyt'} sa nepodarilo odoslať. Pošlite nám správu zo svojho e-mailu.`
+    );
   }
 
   toggleSecondStartChecklist(itemId: string): void {
@@ -516,15 +541,6 @@ export class CaseState {
     });
     this.saveToStorage();
     this.syncCaseToCloud();
-  }
-
-  findMatchedLawyers(region: string, requiresCriminalDefense: boolean) {
-    const lawyers = SPECIALISTS_CATALOG.filter((s) => s.category === 'advokat');
-    const exactRegion = lawyers.filter((l) => l.region === region);
-    if (exactRegion.length > 0) {
-      return exactRegion;
-    }
-    return requiresCriminalDefense ? lawyers.slice(0, 2) : lawyers;
   }
 
   exportCaseJson(): string {
@@ -552,6 +568,7 @@ export class CaseState {
     this.state.set(fresh);
     if (this.isBrowser) {
       window.localStorage.removeItem(STORAGE_KEY);
+      this.outbox.clear();
     }
     this.syncCaseToCloud();
     this.showNotification('Lokálne údaje z prehliadača boli vymazané a prípad bol resetovaný.');
@@ -577,7 +594,7 @@ export class CaseState {
           await this.firebase.createServiceOrder(user, ord);
         }
         this.showNotification(
-          'Účet Google bol pripojený — váš prípad je teraz synchronizovaný vo Firebase Firestore.'
+          'Účet Google bol pripojený — váš prípad je teraz uložený vo vašom účte.'
         );
       }
 

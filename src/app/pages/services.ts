@@ -3,7 +3,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
-import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
+import { EMAIL_PATTERN } from '../core/submission-mail';
+import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
 
 @Component({
   selector: 'app-services',
@@ -14,17 +15,17 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
       <!-- Page Header -->
       <div class="border-b border-[#E5E0D5] pb-6">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span class="font-semibold text-[#B45309]">Asistovaná koordinácia prípadu (49 – 99 €)</span>
+          <span class="font-semibold text-[#B45309]">Organizačná asistencia (49 € a 99 €)</span>
           <span aria-hidden="true">·</span>
-          <span>Príprava podkladov, sledovanie lehôt a rezervácia vyšetrení</span>
+          <span>Príprava podkladov, prehľad krokov a lehôt</span>
           <span aria-hidden="true">·</span>
-          <span>Jasne oddelené od právneho zastupovania</span>
+          <span>Bez právnych služieb</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
-          Kompletný servis pre vodičov po zadržaní vodičského preukazu
+          Pomoc s vybavovaním po zadržaní vodičského preukazu
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Ak nechcete tráviť hodiny hľadaním správnych tlačív, sledovaním lehôt a obvolávaním ambulancií dopravných psychológov, vyberte si asistovaný balík. Zostavíme vám kompletnú zložku podaní a prepojíme vás s overenými odborníkmi vo vašom kraji.
+          Pomôžeme vám zorientovať sa v krokoch, pripraviť všeobecné vzory a usporiadať podklady. EB-EU s. r. o. nie je advokátska kancelária a neposkytuje právne služby.
         </p>
       </div>
 
@@ -32,7 +33,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
       <div class="mt-6 overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#0F1D36] relative shadow-xs">
         <img
           src="/banners/hero-services-banner.jpg"
-          alt="Asistovaná koordinácia prípadu a návratu za volant — zadrzanyvodicak.sk"
+          alt="Organizačná asistencia pre vodičov — zadrzanyvodicak.sk"
           width="1600"
           height="900"
           class="h-[180px] w-full object-cover sm:h-[220px] lg:h-[250px]"
@@ -41,10 +42,10 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
         <div class="absolute inset-0 flex flex-col justify-end sm:justify-center p-5 sm:p-7 max-w-2xl">
           <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
             <img src="/brand/logo-mark.svg" alt="" width="20" height="20" class="h-5 w-5 rounded-full" />
-            <span>Kompletný servis zadrzanyvodicak.sk</span>
+            <span>Asistencia zadrzanyvodicak.sk</span>
           </div>
           <p class="mt-1.5 font-serif-editorial text-lg sm:text-2xl font-semibold text-white">
-            Sledovanie lehôt, formálna kontrola žiadostí a rezervácia psychotestov bez zbytočných prieťahov.
+            Prehľad krokov, vzory podaní a usporiadané podklady na jednom mieste.
           </p>
         </div>
       </div>
@@ -69,7 +70,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
               <div>
                 <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  01. Základná koordinácia a dokumenty
+                  01. Prehľad krokov a vzory
                 </div>
                 <h2 class="mt-1 font-serif-editorial text-2xl font-semibold text-[#0F1D36]">
                   Balík Štandardný sprievodca
@@ -82,17 +83,17 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
             </div>
 
             <p class="mt-3 text-xs leading-relaxed text-slate-600">
-              Vhodné pre vodičov pri nekomplikovaných priestupkoch alebo pri žiadosti o vrátenie vodičského preukazu po zaplatení pokuty či uplynutí zákazu činnosti.
+              Pre vodičov, ktorí si podanie vybavia sami a potrebujú prehľad krokov a pripravené vzory, napríklad po zaplatení pokuty alebo uplynutí zákazu činnosti.
             </p>
 
             <ul class="mt-4 space-y-2 text-xs text-slate-700">
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>
-                <span>Individuálny harmonogram lehôt a povinných krokov pre váš okresný dopravný inšpektorát</span>
+                <span>Prehľad krokov a lehôt zostavený z údajov, ktoré nám zadáte; záväzná je lehota vo vašom rozhodnutí</span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>
-                <span>Príprava všetkých potrebných žiadostí (vrátenie VP, upustenie po 1/2 zákazu) s kontrolou formálnych náležitostí</span>
+                <span>Všeobecné vzory žiadostí doplnené o vaše údaje a kontrola, či sú vyplnené všetky polia</span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>
@@ -100,7 +101,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#166534] shrink-0">check_circle</mat-icon>
-                <span>Telefonická alebo e-mailová podpora koordinátora počas 30 dní</span>
+                <span>Organizačná podpora telefonicky alebo e-mailom počas 30 dní</span>
               </li>
             </ul>
           </div>
@@ -121,7 +122,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
               <div>
                 <div class="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
-                  02. Najčastejšia voľba · Kompletná koordinácia s advokátom a psychológom
+                  02. Širšia pomoc s podkladmi
                 </div>
                 <h2 class="mt-1 font-serif-editorial text-2xl font-semibold text-[#0F1D36]">
                   Balík Kompletný servis
@@ -134,32 +135,38 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
             </div>
 
             <p class="mt-3 text-xs leading-relaxed text-slate-600">
-              Určené pre vodičov po zadržaní za alkohol, pri podávaní odvolania alebo pri potrebe rýchleho zabezpečenia termínov na psychotesty, odborné poradenstvo a lekársky posudok.
+              Pre vodičov, ktorí majú viac dokumentov alebo ich čakajú vyšetrenia a chcú pomôcť s ich usporiadaním a plánovaním.
             </p>
 
             <ul class="mt-4 space-y-2 text-xs text-slate-700">
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#B45309] shrink-0">verified</mat-icon>
-                <span><strong>Všetko z balíka Štandardný sprievodca (49 €)</strong> vrátane prípravy písomných podaní</span>
+                <span><strong>Všetko z balíka Štandardný sprievodca (49 €)</strong></span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#B45309] shrink-0">verified</mat-icon>
-                <span><strong>Úvodná 20-minútová konzultácia a kontrola podania</strong> u partnerského dopravného advokáta</span>
+                <span><strong>Usporiadanie podkladov</strong> do prehľadnej zložky s označenými prílohami</span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#B45309] shrink-0">verified</mat-icon>
-                <span><strong>Prednostné zabezpečenie termínu</strong> u akreditovaného dopravného psychológa a posudkového lekára vo vašom kraji</span>
+                <span><strong>Plán vyšetrení</strong> podľa vášho rozhodnutia; termín si objednáte a zaplatíte priamo v ambulancii</span>
               </li>
               <li class="flex items-start gap-2">
                 <mat-icon class="text-[16px] text-[#B45309] shrink-0">verified</mat-icon>
-                <span>Kontrola kompletnosti spisu pred podaním žiadosti o upustenie od zvyšku zákazu po polovici trestu</span>
+                <span>Kontrola úplnosti príloh podľa zoznamu pred podaním; nejde o právne posúdenie</span>
               </li>
             </ul>
           </div>
 
           <!-- Ethical & Legal Scope Clarification -->
           <div class="rounded-xl border border-[#E5E0D5] bg-[#FBF9F5] p-5 text-xs leading-relaxed text-slate-600">
-            <strong class="text-[#0F1D36]">Transparentné vymedzenie služby:</strong> Poplatok 49 € alebo 99 € pokrýva administratívnu prípravu dokumentácie, koordináciu termínov a v balíku Kompletný servis aj úvodnú kontrolu podania partnerským advokátom. Správne poplatky polície, cena samotného lekárskeho vyšetrenia a odborného poradenstva u psychológa sa hradia priamo príslušným pracoviskám. Žiadny subjekt nemôže garantovať kladné rozhodnutie správneho orgánu alebo súdu.
+            <p>
+              <strong class="text-[#0F1D36]">Čo je v cene:</strong> 49 € alebo 99 € platíte spoločnosti EB-EU s. r. o. za všeobecné vzory a organizačno-technickú pomoc. EB-EU s. r. o. nie je platiteľom DPH, ceny sú konečné.
+            </p>
+            <p class="mt-2">
+              <strong class="text-[#0F1D36]">Čo v cene nie je:</strong> právne poradenstvo, kontrola podania advokátom ani zastupovanie. Tie si dohodnete a zaplatíte priamo nezávislému advokátovi zapísanému v Slovenskej advokátskej komore. Správne poplatky, vyšetrenia a odborné poradenstvo hradíte priamo príslušným úradom a pracoviskám.
+            </p>
+            <p class="mt-2">Vrátenie vodičského preukazu ani výsledok konania nevieme zaručiť. Rozhoduje príslušný orgán alebo súd.</p>
           </div>
         </div>
 
@@ -168,10 +175,10 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm">
             <div class="border-b border-[#E5E0D5] pb-4">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Objednávka asistencie
+                Nezáväzná objednávka asistencie
               </div>
               <h2 class="mt-1 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-                Aktivovať {{ selectedPackageName() }}
+                {{ selectedPackageName() }}
               </h2>
             </div>
 
@@ -205,20 +212,17 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                 </button>
               </div>
 
-              @if (selectedPackageId() === 'basic_49') {
                 <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-xs text-slate-700">
                   <input
                     type="checkbox"
-                    [checked]="addAppealLawyerReview()"
-                    (change)="toggleAddon()"
+                    [checked]="interestedInLawyer()"
+                    (change)="toggleLawyerInterest()"
                     class="mt-0.5 rounded accent-[#B45309]"
                   />
                   <span>
-                    Doplniť expresnú kontrolu odvolania dopravným advokátom
-                    <strong class="font-mono-tabular text-[#0F1D36]">(+35 €)</strong>
+                    Mám záujem aj o kontrolu podania nezávislým advokátom a súhlasím, aby mu EB-EU s. r. o. odovzdala môj kontakt a popis prípadu. <strong class="text-[#0F1D36]">Nie je súčasťou objednávky:</strong> orientačne stojí {{ lawyerReviewPriceEur }} €, konečnú cenu určí advokát a platíte ju priamo jemu.
                   </span>
                 </label>
-              }
 
               <div>
                 <label for="ord-name" class="block text-xs font-semibold text-slate-700">
@@ -228,6 +232,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                   id="ord-name"
                   type="text"
                   formControlName="clientName"
+                  maxlength="120"
                   placeholder="napr. Ing. Martin Bielik"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
@@ -242,6 +247,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                     id="ord-phone"
                     type="text"
                     formControlName="clientPhone"
+                    maxlength="40"
                     placeholder="+421 90X XXX XXX"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -254,6 +260,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                     id="ord-email"
                     type="email"
                     formControlName="clientEmail"
+                    maxlength="160"
                     placeholder="meno@email.sk"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -283,6 +290,7 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                   id="ord-summary"
                   rows="3"
                   formControlName="caseSummary"
+                  maxlength="2000"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 ></textarea>
               </div>
@@ -293,16 +301,11 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                   <span>{{ selectedPackageName() }}</span>
                   <span class="font-mono-tabular font-semibold text-[#0F1D36]">{{ basePriceEur() }} €</span>
                 </div>
-                @if (selectedPackageId() === 'basic_49' && addAppealLawyerReview()) {
-                  <div class="mt-1 flex items-center justify-between text-xs text-[#B45309]">
-                    <span>+ Kontrola odvolania advokátom</span>
-                    <span class="font-mono-tabular font-semibold">35 €</span>
-                  </div>
-                }
                 <div class="mt-2 flex items-center justify-between border-t border-[#E5E0D5] pt-2 text-sm font-semibold text-[#0F1D36]">
-                  <span>Celková cena balíka</span>
+                  <span>Spolu pre EB-EU s. r. o.</span>
                   <span class="font-mono-tabular text-base">{{ totalPriceEur() }} €</span>
                 </div>
+                <p class="mt-1 text-[11px] text-slate-500">Konečná cena. Prevádzkovateľ nie je platiteľom DPH.</p>
               </div>
 
               @if (errorMsg()) {
@@ -311,33 +314,18 @@ import { SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
                 </div>
               }
 
-              @if (caseState.isCloudSynced()) {
-                <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-[11px] text-[#166534]">
-                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — objednávka sa uloží do vášho účtu.
-                </div>
-              } @else {
-                <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
-                  <span>
-                    Pre okamžité zaevidovanie objednávky do centrálneho spracovania sa prihláste cez Google, alebo ju najprv uložte lokálne do Môj prípad.
-                  </span>
-                  <button
-                    type="button"
-                    (click)="signInForCloudOrder()"
-                    [disabled]="caseState.firebase.authLoading()"
-                    class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
-                  >
-                    <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google a odoslať objednávku</span>
-                  </button>
-                </div>
-              }
+              <input type="text" formControlName="trap" name="web_stranka" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+              <p class="text-xs leading-relaxed text-slate-600">
+                Ozveme sa vám s potvrdením. Zatiaľ nič neplatíte. Prihlásenie netreba.
+              </p>
 
               <button
                 type="submit"
                 class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
-                <mat-icon class="text-[20px]">verified_user</mat-icon>
-                <span>Záväzne zaevidovať do Môj prípad ({{ totalPriceEur() }} €)</span>
+                <mat-icon class="text-[20px]">send</mat-icon>
+                <span>Odoslať nezáväznú objednávku</span>
               </button>
             </form>
           </div>
@@ -352,7 +340,8 @@ export class ServicesPage {
   readonly regions = SLOVAK_REGIONS;
 
   readonly selectedPackageId = signal<'basic_49' | 'complete_99'>('complete_99');
-  readonly addAppealLawyerReview = signal<boolean>(false);
+  readonly lawyerReviewPriceEur = LAWYER_REVIEW_INDICATIVE_PRICE_EUR;
+  readonly interestedInLawyer = signal<boolean>(false);
   readonly errorMsg = signal<string | null>(null);
 
   readonly selectedPackageName = computed(() =>
@@ -365,36 +354,34 @@ export class ServicesPage {
     this.selectedPackageId() === 'complete_99' ? 99 : 49
   );
 
-  readonly totalPriceEur = computed(() => {
-    const base = this.basePriceEur();
-    if (this.selectedPackageId() === 'basic_49' && this.addAppealLawyerReview()) {
-      return base + 35;
-    }
-    return base;
-  });
+  /** Suma pre EB-EU s. r. o. Odmena advokáta sa sem nikdy nepripočítava. */
+  readonly totalPriceEur = computed(() => this.basePriceEur());
 
   readonly orderForm = new FormGroup({
     clientName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     clientPhone: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     clientEmail: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.pattern(EMAIL_PATTERN)],
     }),
     region: new FormControl<SlovakRegion>(this.caseState.activeInput().region, {
       nonNullable: true,
     }),
     caseSummary: new FormControl(
-      `Kvalifikácia z kalkulačky: ${this.caseState.lastResult().classificationTitle} (dátum zadržania: ${this.caseState.activeInput().retentionDate}).`,
+      this.caseState.confirmedCaseSummary()
+        ? `Výsledok z kalkulačky: ${this.caseState.confirmedCaseSummary()}.`
+        : '',
       { nonNullable: true }
     ),
+    trap: new FormControl('', { nonNullable: true }),
   });
 
   selectPackage(pkg: 'basic_49' | 'complete_99'): void {
     this.selectedPackageId.set(pkg);
   }
 
-  toggleAddon(): void {
-    this.addAppealLawyerReview.update((v) => !v);
+  toggleLawyerInterest(): void {
+    this.interestedInLawyer.update((v) => !v);
   }
 
   submitOrder(): void {
@@ -408,26 +395,14 @@ export class ServicesPage {
       packageId: this.selectedPackageId(),
       packageName: this.selectedPackageName(),
       basePriceEur: this.basePriceEur(),
-      addLawyerAppealReview:
-        this.selectedPackageId() === 'complete_99' || this.addAppealLawyerReview(),
+      addLawyerAppealReview: this.interestedInLawyer(),
       totalPriceEur: this.totalPriceEur(),
       clientName: raw.clientName,
       clientPhone: raw.clientPhone,
       clientEmail: raw.clientEmail,
       region: raw.region,
       caseSummary: raw.caseSummary,
-    });
+    }, raw.trap);
     this.router.navigate(['/moj-pripad']);
-  }
-
-  async signInForCloudOrder(): Promise<void> {
-    const user = await this.caseState.firebase.signInWithGoogle();
-    if (user) {
-      const current = this.orderForm.getRawValue();
-      this.orderForm.patchValue({
-        clientName: current.clientName || user.displayName || '',
-        clientEmail: current.clientEmail || user.email || '',
-      });
-    }
   }
 }

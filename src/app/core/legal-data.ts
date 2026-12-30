@@ -124,8 +124,12 @@ export type SpecialistCategory =
   | 'lekar'
   | 'autoskola';
 
+/** Predplatné profilu: 0 € / 49 € / 99 € mesačne. Určuje odznak, zvýraznenie a poradie v kraji. */
+export type SpecialistPlan = 'zakladny' | 'overeny' | 'lider';
+
 export interface SpecialistProfile {
   id: string;
+  plan: SpecialistPlan;
   name: string;
   category: SpecialistCategory;
   categoryLabel: string;
@@ -290,203 +294,36 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
   },
 ];
 
-export const SPECIALISTS_CATALOG: SpecialistProfile[] = [
-  {
-    id: 'adv-ba-1',
-    name: 'JUDr. Martin Kováčik, advokátska kancelária',
-    category: 'advokat',
-    categoryLabel: 'Dopravný advokát',
-    region: 'Bratislavský kraj',
-    city: 'Bratislava',
-    specialization: 'Dopravné priestupky, § 289 TZ (alkohol za volantom), odvolania proti zadržaniu VP',
-    experienceYears: 14,
-    responseHours: 3,
-    priceIndication: 'Úvodné posúdenie od 45 € · Zastupovanie individuálne',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Poskytuje 15-minútovú bezplatnú prvú orientáciu pre vodičov v hmotnej tiesni',
-    verifiedBarOrChamberId: 'SAK č. 6412',
-    phone: '+421 2 5441 8290',
-    email: 'kovacik@dopravnepravo-ba.sk',
-    highlights: [
-      'Špecializácia výlučne na dopravné právo a správne trestanie',
-      'Expresná kontrola odvolania do 24 hodín',
-      'Zastupovanie pred ODI Bratislava, Pezinok, Senec a Malacky',
-    ],
-  },
-  {
-    id: 'adv-za-2',
-    name: 'JUDr. Elena Hrušková & Partneri',
-    category: 'advokat',
-    categoryLabel: 'Dopravný advokát',
-    region: 'Žilinský kraj',
-    city: 'Žilina',
-    specialization: 'Trestné konania v doprave, podmienečné upustenie po 1/2 zákazu, firemné flotily',
-    experienceYears: 11,
-    responseHours: 4,
-    priceIndication: 'Kontrola podania 40 € · Kompletné zastupovanie podľa dohody',
-    lowIncomeFriendly: false,
-    verifiedBarOrChamberId: 'SAK č. 5890',
-    phone: '+421 41 562 3910',
-    email: 'hruskova@ak-zilina.sk',
-    highlights: [
-      'Skúsenosti s obhajobou v skrátenom vyšetrovaní ("superrýchle konanie")',
-      'Príprava žiadostí o upustenie od zvyšku zákazu činnosti',
-      'Online aj osobné konzultácie pre severné Slovensko',
-    ],
-  },
-  {
-    id: 'adv-ke-3',
-    name: 'Mgr. Tomáš Varga, advokát',
-    category: 'advokat',
-    categoryLabel: 'Dopravný advokát',
-    region: 'Košický kraj',
-    city: 'Košice',
-    specialization: 'Správne konanie pred dopravným inšpektorátom, exekučné blokácie VP, alkohol',
-    experienceYears: 9,
-    responseHours: 2,
-    priceIndication: 'Odborná kontrola dokumentu 35 € · Konzultácia 50 €',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Spolupracuje s Centrom právnej pomoci a umožňuje splátkový režim',
-    verifiedBarOrChamberId: 'SAK č. 7104',
-    phone: '+421 55 622 4718',
-    email: 'varga@advokat-varga-ke.sk',
-    highlights: [
-      'Rýchle prehodnotenie zákonnosti zadržania podľa § 70 a § 71',
-      'Riešenie exekučného zadržania vodičského preukazu a splátkových dohôd',
-      'Pokrytie Košického a Prešovského kraja',
-    ],
-  },
-  {
-    id: 'adv-tt-4',
-    name: 'JUDr. Richard Bielik, PhD.',
-    category: 'advokat',
-    categoryLabel: 'Dopravný advokát',
-    region: 'Trnavský kraj',
-    city: 'Trnava',
-    specialization: 'Odmietnutie dychovej skúšky, znalecké dokazovanie, dopravné nehody',
-    experienceYears: 16,
-    responseHours: 4,
-    priceIndication: 'Konzultácia prípadu 60 € · Kontrola odvolania 45 €',
-    lowIncomeFriendly: false,
-    verifiedBarOrChamberId: 'SAK č. 4921',
-    phone: '+421 33 551 2094',
-    email: 'bielik@pravo-doprava.sk',
-    highlights: [
-      'Bývalý metodik správneho konania s hlbokou znalosťou procesných chýb',
-      'Zastupovanie v Trnave, Nitre a Trenčíne',
-      'Dôraz na zachovanie vodičského oprávnenia profesionálnych vodičov',
-    ],
-  },
-  {
-    id: 'psy-ba-1',
-    name: 'PhDr. Jana Gregorová — Dopravná psychológia',
-    category: 'psycholog',
-    categoryLabel: 'Dopravný psychológ',
-    region: 'Bratislavský kraj',
-    city: 'Bratislava',
-    specialization: 'Preskúmanie psychickej spôsobilosti a odborné poradenstvo pre vodičov po alkohole',
-    experienceYears: 18,
-    responseHours: 6,
-    priceIndication: 'Psychologické vyšetrenie 95 € · Odborné poradenstvo podľa sadzobníka',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Znížená sadzba -20 % pre uchádzačov v evidencii ÚPSVaR a osamelých rodičov',
-    verifiedBarOrChamberId: 'SKP certifikát DP-0142',
-    phone: '+421 2 4363 1180',
-    email: 'ambilancia@dopravnapsychologia-ba.sk',
-    highlights: [
-      'Akreditované pracovisko pre odborné poradenstvo podľa § 91 zákona č. 8/2009 Z. z.',
-      'Termíny na vstupné posúdenie spravidla do 5 pracovných dní',
-      'Vydanie dokladu o psychickej spôsobilosti priamo po vyšetrení',
-    ],
-  },
-  {
-    id: 'psy-bb-2',
-    name: 'Mgr. Peter Štefánik — Centrum dopravnej psychológie',
-    category: 'psycholog',
-    categoryLabel: 'Dopravný psychológ',
-    region: 'Banskobystrický kraj',
-    city: 'Banská Bystrica',
-    specialization: 'Psychotesty pre vrátenie vodičského preukazu, skupinové a individuálne poradenstvo',
-    experienceYears: 12,
-    responseHours: 6,
-    priceIndication: 'Preskúmanie spôsobilosti 85 € · Odborné poradenstvo 240 €',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Možnosť rozloženia platby za odborné poradenstvo na 2 časti',
-    verifiedBarOrChamberId: 'SKP certifikát DP-0219',
-    phone: '+421 48 415 2800',
-    email: 'info@psychotesty-bb.sk',
-    highlights: [
-      'Pokojný, vecný prístup bez zbytočného stresu pre klienta',
-      'Pravidelné otváracie termíny skupinového odborného poradenstva',
-      'Dostupnosť pre celý Banskobystrický a Nitriansky kraj',
-    ],
-  },
-  {
-    id: 'lek-nr-1',
-    name: 'MUDr. Milan Černý — Posudková ambulancia pre vodičov',
-    category: 'lekar',
-    categoryLabel: 'Posudkový lekár',
-    region: 'Nitriansky kraj',
-    city: 'Nitra',
-    specialization: 'Lekárske posúdenie zdravotnej spôsobilosti a koordinácia vyšetrenia závislosti',
-    experienceYears: 21,
-    responseHours: 8,
-    priceIndication: 'Lekársky posudok 45 € · Toxikologické a pečeňové testy podľa laboratória',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Bezplatná telefonická konzultácia, ktoré odbery vybavíte cez obvodného lekára',
-    verifiedBarOrChamberId: 'SLK reg. A-39812',
-    phone: '+421 37 652 9011',
-    email: 'ambulancia@posudkovylekar-nr.sk',
-    highlights: [
-      'Presný zoznam potrebných laboratórnych odberov (CDT, GGT) pred návštevou psychiatra',
-      'Zabraňuje zbytočnému zamietnutiu posudku pre chýbajúce prílohy',
-      'Spolupráca s dopravnými psychológmi v regióne',
-    ],
-  },
-  {
-    id: 'aut-tn-1',
-    name: 'Autoškola ŠTART+ (Preskúšanie a kondičné jazdy)',
-    category: 'autoskola',
-    categoryLabel: 'Autoškola a preskúšanie',
-    region: 'Trenčiansky kraj',
-    city: 'Trenčín',
-    specialization: 'Príprava na preskúšanie odbornej spôsobilosti, testy z pravidiel a kondičné jazdy',
-    experienceYears: 15,
-    responseHours: 4,
-    priceIndication: 'Prípravný balík na preskúšanie 79 € · Kondičná jazda 28 € / 45 min.',
-    lowIncomeFriendly: true,
-    lowIncomeNote: 'Bezplatný prístup k cvičným elektronickým testom pre klientov Druhého štartu',
-    verifiedBarOrChamberId: 'SKVZA reg. TN-048',
-    phone: '+421 32 743 5512',
-    email: 'kurzy@autoskolastart-tn.sk',
-    highlights: [
-      'Cielená príprava na nové elektronické testy MV SR a cvičisko',
-      'Zabezpečenie vozidla a termínu na skúšku pred skúšobným komisárom',
-      'Individuálne kondičné jazdy po dlhšej pauze za volantom',
-    ],
-  },
-  {
-    id: 'aut-po-2',
-    name: 'Autoškola Východ — Centrum návratu vodičov',
-    category: 'autoskola',
-    categoryLabel: 'Autoškola a preskúšanie',
-    region: 'Prešovský kraj',
-    city: 'Prešov',
-    specialization: 'Rekondičný výcvik a preskúšanie odbornej spôsobilosti skupiny B, C, CE',
-    experienceYears: 13,
-    responseHours: 5,
-    priceIndication: 'Kompletná príprava na skúšku 85 € · Kondičná jazda 25 €',
-    lowIncomeFriendly: false,
-    verifiedBarOrChamberId: 'SKVZA reg. PO-031',
-    phone: '+421 51 772 1940',
-    email: 'vratenievp@autoskolavychod.sk',
-    highlights: [
-      'Špecializácia na profesionálnych vodičov aj bežných motoristov po zákaze',
-      'Vysoká úspešnosť na prvom termíne preskúšania',
-      'Kompletná administratíva prihlášky na dopravný inšpektorát',
-    ],
-  },
-];
+/**
+ * Verejný katalóg odborníkov. Zverejňujte iba skutočných odborníkov, ktorí so zápisom súhlasili
+ * a ktorých oprávnenie bolo overené v príslušnom registri. Ukážkové profily sem nepatria.
+ * Nový partner = jeden záznam; odznak, zvýraznenie, štítok aj poradie sa riadia poľom `plan`.
+ */
+export const SPECIALISTS_CATALOG: SpecialistProfile[] = [];
+
+const PLAN_ORDER: SpecialistPlan[] = ['lider', 'overeny', 'zakladny'];
+
+/** Kraje v ustálenom poradí, v každom kraji najprv vyššie predplatné. Pri zhode ostáva poradie z katalógu. */
+export function sortSpecialistsByPlan(list: readonly SpecialistProfile[]): SpecialistProfile[] {
+  return [...list].sort(
+    (a, b) =>
+      SLOVAK_REGIONS.indexOf(a.region) - SLOVAK_REGIONS.indexOf(b.region) ||
+      PLAN_ORDER.indexOf(a.plan) - PLAN_ORDER.indexOf(b.plan),
+  );
+}
+
+export const SPECIALIST_CATEGORY_LABELS: Record<SpecialistCategory, string> = {
+  advokat: 'Dopravný advokát',
+  psycholog: 'Dopravný psychológ',
+  lekar: 'Posudkový lekár',
+  autoskola: 'Autoškola',
+};
+
+/**
+ * Orientačná cena kontroly podania. Určuje, účtuje a prijíma ju výlučne nezávislý advokát,
+ * preto sa nikdy nepripočítava k cene služieb EB-EU s. r. o.
+ */
+export const LAWYER_REVIEW_INDICATIVE_PRICE_EUR = 35;
 
 export interface SecondStartChecklistItem {
   id: string;

@@ -277,7 +277,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         question: 'Existujú zľavy pre vodičov s nízkym príjmom?',
         answer:
-          'Niektoré akreditované pracoviská zapojené v našej iniciatíve Druhý štart za volantom umožňujú rozdelenie platby na dve časti alebo poskytujú zníženú sadzbu uchádzačom evidovaným na ÚPSVaR.',
+          'Cenu, prípadnú zľavu alebo platbu na časti si určuje každé pracovisko samo. Opýtajte sa na ne priamo v ambulancii ešte pred objednaním.',
       },
     ],
     recommendedReason: 'medical_psych',
@@ -424,7 +424,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
       'Kompaktný rozmer do priehradky alebo tašky, rýchly nábeh do 15 sekúnd',
       'Počítadlo meraní upozorňujúce na termín kalibrácie',
     ],
-    partnerDisclosure: 'Orientačné porovnanie partnerských produktov bez prirážky pre vodiča',
+    partnerDisclosure: 'Orientačné porovnanie; cenu a parametre si overte u predajcu',
   },
   {
     id: 'bt-pro-driver',
@@ -440,7 +440,7 @@ export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
       'Pamäť posledných meraní a hygienické vymeniteľné náustky',
       'Dlhá životnosť senzora a rýchla lokálna kalibrácia na Slovensku',
     ],
-    partnerDisclosure: 'Orientačné porovnanie partnerských produktov bez prirážky pre vodiča',
+    partnerDisclosure: 'Orientačné porovnanie; cenu a parametre si overte u predajcu',
   },
   {
     id: 'bt-fleet',

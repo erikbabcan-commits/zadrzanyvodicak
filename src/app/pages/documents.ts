@@ -11,7 +11,9 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
+import { INQUIRY_CONSENT_TEXT } from '../core/submission-mail';
 import {
+  LAWYER_REVIEW_INDICATIVE_PRICE_EUR,
   DOCUMENT_TEMPLATES,
   DocumentTemplateId,
   DocumentTemplateMeta,
@@ -27,18 +29,29 @@ import {
       <!-- Page Header (Hidden in print) -->
       <div class="no-print border-b border-[#E5E0D5] pb-6">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span class="font-semibold text-[#B45309]">Generátor podaní (9 – 19 €)</span>
+          <span class="font-semibold text-[#B45309]">Všeobecné vzory (9 – 19 €)</span>
           <span aria-hidden="true">·</span>
           <span>Okamžitý živý náhľad a export do PDF</span>
           <span aria-hidden="true">·</span>
-          <span>Všeobecné vzory s voliteľnou kontrolou advokáta</span>
+          <span>Kontrola advokátom je samostatná služba</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
           Generátor žiadostí a odvolaní pre dopravný inšpektorát a súd
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-          Vyberte vzor podania, doplňte údaje z potvrdenia o zadržaní alebo rozhodnutia a vytlačte si formálne spracovaný dokument do PDF. Pri odvolaniach a trestných veciach môžete jedným kliknutím pripojiť odbornú kontrolu dopravným advokátom.
+          Vyberte vzor podania, doplňte údaje z potvrdenia o zadržaní alebo rozhodnutia a uložte si dokument do PDF. Dostanete všeobecný vzor, nie právnu radu. EB-EU s. r. o. nie je advokátska kancelária.
         </p>
+
+        <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 text-xs leading-relaxed text-slate-700">
+            <h2 class="text-sm font-semibold text-[#0F1D36]">Všeobecný vzor · 9 – 19 €</h2>
+            <p class="mt-1">Vzor doplníte vlastnými údajmi a podáte sami. Poskytuje a účtuje ho EB-EU s. r. o. Prevádzkovateľ nie je platiteľom DPH, cena je konečná.</p>
+          </div>
+          <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 text-xs leading-relaxed text-slate-700">
+            <h2 class="text-sm font-semibold text-[#0F1D36]">Kontrola nezávislým advokátom · orientačne {{ lawyerReviewPriceEur }} €</h2>
+            <p class="mt-1">Samostatná právna služba na základe vašej dohody s advokátom. Cenu určuje a účtuje advokát a platíte ju priamo jemu, nie portálu.</p>
+          </div>
+        </div>
 
         <!-- Segmented Template Selector Buttons -->
         <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -82,7 +95,7 @@ import {
                   Dôležité rozlíšenie: Všeobecný vzor vs. individuálne právne poradenstvo
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-slate-700">
-                  Zvolené podanie (<strong>{{ activeTemplate().title }}</strong>) zasahuje do procesnej obrany alebo správneho/trestného uváženia. Automatický generátor vytvára všeobecnú formálnu kostru podania ({{ activeTemplate().priceEur }} €), ktorá nenahrádza individuálnu obhajobu a nezaručuje vrátenie vodičského preukazu. Pred podaním odporúčame využiť odbornú kontrolu advokátom.
+                  Zvolené podanie (<strong>{{ activeTemplate().title }}</strong>) zasahuje do procesnej obrany alebo správneho/trestného uváženia. Automatický generátor vytvára všeobecnú formálnu kostru podania ({{ activeTemplate().priceEur }} €), ktorá nenahrádza individuálnu obhajobu a nezaručuje vrátenie vodičského preukazu. Pred podaním odporúčame poradiť sa s advokátom.
                 </p>
               </div>
             </div>
@@ -94,7 +107,7 @@ import {
                   (change)="toggleLawyerReview()"
                   class="rounded accent-[#B45309]"
                 />
-                <span>Pridať kontrolu advokátom (+35 €)</span>
+                <span>Mám záujem o kontrolu nezávislým advokátom</span>
               </label>
             </div>
           </div>
@@ -307,12 +320,11 @@ import {
               </div>
               @if (includeLawyerReview()) {
                 <div class="mt-1 flex items-center justify-between text-xs text-[#B45309]">
-                  <span>+ Individuálna kontrola partnerským advokátom</span>
-                  <span class="font-mono-tabular font-semibold">35 €</span>
+                  <span>Kontrola advokátom: orientačne {{ lawyerReviewPriceEur }} €, platíte priamo advokátovi. Nie je v sume nižšie.</span>
                 </div>
               }
               <div class="mt-2 flex items-center justify-between border-t border-[#E5E0D5] pt-2 text-sm font-semibold text-[#0F1D36]">
-                <span>Spolu</span>
+                <span>Spolu pre EB-EU s. r. o.</span>
                 <span class="font-mono-tabular">{{ totalPriceEur() }} €</span>
               </div>
             </div>
@@ -327,7 +339,8 @@ import {
               </button>
               <button type="button" (click)="saveDraft()" class="rounded-lg border border-[#0F1D36] px-4 py-2.5 text-sm font-semibold text-[#0F1D36]">Uložiť neúplný koncept bez odoslania</button>
               @if (includeLawyerReview()) {
-                <button type="button" (click)="requestReview()" class="rounded-lg border border-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#B45309]">Uložiť a výslovne požiadať o kontrolu</button>
+                <label class="flex items-start gap-2 text-sm text-slate-700"><input id="lawyer-consent" type="checkbox" [checked]="lawyerConsent()" (change)="lawyerConsent.set(!lawyerConsent())" class="mt-1" /> <span>{{ consentText }}</span></label>
+                <button type="button" (click)="requestReview()" class="rounded-lg border border-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#B45309]">Uložiť a poslať bezplatný dopyt na advokáta</button>
               }
 
               <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -433,7 +446,7 @@ import {
 
             <!-- Legal Disclaimer Footer inside preview (No-print) -->
             <div class="no-print mt-8 border-t border-[#E5E0D5] pt-4 text-[11px] text-slate-500">
-              Tento výstup predstavuje {{ activeTemplate().categoryLabel.toLowerCase() }} vygenerovaný na základe vami zadaných údajov na platforme zadrzanyvodicak.sk. Pred podaním skontrolujte spisovú značku a priložte všetky povinné prílohy.
+              Tento výstup predstavuje {{ activeTemplate().categoryLabel.toLowerCase() }} vygenerovaný na základe vami zadaných údajov na webe zadrzanyvodicak.vorkei.com. Pred podaním skontrolujte spisovú značku a priložte všetky povinné prílohy.
             </div>
           </div>
         </div>
@@ -451,7 +464,10 @@ export class DocumentsPage {
   readonly selectedTemplateId = signal<DocumentTemplateId>(
     this.caseState.preselectedTemplateId()
   );
+  readonly lawyerReviewPriceEur = LAWYER_REVIEW_INDICATIVE_PRICE_EUR;
   readonly includeLawyerReview = signal<boolean>(false);
+  readonly lawyerConsent = signal<boolean>(false);
+  readonly consentText = INQUIRY_CONSENT_TEXT;
   readonly copied = signal<boolean>(false);
   readonly reviewedTruth = signal(false);
   readonly validationAttempted = signal(false);
@@ -462,9 +478,8 @@ export class DocumentsPage {
     return found ?? this.templates[0];
   });
 
-  readonly totalPriceEur = computed(
-    () => this.activeTemplate().priceEur + (this.includeLawyerReview() ? 35 : 0)
-  );
+  /** Suma pre EB-EU s. r. o. Odmena advokáta sa sem nikdy nepripočítava. */
+  readonly totalPriceEur = computed(() => this.activeTemplate().priceEur);
 
   readonly docForm = new FormGroup({
     fullName: new FormControl('', {
@@ -592,6 +607,7 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
 
   toggleLawyerReview(): void {
     this.includeLawyerReview.update((v) => !v);
+    this.lawyerConsent.set(false);
   }
 
   syncFormSignal(): void {
@@ -642,9 +658,15 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
 
   requestReview(): void {
     if (!this.checkSubmission()) return;
-    if (!this.formSignal().phone.trim() && !this.formSignal().email.trim()) {
-      this.caseState.showNotification('Pre žiadosť o kontrolu doplňte telefón alebo e-mail.');
-      this.focusIssue('phone');
+    const phoneMissing = !this.formSignal().phone.trim();
+    if (phoneMissing || !this.formSignal().email.trim()) {
+      this.caseState.showNotification('Pre odoslanie dopytu doplňte telefón aj e-mail.');
+      this.focusIssue(phoneMissing ? 'phone' : 'email');
+      return;
+    }
+    if (!this.lawyerConsent()) {
+      this.caseState.showNotification('Pre odoslanie dopytu potvrďte súhlas s odovzdaním údajov advokátovi.');
+      this.focusIssue('lawyer-consent');
       return;
     }
     this.saveDocument(false, true);
@@ -656,7 +678,7 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
       id: this.editing?.id ?? 'doc-' + Date.now(),
       templateId: tpl.id,
       title: draft ? `Koncept — ${tpl.title}` : tpl.title,
-      priceEur: tpl.priceEur + (requestReview ? 35 : 0),
+      priceEur: tpl.priceEur,
       requiresLawyerReview: tpl.requiresLawyerWarning,
       lawyerReviewRequested: requestReview || !!this.editing?.lawyerReviewRequested,
       createdAt: this.editing?.createdAt ?? new Date().toISOString(),
@@ -665,14 +687,14 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
     };
     this.caseState.saveGeneratedDocument(saved);
     if (requestReview) {
-      const matched = this.caseState.findMatchedLawyers(this.caseState.activeInput().region, true)[0];
-      if (matched) this.caseState.submitPartnerInquiry({
-        specialistId: matched.id, specialistName: matched.name, category: 'advokat',
-        region: this.caseState.activeInput().region,
+      const region = this.caseState.activeInput().region;
+      this.caseState.submitPartnerInquiry({
+        specialistName: `Nezávislý advokát – ${region}`, category: 'advokat',
+        region,
         caseClassification: `Kontrola podania: ${tpl.title}`, urgency: 'urgent_48h',
         clientName: this.formSignal().fullName, clientPhone: this.formSignal().phone,
         clientEmail: this.formSignal().email,
-        message: `Žiadam o odbornú advokátsku kontrolu podania (${tpl.title}, spis. zn. ${this.formSignal().caseNumber}).`,
+        message: `Mám záujem o kontrolu podania nezávislým advokátom (${tpl.title}, spis. zn. ${this.formSignal().caseNumber}).`,
       });
     }
     this.router.navigate(['/moj-pripad']);

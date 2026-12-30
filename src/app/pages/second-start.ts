@@ -6,7 +6,6 @@ import { SeoMeta } from '../core/seo-meta';
 import {
   PREVENTION_QUIZ_QUESTIONS,
   SECOND_START_CHECKLIST,
-  SPECIALISTS_CATALOG,
 } from '../core/legal-data';
 
 interface DownloadableBannerAsset {
@@ -223,14 +222,14 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               02. Pomoc pre vodičov s nízkym príjmom
             </span>
             <h2 class="mt-1 font-serif-editorial text-2xl font-semibold text-[#0F1D36]">
-              Bezplatná prvá orientácia a znížené sadzby vyšetrení
+              Bezplatná prvá orientácia a možnosti úľav
             </h2>
           </div>
           <a
             routerLink="/odbornici"
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F1D36] hover:text-[#B45309]"
           >
-            <span>Zobraziť odborníkov v režime Druhý štart ({{ lowIncomeSpecialists.length }})</span>
+            <span>Poslať bezplatný dopyt odborníkovi</span>
             <mat-icon class="text-[16px]">arrow_forward</mat-icon>
           </a>
         </div>
@@ -263,16 +262,16 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
           </div>
 
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-6">
-            <div class="text-xs font-semibold text-[#0F1D36]">Partnerské ambulancie Druhý štart</div>
+            <div class="text-xs font-semibold text-[#0F1D36]">Vyšetrenia a poradenstvo</div>
             <h3 class="mt-1.5 font-serif-editorial text-lg font-semibold text-[#0F1D36]">
-              Psychotesty a poradenstvo na časti
+              Opýtajte sa na splátky vopred
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-slate-600">
-              V našom katalógu označujeme dopravných psychológov a advokátov, ktorí osamelým rodičom a uchádzačom o zamestnanie poskytujú zľavu 20 % alebo rozloženie poplatku za odborné poradenstvo na viacero splátok.
+              Cenu, zľavu alebo platbu na časti určuje každé pracovisko samo. Opýtajte sa na ne priamo v ambulancii ešte pred objednaním.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 text-xs">
               <a routerLink="/odbornici" class="font-semibold text-[#B45309] hover:text-[#92400E]">
-                Vyfiltrovať zapojených partnerov →
+                Prejsť na odborníkov →
               </a>
             </div>
           </div>
@@ -574,7 +573,6 @@ export class SecondStartPage {
 
   readonly checklistItems = SECOND_START_CHECKLIST;
   readonly quizQuestions = PREVENTION_QUIZ_QUESTIONS;
-  readonly lowIncomeSpecialists = SPECIALISTS_CATALOG.filter((s) => s.lowIncomeFriendly);
   readonly bannerGallery = SOCIAL_BANNERS_GALLERY;
 
   readonly selectedAnswers = signal<Record<string, number>>({});

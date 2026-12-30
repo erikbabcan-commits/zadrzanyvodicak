@@ -505,7 +505,7 @@ import {
               }
             </h3>
             <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-              Všetky zadané údaje z kalkulačky automaticky prenesieme do generátora dokumentov alebo k výberu advokáta vo vašom kraji ({{ currentInput().region }}).
+              Všetky zadané údaje z kalkulačky automaticky prenesieme do generátora dokumentov alebo do bezplatného dopytu na odborníka vo vašom kraji ({{ currentInput().region }}).
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               @if (currentInput().reason !== 'execution') {
@@ -524,7 +524,7 @@ import {
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
               >
                 <mat-icon class="text-[18px] shrink-0">gavel</mat-icon>
-                <span>Vyhľadať advokáta ({{ currentInput().region }})</span>
+                <span>Bezplatný dopyt na odborníka ({{ currentInput().region }})</span>
               </a>
 
               <a
@@ -532,7 +532,7 @@ import {
                 class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-center text-xs font-semibold text-stone-200 transition-colors hover:bg-white/10"
               >
                 <mat-icon class="text-[18px] shrink-0">support_agent</mat-icon>
-                <span>Kompletný servis (49 – 99 €)</span>
+                <span>Balíky asistencie (49 € a 99 €)</span>
               </a>
             </div>
           </div>

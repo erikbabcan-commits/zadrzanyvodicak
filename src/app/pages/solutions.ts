@@ -25,7 +25,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
           <span aria-hidden="true">·</span>
           <span>Prevencia, kondičné jazdy a bezpečná náhradná mobilita</span>
           <span aria-hidden="true">·</span>
-          <span>Transparentné partnerské porovnanie</span>
+          <span>Orientačné porovnanie</span>
         </div>
         <h1 class="mt-2 font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#0F1D36] lg:text-4xl">
           Alkohol testery, kondičné jazdy a legálna náhradná doprava
@@ -164,6 +164,13 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
               Pri zákaze činnosti od 2 rokov alebo pri pravidle 3 závažných priestupkov za 12 mesiacov (§ 91 zákona č. 8/2009 Z. z.) nariaďuje dopravný inšpektorát preskúšanie z pravidiel cestnej premávky (nové elektronické testy MV SR) a praktickú jazdu. Po dlhšej prestávke odporúčame aj 2–4 kondičné jazdy pre bezpečný návrat.
             </p>
           </div>
+
+          @if (drivingSchools.length === 0) {
+            <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 text-sm text-slate-600">
+              Zoznam autoškôl pripravujeme. Zverejníme iba autoškoly, ktoré so zápisom súhlasili.
+              <a routerLink="/odbornici" [queryParams]="{ kategoria: 'autoskola' }" class="font-semibold text-[#B45309] hover:text-[#92400E]">Poslať bezplatný dopyt →</a>
+            </div>
+          }
 
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
             @for (school of drivingSchools; track school.id) {
@@ -330,7 +337,7 @@ export class SolutionsPage {
     this.seoMeta.updatePageMeta({
       title: 'Alkohol testery, kondičné jazdy a náhradná doprava — zadrzanyvodicak.sk',
       description:
-        'Porovnanie certifikovaných elektrochemických alkohol testerov (EN 16280), partnerských autoškôl na preskúšanie a legálnej náhradnej dopravy počas zadržania vodičského preukazu.',
+        'Porovnanie certifikovaných elektrochemických alkohol testerov (EN 16280), možností preskúšania v autoškole a legálnej náhradnej dopravy počas zadržania vodičského preukazu.',
     });
   }
 

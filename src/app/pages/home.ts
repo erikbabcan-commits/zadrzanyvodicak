@@ -15,7 +15,7 @@ import { RetentionReason } from '../core/legal-data';
         <div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
           <!-- Nezávislé vyhlásenie (unboxed metadata with · separators) -->
           <div class="mb-4 sm:mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-            <span class="font-semibold text-[#0F1D36]">Nezávislá slovenská právno-informačná platforma</span>
+            <span class="font-semibold text-[#0F1D36]">Nezávislá slovenská informačná platforma</span>
             <span aria-hidden="true">·</span>
             <span>Zákon č. 8/2009 Z. z. o cestnej premávke</span>
             <span aria-hidden="true">·</span>
@@ -158,9 +158,9 @@ import { RetentionReason } from '../core/legal-data';
 
             <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
               <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">9 € – 99 €</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Transparentné riešenie</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Ceny našich služieb</div>
               <p class="mt-1 text-xs text-slate-600">
-                Bezplatná kalkulačka a sprievodca, administratívne vzory od 9 € s PDF exportom alebo kompletná koordinácia prípadu.
+                Kalkulačka a vyhľadávanie odborníkov sú zadarmo. Všeobecné vzory stoja 9 – 19 €, organizačná asistencia 49 € alebo 99 €. Služby advokáta v cene nie sú.
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ import { RetentionReason } from '../core/legal-data';
               routerLink="/sluzby"
               class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#B45309] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#92400E] whitespace-nowrap shrink-0"
             >
-              <span>Pozrieť Kompletný servis</span>
+              <span>Pozrieť balíky asistencie</span>
               <mat-icon class="text-[16px]">arrow_forward</mat-icon>
             </a>
           </div>
@@ -259,10 +259,10 @@ import { RetentionReason } from '../core/legal-data';
                 <span>Export do PDF</span>
               </div>
               <h3 class="mt-3 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-                Generátor žiadostí a odvolaní s odbornou kontrolou
+                Všeobecné vzory žiadostí a odvolaní
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                Interaktívny formulár so živým náhľadom slovenského podania na dopravný inšpektorát alebo súd. Pri odvolaniach a trestných veciach priamo ponúka kontrolu dopravným advokátom.
+                Vyplníte údaje, skontrolujete náhľad a uložíte si PDF. Ak chcete podanie skontrolovať advokátom, dohodnete sa a zaplatíte priamo jemu.
               </p>
             </div>
             <div class="mt-6 border-t border-[#E5E0D5] pt-4">
@@ -280,7 +280,7 @@ import { RetentionReason } from '../core/legal-data';
           <div class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-7">
             <div>
               <div class="flex items-center gap-2 text-xs text-slate-500">
-                <span class="font-mono-tabular font-semibold text-[#B45309]">03. Katalóg & Matching</span>
+                <span class="font-mono-tabular font-semibold text-[#B45309]">03. Odborníci (zadarmo)</span>
                 <span aria-hidden="true">·</span>
                 <span>8 krajov SR</span>
               </div>
@@ -288,7 +288,7 @@ import { RetentionReason } from '../core/legal-data';
                 Advokáti, dopravní psychológovia, lekári a autoškoly
               </h3>
               <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                Overení špecialisti podľa vášho kraja. Rýchlo nájdite dopravného advokáta pre zastupovanie v konaní alebo akreditovaného dopravného psychológa pre odborné poradenstvo.
+                Vyhľadávanie aj odoslanie dopytu je bezplatné. Na službe a cene sa dohodnete priamo s odborníkom.
               </p>
             </div>
             <div class="mt-6 border-t border-[#E5E0D5] pt-4">
@@ -296,7 +296,7 @@ import { RetentionReason } from '../core/legal-data';
                 routerLink="/odbornici"
                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F1D36] hover:text-[#B45309] whitespace-nowrap shrink-0"
               >
-                <span>Prehľadávať katalóg odborníkov</span>
+                <span>Prejsť na odborníkov</span>
                 <mat-icon class="text-[18px]">person_search</mat-icon>
               </a>
             </div>
@@ -306,15 +306,15 @@ import { RetentionReason } from '../core/legal-data';
           <div class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-[#0F1D36] p-7 text-white lg:col-span-2">
             <div>
               <div class="flex items-center gap-2 text-xs text-stone-300">
-                <span class="font-mono-tabular font-semibold text-amber-400">04. Kompletný servis (49 – 99 €)</span>
+                <span class="font-mono-tabular font-semibold text-amber-400">04. Asistencia (49 € a 99 €)</span>
                 <span aria-hidden="true">·</span>
-                <span>Osobná koordinácia prípadu</span>
+                <span>Bez právnych služieb</span>
               </div>
               <h3 class="mt-3 font-serif-editorial text-2xl font-semibold text-white">
-                Nechcete študovať paragrafy a sledovať lehoty sami?
+                Nechcete zostať na papierovanie sami?
               </h3>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-200">
-                V balíku Kompletný servis za vás pripravíme harmonogram všetkých krokov, skompletizujeme podklady k žiadosti o vrátenie vodičského preukazu, zabezpečíme termín u partnerského dopravného psychológa vo vašom kraji a sprostredkujeme kontrolu podania advokátom.
+                Pripravíme prehľad krokov, doplníme všeobecné vzory o vaše údaje a pomôžeme usporiadať podklady. Právne služby a vyšetrenia si dohodnete a zaplatíte priamo u odborníkov.
               </p>
             </div>
             <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
@@ -345,7 +345,7 @@ import { RetentionReason } from '../core/legal-data';
                 Projekt „Druhý štart za volantom“ — pomoc aj pre vodičov s nízkym príjmom
               </h2>
               <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
-                Strata vodičského preukazu často ohrozuje dochádzanie do práce a starostlivosť o rodinu. V sekcii Druhý štart nájdete bezplatný krízový sprievodca prvých 48 hodín, kontakty na Centrum právnej pomoci a ambulancie so zníženou sadzbou pre ľudí v hmotnej tiesni, interaktívny kvíz prevencie alkoholu a databázu bezpečnej náhradnej dopravy.
+                Strata vodičského preukazu často ohrozuje dochádzanie do práce a starostlivosť o rodinu. V sekcii Druhý štart nájdete bezplatný krízový sprievodca prvých 48 hodín, kontakt na Centrum právnej pomoci, interaktívny kvíz prevencie alkoholu a databázu bezpečnej náhradnej dopravy.
               </p>
               <div class="mt-6 flex flex-wrap items-center gap-4">
                 <a
@@ -371,7 +371,7 @@ import { RetentionReason } from '../core/legal-data';
               <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700">
                 <li class="flex items-start gap-2">
                   <mat-icon class="text-[16px] text-[#B45309] shrink-0">gavel</mat-icon>
-                  <span>Rozlišujeme všeobecné zákonné informácie a vzory od individuálneho právneho poradenstva.</span>
+                  <span>EB-EU s. r. o. nie je advokátska kancelária. Právne služby poskytuje a účtuje priamo nezávislý advokát.</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <mat-icon class="text-[16px] text-[#B45309] shrink-0">shield</mat-icon>
@@ -387,7 +387,7 @@ import { RetentionReason } from '../core/legal-data';
         </div>
       </section>
 
-      <!-- SEO Poradňa, Zostatkový alkohol & P2 Prevention Strip -->
+      <!-- Poradňa, zostatkový alkohol a prevencia -->
       <section class="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div class="flex flex-col justify-between gap-4 border-b border-[#E5E0D5] pb-5 md:flex-row md:items-end">
           <div>
@@ -431,7 +431,7 @@ import { RetentionReason } from '../core/legal-data';
             class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50"
           >
             <div>
-              <div class="text-xs font-semibold text-[#B45309]">Právna poradňa · 8 sprievodcov</div>
+              <div class="text-xs font-semibold text-[#B45309]">Informačná poradňa · 8 sprievodcov</div>
               <h3 class="mt-1.5 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
                 Alkohol pod aj nad 1 ‰, § 71 pokuta, 1/2 zákazu a psychotesty
               </h3>

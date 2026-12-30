@@ -59,6 +59,16 @@ export const routes: Routes = [
     title: 'Môj prípad — Časová os, dokumenty a pripomienky — zadrzanyvodicak.sk',
   },
   {
+    path: 'ochrana-udajov',
+    loadComponent: () => import('./pages/privacy').then((m) => m.PrivacyPage),
+    title: 'Ochrana osobných údajov (GDPR) — zadrzanyvodicak.sk',
+  },
+  {
+    path: 'podmienky-pouzivania',
+    loadComponent: () => import('./pages/terms').then((m) => m.TermsPage),
+    title: 'Podmienky používania — zadrzanyvodicak.sk',
+  },
+  {
     path: 'admin',
     loadComponent: () => import('./pages/admin').then((m) => m.AdminPage),
     title: 'Administrácia dopytov a objednávok — zadrzanyvodicak.sk',

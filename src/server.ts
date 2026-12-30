@@ -25,6 +25,8 @@ const STATIC_SITEMAP_PATHS = [
   '/poradna',
   '/riesenia',
   '/moj-pripad',
+  '/ochrana-udajov',
+  '/podmienky-pouzivania',
 ];
 
 app.get('/sitemap.xml', (req, res) => {

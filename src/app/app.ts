@@ -36,4 +36,39 @@ export class App {
       this.pwa.openIosGuide();
     }
   }
+
+  userInitial(): string {
+    const user = this.caseState.firebase.currentUser();
+    const source = user?.displayName?.trim() || user?.email?.trim() || 'V';
+    return source.charAt(0).toUpperCase();
+  }
+
+  userShortLabel(): string {
+    const user = this.caseState.firebase.currentUser();
+    if (user?.displayName?.trim()) {
+      return user.displayName.trim().split(/\s+/)[0];
+    }
+    if (user?.email?.trim()) {
+      return user.email.trim().split('@')[0];
+    }
+    return 'Účet';
+  }
+
+  async signInFromHeader(): Promise<void> {
+    this.closeMobileMenu();
+    const user = await this.caseState.firebase.signInWithGoogle();
+    if (user) {
+      this.caseState.showNotification(
+        'Účet Google bol pripojený — váš prípad je synchronizovaný.'
+      );
+    } else if (this.caseState.firebase.authError()) {
+      this.caseState.showNotification(this.caseState.firebase.authError()!);
+    }
+  }
+
+  async signOutFromHeader(): Promise<void> {
+    this.closeMobileMenu();
+    await this.caseState.firebase.signOutUser();
+    this.caseState.showNotification('Boli ste odhlásený z Google účtu.');
+  }
 }

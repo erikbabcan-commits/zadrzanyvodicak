@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
+import { EMAIL_PATTERN } from '../core/submission-mail';
 import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from '../core/legal-data';
 
 @Component({
@@ -174,10 +175,10 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-6 shadow-sm">
             <div class="border-b border-[#E5E0D5] pb-4">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Objednávka asistencie
+                Nezáväzná objednávka asistencie
               </div>
               <h2 class="mt-1 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-                Aktivovať {{ selectedPackageName() }}
+                {{ selectedPackageName() }}
               </h2>
             </div>
 
@@ -219,7 +220,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                     class="mt-0.5 rounded accent-[#B45309]"
                   />
                   <span>
-                    Mám záujem aj o kontrolu podania nezávislým advokátom. <strong class="text-[#0F1D36]">Nie je súčasťou objednávky:</strong> orientačne stojí {{ lawyerReviewPriceEur }} €, konečnú cenu určí advokát a platíte ju priamo jemu.
+                    Mám záujem aj o kontrolu podania nezávislým advokátom a súhlasím, aby mu EB-EU s. r. o. odovzdala môj kontakt a popis prípadu. <strong class="text-[#0F1D36]">Nie je súčasťou objednávky:</strong> orientačne stojí {{ lawyerReviewPriceEur }} €, konečnú cenu určí advokát a platíte ju priamo jemu.
                   </span>
                 </label>
 
@@ -231,6 +232,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   id="ord-name"
                   type="text"
                   formControlName="clientName"
+                  maxlength="120"
                   placeholder="napr. Ing. Martin Bielik"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
@@ -245,6 +247,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                     id="ord-phone"
                     type="text"
                     formControlName="clientPhone"
+                    maxlength="40"
                     placeholder="+421 90X XXX XXX"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -257,6 +260,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                     id="ord-email"
                     type="email"
                     formControlName="clientEmail"
+                    maxlength="160"
                     placeholder="meno@email.sk"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -286,6 +290,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   id="ord-summary"
                   rows="3"
                   formControlName="caseSummary"
+                  maxlength="2000"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 ></textarea>
               </div>
@@ -309,33 +314,18 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                 </div>
               }
 
-              @if (caseState.isCloudSynced()) {
-                <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-[11px] text-[#166534]">
-                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — objednávka sa uloží do vášho účtu.
-                </div>
-              } @else {
-                <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
-                  <span>
-                    Bez prihlásenia sa objednávka uloží iba v tomto zariadení a my ju nedostaneme. Ak ju chcete odoslať, prihláste sa cez Google.
-                  </span>
-                  <button
-                    type="button"
-                    (click)="signInForCloudOrder()"
-                    [disabled]="caseState.firebase.authLoading()"
-                    class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
-                  >
-                    <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google</span>
-                  </button>
-                </div>
-              }
+              <input type="text" formControlName="trap" name="web_stranka" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+              <p class="text-xs leading-relaxed text-slate-600">
+                Ozveme sa vám s potvrdením. Zatiaľ nič neplatíte. Prihlásenie netreba.
+              </p>
 
               <button
                 type="submit"
                 class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
-                <mat-icon class="text-[20px]">verified_user</mat-icon>
-                <span>{{ caseState.isCloudSynced() ? 'Záväzne zaevidovať do Môj prípad' : 'Uložiť objednávku v zariadení' }} ({{ totalPriceEur() }} €)</span>
+                <mat-icon class="text-[20px]">send</mat-icon>
+                <span>Odoslať nezáväznú objednávku</span>
               </button>
             </form>
           </div>
@@ -372,15 +362,18 @@ export class ServicesPage {
     clientPhone: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     clientEmail: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.pattern(EMAIL_PATTERN)],
     }),
     region: new FormControl<SlovakRegion>(this.caseState.activeInput().region, {
       nonNullable: true,
     }),
     caseSummary: new FormControl(
-      `Kvalifikácia z kalkulačky: ${this.caseState.lastResult().classificationTitle} (dátum zadržania: ${this.caseState.activeInput().retentionDate}).`,
+      this.caseState.confirmedCaseSummary()
+        ? `Výsledok z kalkulačky: ${this.caseState.confirmedCaseSummary()}.`
+        : '',
       { nonNullable: true }
     ),
+    trap: new FormControl('', { nonNullable: true }),
   });
 
   selectPackage(pkg: 'basic_49' | 'complete_99'): void {
@@ -409,18 +402,7 @@ export class ServicesPage {
       clientEmail: raw.clientEmail,
       region: raw.region,
       caseSummary: raw.caseSummary,
-    });
+    }, raw.trap);
     this.router.navigate(['/moj-pripad']);
-  }
-
-  async signInForCloudOrder(): Promise<void> {
-    const user = await this.caseState.firebase.signInWithGoogle();
-    if (user) {
-      const current = this.orderForm.getRawValue();
-      this.orderForm.patchValue({
-        clientName: current.clientName || user.displayName || '',
-        clientEmail: current.clientEmail || user.email || '',
-      });
-    }
   }
 }

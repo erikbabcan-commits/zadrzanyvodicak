@@ -21,8 +21,8 @@ Prepíš a zosúlaď všetky texty na portáli zadrzanyvodicak.sk (najmä /odbor
 ### 3. Odborníci a firmy
 Časť „Pre odborníkov a firmy“ viditeľne oddeľ od časti pre vodičov. Pevné mesačné predplatné za prezentáciu, bez provízií z klienta aj z odmeny:
 - **Základný zápis, 0 € / mes.:** základný kontakt v katalógu.
-- **Overený partner (kraj), 49 € / mes.:** zvýraznený profil, odznak overenia, priamy dopytový formulár, štatistiky zobrazení.
-- **Regionálny líder, 99 € / mes.:** prednostné umiestnenie pre celý kraj, zvýraznenie v poradni, odborný profilový článok.
+- **Overený partner (kraj), 49 € / mes.:** zvýraznený profil, odznak overenia, priamy dopytový formulár.
+- **Regionálny líder, 99 € / mes.:** prednostné umiestnenie pre celý kraj; zvýraznenie v poradni a odborný profilový článok pripravíme po dohode.
 
 Vždy uveď:
 - Cena je pevná za technicko-marketingovú prezentáciu a nezávisí od počtu získaných klientov ani od odmeny odborníka. Počet dopytov sa nezaručuje.
@@ -35,7 +35,8 @@ Vždy uveď:
 - Ak katalóg nemá skutočných odborníkov so súhlasom na zverejnenie, napíš, že sa pripravuje, a odkáž na oficiálny zoznam advokátov SAK.
 - Upozorni, že odoslanie dopytu nezastavuje zákonné lehoty.
 - Nesľubuj rýchlosť odpovede, vrátenie vodičského preukazu ani výsledok konania.
-- Ak sa údaje uložia iba v zariadení a neodošlú sa, povedz to.
+- „Odoslané“ napíš až po potvrdení servera. Ak sa odoslanie nepodarí, povedz to a ponúkni odoslanie z vlastného e-mailu.
+- Objednávka asistencie je nezáväzná a vodič pri nej nič neplatí.
 
 ### 5. Tón
 - Stručná, dôveryhodná, ľudská slovenčina bez marketingovej vaty.

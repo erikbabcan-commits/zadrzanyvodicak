@@ -1,10 +1,11 @@
 name: CI
 
+# Kontroly (lint, testy, build) beží Vercel pri každom nasadení cez `npm run check`.
+# GitHub Actions sú zablokované pre neuhradenú fakturáciu účtu. Po odblokovaní doplňte pod `on:`
+#   push: { branches: [main] }
+#   pull_request: { branches: [main] }
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   check:

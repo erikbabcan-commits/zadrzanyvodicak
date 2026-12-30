@@ -11,13 +11,14 @@ import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState, formatCaseDate } from '../core/case-state';
 import { PwaService } from '../core/pwa.service';
-import { PartnerInquiry, SavedDocument } from '../core/legal-data';
+import { SavedDocument } from '../core/legal-data';
+import { DeliveryStatus } from '../shared/delivery-status';
 import { LoadingSpinner } from '../shared/loading-spinner';
 
 @Component({
   selector: 'app-my-case',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, MatIconModule, LoadingSpinner],
+  imports: [ReactiveFormsModule, RouterLink, MatIconModule, LoadingSpinner, DeliveryStatus],
   template: `
     <div class="screen-dvh mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-10 lg:py-12 space-y-8 sm:space-y-10">
       <!-- Page Header & Privacy Controls -->
@@ -555,7 +556,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <!-- Inquiries & Service Orders Archive -->
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
             <h2 class="font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-              Odoslané dopyty a objednávky
+              Dopyty a objednávky
             </h2>
 
             @if (caseState.inquiries().length === 0 && caseState.serviceOrders().length === 0) {
@@ -571,8 +572,9 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                       <span class="font-mono-tabular text-[#B45309]">{{ ord.totalPriceEur }} €</span>
                     </div>
                     <div class="mt-0.5 text-slate-500">
-                      {{ ord.clientName }} · {{ ord.region }} · {{ ord.uid ? ord.status : 'Uložené iba v tomto zariadení' }}
+                      {{ ord.clientName }} · {{ ord.region }}
                     </div>
+                    <app-delivery-status class="mt-1 block" [record]="ord" />
                   </div>
                 }
 
@@ -582,8 +584,9 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                       Dopyt: {{ inq.specialistName }}
                     </div>
                     <div class="mt-0.5 text-slate-500">
-                      {{ inq.region }} · {{ inquiryStatusLabel(inq) }}
+                      {{ inq.region }}
                     </div>
+                    <app-delivery-status class="mt-1 block" [record]="inq" />
                   </div>
                 }
               </div>
@@ -596,10 +599,6 @@ import { LoadingSpinner } from '../shared/loading-spinner';
 })
 export class MyCasePage {
   readonly formatDate = formatCaseDate;
-  inquiryStatusLabel(inquiry: PartnerInquiry): string {
-    if (!inquiry.uid) return 'Uložené iba v tomto zariadení';
-    return inquiry.status === 'Odoslaný kvalifikovaný dopyt' ? 'Odoslaný dopyt' : inquiry.status;
-  }
   completeNextAction(kind: 'step' | 'reminder', id: string): void {
     if (kind === 'step') this.caseState.toggleTimelineStep(id);
     else this.caseState.toggleReminder(id);

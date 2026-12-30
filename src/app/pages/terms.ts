@@ -20,7 +20,7 @@ import { MatIconModule } from '@angular/material/icon';
           Podmienky používania (Terms of Service)
         </h1>
         <p class="mt-2 text-sm text-slate-600">
-          Pravidlá používania digitálnej platformy <strong>zadrzanyvodicak.sk</strong> prevádzkovanej spoločnosťou EB-EU s. r. o.
+          Pravidlá používania digitálnej platformy na adrese <strong>zadrzanyvodicak.vorkei.com</strong>, prevádzkovanej spoločnosťou EB-EU s. r. o.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ import { MatIconModule } from '@angular/material/icon';
         <section class="rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6">
           <h2 class="text-lg font-semibold text-[#0F1D36]">1. Prevádzkovateľ a charakter služby</h2>
           <p class="mt-2">
-            Platformu <strong>zadrzanyvodicak.sk</strong> (aj na <code>zadrzanyvodicak.vorkei.com</code>) prevádzkuje <strong>EB-EU s. r. o.</strong>, Kukučínova 22, 974 01 Banská Bystrica, IČO: 51226511, DIČ: 2120638003 (nie je platiteľom DPH), zapísaná v ORSR Okresného súdu Banská Bystrica, Oddiel: Sro, Vložka č.: 49430/S, kontakt: <a href="mailto:support@vorkei.com" class="font-semibold text-[#B45309] hover:underline">support@vorkei.com</a>, +421 907 309 130.
+            Platformu na adrese <strong>zadrzanyvodicak.vorkei.com</strong> prevádzkuje <strong>EB-EU s. r. o.</strong>, Kukučínova 22, 974 01 Banská Bystrica, IČO: 51226511, DIČ: 2120638003 (nie je platiteľom DPH), zapísaná v ORSR Okresného súdu Banská Bystrica, Oddiel: Sro, Vložka č.: 49430/S, kontakt: <a href="mailto:support@vorkei.com" class="font-semibold text-[#B45309] hover:underline">support@vorkei.com</a>, +421 907 309 130.
           </p>
           <p class="mt-2">
             Portál je <strong>nezávislá informačná a technologická platforma</strong>. Nie je prepojený s Policajným zborom SR ani Ministerstvom vnútra SR. <strong>EB-EU s. r. o. nie je advokátska kancelária</strong> a neposkytuje individuálne právne služby ani obhajobu v zmysle zákona č. 586/2003 Z. z. o advokácii.
@@ -60,6 +60,9 @@ import { MatIconModule } from '@angular/material/icon';
           <h2 class="text-lg font-semibold text-[#0F1D36]">4. Platené služby a odborní partneri</h2>
           <p>
             EB-EU s. r. o. poskytuje a účtuje iba všeobecné vzory podaní a organizačno-technickú asistenciu za zobrazenú konečnú cenu. Nie je platiteľom DPH.
+          </p>
+          <p>
+            Objednávka asistencie cez formulár je nezáväzná. Zmluva ani povinnosť platiť ňou nevzniká; o ďalšom postupe a platbe sa dohodneme až po našom potvrdení.
           </p>
           <p>
             Právne, psychologické, lekárske a výcvikové služby poskytujú a účtujú priamo nezávislí odborníci na základe vlastnej dohody s klientom. Kontrola podania advokátom ani zastupovanie nie sú súčasťou žiadneho balíka portálu.

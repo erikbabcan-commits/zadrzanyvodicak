@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from './core/case-state';
 import { LoadingState } from './core/loading-state';
 import { PwaService } from './core/pwa.service';
+import { SeoMeta } from './core/seo-meta';
 import { LoadingSpinner } from './shared/loading-spinner';
 
 @Component({
@@ -18,6 +20,15 @@ export class App {
   readonly pwa = inject(PwaService);
   readonly loadingState = inject(LoadingState);
   readonly mobileMenuOpen = signal(false);
+
+  constructor() {
+    const seo = inject(SeoMeta);
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        seo.setCanonicalPath(event.urlAfterRedirects.split(/[?#]/)[0]);
+      }
+    });
+  }
 
   toggleMobileMenu(): void {
     this.mobileMenuOpen.update((v) => !v);

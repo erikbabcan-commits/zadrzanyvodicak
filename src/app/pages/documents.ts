@@ -11,6 +11,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
+import { INQUIRY_CONSENT_TEXT } from '../core/submission-mail';
 import {
   LAWYER_REVIEW_INDICATIVE_PRICE_EUR,
   DOCUMENT_TEMPLATES,
@@ -338,6 +339,7 @@ import {
               </button>
               <button type="button" (click)="saveDraft()" class="rounded-lg border border-[#0F1D36] px-4 py-2.5 text-sm font-semibold text-[#0F1D36]">Uložiť neúplný koncept bez odoslania</button>
               @if (includeLawyerReview()) {
+                <label class="flex items-start gap-2 text-sm text-slate-700"><input id="lawyer-consent" type="checkbox" [checked]="lawyerConsent()" (change)="lawyerConsent.set(!lawyerConsent())" class="mt-1" /> <span>{{ consentText }}</span></label>
                 <button type="button" (click)="requestReview()" class="rounded-lg border border-[#B45309] px-4 py-2.5 text-sm font-semibold text-[#B45309]">Uložiť a poslať bezplatný dopyt na advokáta</button>
               }
 
@@ -444,7 +446,7 @@ import {
 
             <!-- Legal Disclaimer Footer inside preview (No-print) -->
             <div class="no-print mt-8 border-t border-[#E5E0D5] pt-4 text-[11px] text-slate-500">
-              Tento výstup predstavuje {{ activeTemplate().categoryLabel.toLowerCase() }} vygenerovaný na základe vami zadaných údajov na platforme zadrzanyvodicak.sk. Pred podaním skontrolujte spisovú značku a priložte všetky povinné prílohy.
+              Tento výstup predstavuje {{ activeTemplate().categoryLabel.toLowerCase() }} vygenerovaný na základe vami zadaných údajov na webe zadrzanyvodicak.vorkei.com. Pred podaním skontrolujte spisovú značku a priložte všetky povinné prílohy.
             </div>
           </div>
         </div>
@@ -464,6 +466,8 @@ export class DocumentsPage {
   );
   readonly lawyerReviewPriceEur = LAWYER_REVIEW_INDICATIVE_PRICE_EUR;
   readonly includeLawyerReview = signal<boolean>(false);
+  readonly lawyerConsent = signal<boolean>(false);
+  readonly consentText = INQUIRY_CONSENT_TEXT;
   readonly copied = signal<boolean>(false);
   readonly reviewedTruth = signal(false);
   readonly validationAttempted = signal(false);
@@ -603,6 +607,7 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
 
   toggleLawyerReview(): void {
     this.includeLawyerReview.update((v) => !v);
+    this.lawyerConsent.set(false);
   }
 
   syncFormSignal(): void {
@@ -657,6 +662,11 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
     if (phoneMissing || !this.formSignal().email.trim()) {
       this.caseState.showNotification('Pre odoslanie dopytu doplňte telefón aj e-mail.');
       this.focusIssue(phoneMissing ? 'phone' : 'email');
+      return;
+    }
+    if (!this.lawyerConsent()) {
+      this.caseState.showNotification('Pre odoslanie dopytu potvrďte súhlas s odovzdaním údajov advokátovi.');
+      this.focusIssue('lawyer-consent');
       return;
     }
     this.saveDocument(false, true);

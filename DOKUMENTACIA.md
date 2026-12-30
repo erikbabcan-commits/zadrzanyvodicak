@@ -99,7 +99,7 @@ Kontrola podania advokátom (orientačne 35 €) nie je produktom EB-EU s. r. o.
 | `/inquiries/{inquiryId}` | Dopyty odoslané odborníkom z `/odbornici` alebo z `/dokumenty` | Vysoká (kontaktné údaje + klasifikácia prípadu) |
 | `/serviceOrders/{orderId}` | Objednávky balíkov 49 € / 99 € | Vysoká (kontaktné údaje + zhrnutie prípadu) |
 
-*(Poznámka: bez prihlásenia sa údaje ukladajú len lokálne do `localStorage` pod kľúčom `zadrzanyvodicak_case_state_v1`.)*
+*(Poznámka: bez prihlásenia sa údaje ukladajú len lokálne do `localStorage` pod kľúčom `zadrzanyvodicak_case_state_v1`. Dopyty a nezáväzné objednávky navyše vždy odošle funkcia `api/dopyt.ts` e-mailom na `support@vorkei.com`; potrebuje `SMTP_USER` a `SMTP_PASS` vo Verceli.)*
 
 ### Bezpečnostné pravidlá (`firestore.rules` + `security_spec.md`)
 - **Default deny:** všetko mimo definovaných ciest je zamietnuté.
@@ -119,7 +119,7 @@ Veci, ktoré **nie sú právna práca**, ale treba ich dokončiť pred spustení
 - [x] Odmena advokáta sa nepripočítava k sumám portálu.
 - [x] Ukážkové profily sú odstránené zo `SPECIALISTS_CATALOG` (`src/app/core/legal-data.ts`).
 - [ ] Doplniť skutočných odborníkov so súhlasom na zverejnenie a overeným zápisom v registri.
-- [ ] Pridať produkčnú doménu `zadrzanyvodicak.sk` do Firebase Auth *Authorized domains* a nastaviť `APP_URL`.
+- [ ] Skontrolovať, že je doména `zadrzanyvodicak.vorkei.com` vo Firebase Auth *Authorized domains* a nastaviť `APP_URL`.
 - [ ] Pridať do UI pätičky/hlavičky odkazy na nové právne stránky (VOP, GDPR, Cookies, Reklamačný poriadok, Kontakt/Impressum) hneď po ich dodaní právnikom.
 
 ---

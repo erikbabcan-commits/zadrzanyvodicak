@@ -124,8 +124,12 @@ export type SpecialistCategory =
   | 'lekar'
   | 'autoskola';
 
+/** Predplatné profilu: 0 € / 49 € / 99 € mesačne. Určuje odznak, zvýraznenie a poradie v kraji. */
+export type SpecialistPlan = 'zakladny' | 'overeny' | 'lider';
+
 export interface SpecialistProfile {
   id: string;
+  plan: SpecialistPlan;
   name: string;
   category: SpecialistCategory;
   categoryLabel: string;
@@ -293,8 +297,20 @@ export const DOCUMENT_TEMPLATES: DocumentTemplateMeta[] = [
 /**
  * Verejný katalóg odborníkov. Zverejňujte iba skutočných odborníkov, ktorí so zápisom súhlasili
  * a ktorých oprávnenie bolo overené v príslušnom registri. Ukážkové profily sem nepatria.
+ * Nový partner = jeden záznam; odznak, zvýraznenie, štítok aj poradie sa riadia poľom `plan`.
  */
 export const SPECIALISTS_CATALOG: SpecialistProfile[] = [];
+
+const PLAN_ORDER: SpecialistPlan[] = ['lider', 'overeny', 'zakladny'];
+
+/** Kraje v ustálenom poradí, v každom kraji najprv vyššie predplatné. Pri zhode ostáva poradie z katalógu. */
+export function sortSpecialistsByPlan(list: readonly SpecialistProfile[]): SpecialistProfile[] {
+  return [...list].sort(
+    (a, b) =>
+      SLOVAK_REGIONS.indexOf(a.region) - SLOVAK_REGIONS.indexOf(b.region) ||
+      PLAN_ORDER.indexOf(a.plan) - PLAN_ORDER.indexOf(b.plan),
+  );
+}
 
 export const SPECIALIST_CATEGORY_LABELS: Record<SpecialistCategory, string> = {
   advokat: 'Dopravný advokát',

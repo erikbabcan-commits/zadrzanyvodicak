@@ -20,7 +20,7 @@ import { MatIconModule } from '@angular/material/icon';
           Zásady ochrany osobných údajov (Privacy Policy)
         </h1>
         <p class="mt-2 text-sm text-slate-600">
-          Informácie o tom, aké údaje spracúva platforma <strong>zadrzanyvodicak.sk</strong>, na aký účel, ako ich chránime a aké máte práva.
+          Informácie o tom, aké údaje spracúva portál na adrese <strong>zadrzanyvodicak.vorkei.com</strong>, na aký účel, ako ich chránime a aké máte práva.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ import { MatIconModule } from '@angular/material/icon';
         <section class="rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6">
           <h2 class="text-lg font-semibold text-[#0F1D36]">1. Prevádzkovateľ osobných údajov</h2>
           <p class="mt-2">
-            Prevádzkovateľom portálu <strong>zadrzanyvodicak.sk</strong> (dostupného aj na <code>zadrzanyvodicak.vorkei.com</code>) je:
+            Prevádzkovateľom portálu na adrese <strong>zadrzanyvodicak.vorkei.com</strong> je:
           </p>
           <ul class="mt-3 space-y-1 text-xs sm:text-sm text-slate-700">
             <li><strong>Obchodné meno:</strong> EB-EU s. r. o.</li>
@@ -50,10 +50,10 @@ import { MatIconModule } from '@angular/material/icon';
             Rozsah údajov závisí od toho, ktoré nástroje portálu využívate:
           </p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Lokálne používanie bez prihlásenia:</strong> vstupy z kalkulačiek, časová os a pripomienky v module <em>Môj prípad</em> sa ukladajú výlučne vo vašom prehliadači (<code>localStorage</code>).</li>
+            <li><strong>Lokálne používanie bez prihlásenia:</strong> vstupy z kalkulačiek, časová os a pripomienky v module <em>Môj prípad</em> sa ukladajú výlučne vo vašom prehliadači (<code>localStorage</code>). Výnimkou sú dopyty a objednávky, ktoré sami odošlete.</li>
             <li><strong>Prihlásenie cez Google (Firebase Authentication):</strong> meno, e-mailová adresa, stav overenia e-mailu, identifikátor používateľa (UID) a voliteľne profilová fotografia na synchronizáciu vášho prípadu.</li>
             <li><strong>Synchronizácia prípadu (Cloud Firestore):</strong> uložené výsledky kalkulačky, časová os, vlastné pripomienky a vygenerované dokumenty (ktoré si sami vyplníte, napr. meno, adresa, dátum narodenia, číslo vodičského preukazu alebo spisová značka).</li>
-            <li><strong>Dopyty a objednávky:</strong> kontaktné údaje a stručný popis prípadu, ktoré odošlete prostredníctvom dopytu na odborníka alebo objednávky balíka asistencie. Dopyt prijíma prevádzkovateľ portálu.</li>
+            <li><strong>Dopyty a objednávky:</strong> kontaktné údaje a stručný popis prípadu, ktoré odošlete prostredníctvom dopytu na odborníka alebo nezáväznej objednávky balíka asistencie. Odosielajú sa e-mailom do schránky prevádzkovateľa portálu, a to aj bez prihlásenia. Kópia ostáva vo vašom prehliadači a po prihlásení aj vo vašom účte.</li>
           </ul>
         </section>
 
@@ -73,8 +73,9 @@ import { MatIconModule } from '@angular/material/icon';
           <ul class="list-disc pl-5 space-y-1.5">
             <li><strong>Google LLC / Firebase</strong> (autentifikácia Google Sign-In a cloudová databáza Firestore).</li>
             <li><strong>Vercel Inc.</strong> (hosting a doručovanie webovej aplikácie).</li>
+            <li><strong>Websupport</strong> (poskytovateľ e-mailovej schránky, do ktorej prichádzajú dopyty a objednávky).</li>
             <li><strong>Stripe Payments Europe</strong> (spracovanie online platieb po ich aktivácii).</li>
-            <li><strong>Konkrétny odborník</strong> (advokát, dopravný psychológ, lekár alebo autoškola) — výlučne s vaším súhlasom s odovzdaním dopytu.</li>
+            <li><strong>Konkrétny odborník</strong> (advokát, dopravný psychológ, lekár alebo autoškola) — výlučne na základe súhlasu, ktorý zaškrtnete pri odoslaní dopytu. Súhlas môžete kedykoľvek odvolať na support@vorkei.com.</li>
           </ul>
         </section>
 

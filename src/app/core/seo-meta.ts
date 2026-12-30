@@ -12,7 +12,7 @@ export interface SeoPageConfig {
 }
 
 const JSON_LD_SCRIPT_ID = 'zadrzanyvodicak-jsonld';
-const DEFAULT_SITE_URL = 'https://zadrzanyvodicak.sk';
+const DEFAULT_SITE_URL = 'https://zadrzanyvodicak.vorkei.com';
 const DEFAULT_OG_IMAGE = '/banners/og-zadrzanyvodicak.png';
 
 @Injectable({
@@ -46,10 +46,15 @@ export class SeoMeta {
       this.metaService.updateTag({ name: 'robots', content: 'index, follow' });
     }
 
-    const canonicalUrl = this.resolveCanonicalUrl(config.canonicalPath);
+    this.setCanonicalPath(config.canonicalPath);
+    this.setJsonLd(config.jsonLd ?? null);
+  }
+
+  /** Každá stránka musí ukazovať na seba, inak ju vyhľadávač považuje za kópiu úvodnej stránky. */
+  setCanonicalPath(path?: string): void {
+    const canonicalUrl = this.resolveCanonicalUrl(path);
     this.metaService.updateTag({ property: 'og:url', content: canonicalUrl });
     this.setCanonicalLink(canonicalUrl);
-    this.setJsonLd(config.jsonLd ?? null);
   }
 
   private resolveCanonicalUrl(canonicalPath?: string): string {

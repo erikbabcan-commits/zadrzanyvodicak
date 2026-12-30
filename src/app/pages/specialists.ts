@@ -3,9 +3,13 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
+import { EMAIL_PATTERN, INQUIRY_CONSENT_TEXT, INQUIRY_MESSAGE_MAX } from '../core/submission-mail';
+import { DeliveryStatus } from '../shared/delivery-status';
 import {
+  PartnerInquiry,
   SLOVAK_REGIONS,
   SlovakRegion,
+  sortSpecialistsByPlan,
   SpecialistCategory,
   SpecialistProfile,
   SPECIALIST_CATEGORY_LABELS,
@@ -19,19 +23,19 @@ export const PARTNER_PLANS = [
     name: 'Overený partner (kraj)',
     priceEur: 49,
     features: [
-      'Zvýraznený profil',
+      'Zvýraznený profil, označený ako „Sponzorovaný profil“',
       'Odznak overenia po kontrole zápisu v registri',
       'Priamy dopytový formulár',
-      'Štatistiky zobrazení profilu',
     ],
   },
   {
     name: 'Regionálny líder',
     priceEur: 99,
     features: [
-      'Prednostné umiestnenie pre celý kraj, označené ako „Sponzorovaný profil“',
-      'Zvýraznenie v poradni',
-      'Odborný profilový článok, označený ako „Platená spolupráca“',
+      'Všetko z balíka Overený partner',
+      'Prednostné umiestnenie pre celý kraj',
+      'Zvýraznenie v poradni – pripravíme po dohode',
+      'Odborný profilový článok, označený ako „Platená spolupráca“ – pripravíme po dohode',
     ],
   },
 ] as const;
@@ -39,7 +43,7 @@ export const PARTNER_PLANS = [
 @Component({
   selector: 'app-specialists',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, MatIconModule],
+  imports: [ReactiveFormsModule, MatIconModule, DeliveryStatus],
   template: `
     <div class="screen-dvh mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-10 lg:py-12">
       <!-- Page Header -->
@@ -191,7 +195,20 @@ export const PARTNER_PLANS = [
             </div>
           } @else {
             @for (sp of filteredSpecialists(); track sp.id) {
-              <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-xs transition-colors hover:border-[#0F1D36]/40">
+              <div
+                data-specialist
+                [class]="
+                  sp.plan === 'zakladny'
+                    ? 'rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-xs'
+                    : 'rounded-xl border-2 border-[#B45309]/50 bg-amber-50/30 p-6 shadow-xs'
+                "
+              >
+                @if (sp.plan !== 'zakladny') {
+                  <div class="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                    <span class="rounded bg-[#0F1D36] px-2 py-1 text-white">Sponzorovaný profil</span>
+                    <span class="inline-flex items-center gap-1 text-[#166534]"><mat-icon class="text-[16px]">verified</mat-icon> Overený zápis v registri</span>
+                  </div>
+                }
                 <!-- Clean unboxed kicker metadata -->
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <div class="flex flex-wrap items-center gap-2">
@@ -236,6 +253,9 @@ export const PARTNER_PLANS = [
                   </div>
 
                   <div class="flex items-center gap-2.5">
+                    @if (sp.plan === 'zakladny') {
+                      <span class="text-xs text-slate-700">{{ sp.phone }} · {{ sp.email }}</span>
+                    } @else {
                     <button
                       type="button"
                       (click)="selectSpecialistForInquiry(sp)"
@@ -244,6 +264,7 @@ export const PARTNER_PLANS = [
                       <mat-icon class="text-[16px]">send</mat-icon>
                       <span>Poslať bezplatný dopyt</span>
                     </button>
+                    }
                   </div>
                 </div>
               </div>
@@ -266,7 +287,7 @@ export const PARTNER_PLANS = [
                 }
               </h2>
               <p class="mt-1 text-xs text-slate-600">
-                Za dopyt nič neplatíte a k ničomu vás nezaväzuje. Prijme ho prevádzkovateľ portálu; údaje odovzdá konkrétnemu odborníkovi až s vaším súhlasom.
+                Za dopyt nič neplatíte a k ničomu vás nezaväzuje. Prijme ho prevádzkovateľ portálu EB-EU s. r. o. Prihlásenie netreba.
               </p>
             </div>
 
@@ -339,6 +360,7 @@ export const PARTNER_PLANS = [
                   id="match-name"
                   type="text"
                   formControlName="clientName"
+                  maxlength="120"
                   placeholder="napr. Peter Kováč"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
@@ -353,6 +375,7 @@ export const PARTNER_PLANS = [
                     id="match-phone"
                     type="text"
                     formControlName="clientPhone"
+                    maxlength="40"
                     placeholder="+421 90X XXX XXX"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -365,6 +388,7 @@ export const PARTNER_PLANS = [
                     id="match-email"
                     type="email"
                     formControlName="clientEmail"
+                    maxlength="160"
                     placeholder="meno@email.sk"
                     class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
@@ -379,47 +403,29 @@ export const PARTNER_PLANS = [
                   id="match-msg"
                   rows="3"
                   formControlName="message"
+                  [attr.maxlength]="messageMax"
+                  placeholder="Kedy a prečo vám preukaz zadržali a s čím potrebujete pomôcť"
                   class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 ></textarea>
               </div>
 
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-xs text-slate-700">
+                <input id="match-consent" type="checkbox" formControlName="consent" class="mt-0.5 rounded accent-[#B45309]" />
+                <span>{{ consentText }} *</span>
+              </label>
+              <!-- Skryté pole proti robotom -->
+              <input type="text" formControlName="trap" name="web_stranka" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
               @if (formError()) {
-                <div class="rounded-lg border border-[#991B1B]/30 bg-red-50 px-3 py-2 text-xs text-[#991B1B]">
+                <div role="alert" class="rounded-lg border border-[#991B1B]/30 bg-red-50 px-3 py-2 text-xs text-[#991B1B]">
                   {{ formError() }}
                 </div>
               }
 
-              @if (lastSubmittedSpecialist()) {
-                <div class="rounded-lg border border-[#166534]/30 bg-emerald-50/70 p-3 text-xs text-[#166534]">
-                  <div class="font-semibold">
-                    @if (caseState.isCloudSynced()) {
-                      Dopyt sme odoslali a uložili do Môj prípad
-                    } @else {
-                      Dopyt je uložený iba v tomto zariadení. Odošle sa až po prihlásení.
-                    }
-                  </div>
-                  <div class="mt-0.5">{{ lastSubmittedSpecialist() }}</div>
-                </div>
-              }
-
-              @if (caseState.isCloudSynced()) {
-                <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-[11px] text-[#166534]">
-                  Prihlásený účet ({{ caseState.firebase.currentUser()?.email }}) — dopyt sa uloží do vášho účtu.
-                </div>
-              } @else {
-                <div class="flex flex-col gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-[11px] text-slate-600">
-                  <span>
-                    Bez prihlásenia sa dopyt uloží iba v tomto zariadení a my ho nedostaneme. Ak ho chcete odoslať, prihláste sa cez Google.
-                  </span>
-                  <button
-                    type="button"
-                    (click)="signInForCloudInquiry()"
-                    [disabled]="caseState.firebase.authLoading()"
-                    class="inline-flex w-fit items-center gap-1.5 rounded-md border border-[#0F1D36]/20 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
-                  >
-                    <mat-icon class="text-[14px]">login</mat-icon>
-                    <span>Prihlásiť sa cez Google</span>
-                  </button>
+              @if (lastSubmitted(); as inquiry) {
+                <div class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-xs">
+                  <div class="mb-1 font-medium text-[#0F1D36]">{{ inquiry.specialistName }}</div>
+                  <app-delivery-status [record]="inquiry" />
                 </div>
               }
 
@@ -428,7 +434,7 @@ export const PARTNER_PLANS = [
                 class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[18px]">handshake</mat-icon>
-                <span>{{ caseState.isCloudSynced() ? 'Odoslať bezplatný dopyt' : 'Uložiť dopyt v zariadení' }}</span>
+                <span>Odoslať bezplatný dopyt</span>
               </button>
             </form>
           </div>
@@ -467,7 +473,7 @@ export const PARTNER_PLANS = [
 
         <div class="mt-5 space-y-2 rounded-xl border border-[#E5E0D5] bg-[#FBF9F5] p-5 text-xs leading-relaxed text-slate-600">
           <p>
-            <strong class="text-[#0F1D36]">Pevná cena bez provízií.</strong> Predplatné je za technicko-marketingovú prezentáciu. Nezávisí od počtu získaných klientov ani od odmeny odborníka a počet dopytov nezaručujeme. EB-EU s. r. o. nie je platiteľom DPH, ceny sú konečné.
+            <strong class="text-[#0F1D36]">Pevná cena bez provízií.</strong> Predplatné je za technicko-marketingovú prezentáciu. Nezávisí od počtu získaných klientov ani od odmeny odborníka a počet dopytov nezaručujeme. EB-EU s. r. o. nie je platiteľom DPH, ceny sú konečné. Platí sa mesačne na faktúru bankovým prevodom.
           </p>
           <p>
             <strong class="text-[#0F1D36]">Overenie a označenie.</strong> Odznak znamená, že sme skontrolovali zápis v príslušnom registri; nie je hodnotením kvality. Platené umiestnenie označujeme ako „Sponzorovaný profil“ a platený článok ako „Platená spolupráca“.
@@ -503,7 +509,9 @@ export class SpecialistsPage {
 
   readonly targetedSpecialist = signal<SpecialistProfile | null>(null);
   readonly formError = signal<string | null>(null);
-  readonly lastSubmittedSpecialist = signal<string | null>(null);
+  readonly lastSubmitted = signal<PartnerInquiry | null>(null);
+  readonly consentText = INQUIRY_CONSENT_TEXT;
+  readonly messageMax = INQUIRY_MESSAGE_MAX;
 
   constructor() {
     const param = this.route.snapshot.queryParamMap.get('kategoria');
@@ -524,7 +532,7 @@ export class SpecialistsPage {
     const q = this.searchQuery().trim().toLowerCase();
     const lowInc = this.onlyLowIncomeFriendly();
 
-    return this.allSpecialists.filter((sp) => {
+    return sortSpecialistsByPlan(this.allSpecialists).filter((sp) => {
       if (cat !== 'all' && sp.category !== cat) {
         return false;
       }
@@ -559,12 +567,16 @@ export class SpecialistsPage {
     clientPhone: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     clientEmail: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [Validators.required, Validators.pattern(EMAIL_PATTERN)],
     }),
     message: new FormControl(
-      `Potrebujem odborné posúdenie prípadu: ${this.caseState.lastResult().classificationTitle} (zadržanie dňa ${this.caseState.activeInput().retentionDate}).`,
+      this.caseState.confirmedCaseSummary()
+        ? `Potrebujem odborné posúdenie prípadu: ${this.caseState.confirmedCaseSummary()}.`
+        : '',
       { nonNullable: true, validators: [Validators.required] }
     ),
+    consent: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
+    trap: new FormControl('', { nonNullable: true }),
   });
 
   setCategory(cat: 'all' | SpecialistCategory): void {
@@ -596,9 +608,9 @@ export class SpecialistsPage {
     this.targetedSpecialist.set(sp);
     this.matchingForm.patchValue({
       region: sp.region,
-      message: `Mám záujem o službu: ${sp.name} (${sp.categoryLabel}). Môj prípad: ${this.caseState.lastResult().classificationTitle}.`,
+      message: `Mám záujem o službu: ${sp.name} (${sp.categoryLabel}). ${this.caseState.confirmedCaseSummary()}`.trim(),
     });
-    this.lastSubmittedSpecialist.set(null);
+    this.lastSubmitted.set(null);
   }
 
   clearTargetedSpecialist(): void {
@@ -607,7 +619,14 @@ export class SpecialistsPage {
 
   submitMatching(): void {
     if (this.matchingForm.invalid) {
-      this.formError.set('Prosím vyplňte vaše meno, platný e-mail, telefón a stručný popis situácie.');
+      const { consent, ...fields } = this.matchingForm.controls;
+      this.formError.set(
+        Object.values(fields).some((control) => control.invalid)
+          ? 'Prosím vyplňte vaše meno, platný e-mail, telefón a stručný popis situácie.'
+          : consent.invalid
+            ? 'Bez súhlasu s odovzdaním údajov vám odborníka nevieme nájsť. Zaškrtnite prosím súhlas.'
+            : null
+      );
       return;
     }
     this.formError.set(null);
@@ -619,30 +638,20 @@ export class SpecialistsPage {
       specialistName: target?.name ?? `${SPECIALIST_CATEGORY_LABELS[raw.category]} – ${raw.region}`,
       category: target?.category ?? raw.category,
       region: raw.region,
-      caseClassification: this.caseState.lastResult().classificationTitle,
+      caseClassification: this.caseState.confirmedCaseSummary() || 'Bez výpočtu z kalkulačky',
       urgency: raw.urgency,
       clientName: raw.clientName,
       clientPhone: raw.clientPhone,
       clientEmail: raw.clientEmail,
       message: raw.message,
-    });
+    }, raw.trap);
 
-    this.lastSubmittedSpecialist.set(created.specialistName);
+    this.lastSubmitted.set(created);
     this.matchingForm.patchValue({
       clientName: '',
       clientPhone: '',
       clientEmail: '',
+      consent: false,
     });
-  }
-
-  async signInForCloudInquiry(): Promise<void> {
-    const user = await this.caseState.firebase.signInWithGoogle();
-    if (user) {
-      const current = this.matchingForm.getRawValue();
-      this.matchingForm.patchValue({
-        clientName: current.clientName || user.displayName || '',
-        clientEmail: current.clientEmail || user.email || '',
-      });
-    }
   }
 }

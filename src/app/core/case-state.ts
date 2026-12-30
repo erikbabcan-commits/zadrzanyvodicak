@@ -15,6 +15,8 @@ import {
   TimelineStep,
 } from './legal-data';
 import { FirebaseService } from './firebase.service';
+import { OutboxService, submissionKind, SubmissionRecord } from './outbox.service';
+import { withInquiryConsent } from './submission-mail';
 
 const STORAGE_KEY = 'zadrzanyvodicak_case_state_v1';
 
@@ -56,6 +58,7 @@ export class CaseState {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
   readonly firebase = inject(FirebaseService);
+  private readonly outbox = inject(OutboxService);
 
   private activeUnsubscribers: Unsubscribe[] = [];
   private activeSyncedUid: string | null = null;
@@ -443,13 +446,22 @@ export class CaseState {
     }
   }
 
-  submitPartnerInquiry(inquiry: Omit<PartnerInquiry, 'id' | 'createdAt' | 'status'>): PartnerInquiry {
+  /**
+   * Volajte iba po zaškrtnutí súhlasu s odovzdaním údajov. Záznam o súhlase sa ukladá priamo do správy.
+   * `trap` je hodnota skrytého poľa proti robotom.
+   */
+  submitPartnerInquiry(
+    inquiry: Omit<PartnerInquiry, 'id' | 'createdAt' | 'status'>,
+    trap = '',
+  ): PartnerInquiry {
     const user = this.firebase.currentUser();
+    const createdAt = new Date().toISOString();
     const created: PartnerInquiry = {
       ...inquiry,
+      message: withInquiryConsent(inquiry.message, createdAt),
       id: 'inq-' + Date.now(),
       uid: user?.uid,
-      createdAt: new Date().toISOString(),
+      createdAt,
       status: 'Odoslaný kvalifikovaný dopyt',
     };
     this.state.update((prev) => ({
@@ -461,18 +473,15 @@ export class CaseState {
 
     if (user) {
       void this.firebase.createPartnerInquiry(user, created).catch(() => undefined);
-      this.showNotification(
-        `Bezplatný dopyt (${created.specialistName}) bol odoslaný.`
-      );
-    } else {
-      this.showNotification(
-        `Dopyt (${created.specialistName}) je uložený iba v tomto zariadení. Odošle sa až po prihlásení v Môj prípad.`
-      );
     }
+    void this.deliver(created, trap);
     return created;
   }
 
-  submitServiceOrder(order: Omit<ServicePackageOrder, 'id' | 'createdAt' | 'status'>): ServicePackageOrder {
+  submitServiceOrder(
+    order: Omit<ServicePackageOrder, 'id' | 'createdAt' | 'status'>,
+    trap = '',
+  ): ServicePackageOrder {
     const user = this.firebase.currentUser();
     const created: ServicePackageOrder = {
       ...order,
@@ -490,15 +499,32 @@ export class CaseState {
 
     if (user) {
       void this.firebase.createServiceOrder(user, created).catch(() => undefined);
-      this.showNotification(
-        `Objednávka „${created.packageName}“ bola odoslaná.`
-      );
-    } else {
-      this.showNotification(
-        `Objednávka „${created.packageName}“ je uložená iba v tomto zariadení. Odošle sa až po prihlásení v Môj prípad.`
-      );
     }
+    void this.deliver(created, trap);
     return created;
+  }
+
+  /** Zhrnutie do dopytu. Bez potvrdeného výpočtu je prázdne, aby sa neodosielali predvolené hodnoty kalkulačky. */
+  confirmedCaseSummary(): string {
+    return this.hasConfirmedCalculation()
+      ? `${this.lastResult().classificationTitle} (zadržanie dňa ${formatCaseDate(this.activeInput().retentionDate)})`
+      : '';
+  }
+
+  resend(record: SubmissionRecord): void {
+    void this.deliver(record);
+  }
+
+  private async deliver(record: SubmissionRecord, trap = ''): Promise<void> {
+    const sent = await this.outbox.send(record, trap);
+    const order = submissionKind(record) === 'objednavka';
+    this.showNotification(
+      sent
+        ? order
+          ? 'Nezáväzná objednávka je odoslaná. Ozveme sa vám s potvrdením.'
+          : 'Dopyt je odoslaný. Ozveme sa vám.'
+        : `${order ? 'Objednávku' : 'Dopyt'} sa nepodarilo odoslať. Pošlite nám správu zo svojho e-mailu.`
+    );
   }
 
   toggleSecondStartChecklist(itemId: string): void {
@@ -542,6 +568,7 @@ export class CaseState {
     this.state.set(fresh);
     if (this.isBrowser) {
       window.localStorage.removeItem(STORAGE_KEY);
+      this.outbox.clear();
     }
     this.syncCaseToCloud();
     this.showNotification('Lokálne údaje z prehliadača boli vymazané a prípad bol resetovaný.');

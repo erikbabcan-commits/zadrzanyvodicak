@@ -19,7 +19,7 @@ import { RetentionReason } from '../core/legal-data';
             <span aria-hidden="true">·</span>
             <span>Zákon č. 8/2009 Z. z. o cestnej premávke</span>
             <span aria-hidden="true">·</span>
-            <span>Aktualizované pre rok 2026</span>
+            <span>Údaje k 5. 12. 2026</span>
           </div>
 
           <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
@@ -27,7 +27,7 @@ import { RetentionReason } from '../core/legal-data';
             <div class="flex flex-col justify-between lg:col-span-7">
               <div>
                 <h1 class="font-serif-editorial text-[clamp(1.85rem,4vw,3.5rem)] text-[#0F1D36] font-semibold tracking-tight leading-[1.12]">
-                  Zadržali vám vodičský preukaz? Zistite presný zákonný postup od prvého dňa až po návrat za volant.
+                  Zadržali vám vodičský preukaz? Zorientujte sa v možných krokoch od prvého dňa až po vrátenie preukazu.
                 </h1>
                 <p class="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700">
                   Zorientujte sa v možných postupoch podľa § 70, § 71 a § 289 Trestného zákona, v príkladoch nákladov a vzoroch podaní. Lehoty, prípadné upustenie od zákazu a povinnosti overte podľa rozhodnutia a s odborníkom.

@@ -55,7 +55,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 22 zákona o priestupkoch',
     readTimeMinutes: 6,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Aj nižšia nameraná hodnota alkoholu môže viesť k sankciám. Právna kvalifikácia a ďalšie povinnosti závisia od okolností a dôkazov; samotná hodnota automaticky nevylučuje trestnoprávne posúdenie.',
     warningNote:
       'Na Slovensku platí prísna nulová tolerancia alkoholu za volantom. Správny orgán posudzuje každý prípad individuálne a výsledok konania nemožno vopred zaručiť.',
@@ -110,7 +110,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: '§ 289 Trestného zákona č. 300/2005 Z. z.',
     readTimeMinutes: 7,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Vyššia nameraná hodnota alkoholu alebo odmietnutie vyšetrenia môže viesť k podozreniu z trestného činu podľa § 289 Trestného zákona. Rozhodujú zákonné podmienky a okolnosti konkrétneho prípadu, nie samotná orientačná hranica.',
     warningNote:
       'Podozrenie neznamená odsúdenie ani automatický zápis v registri trestov. V trestnej veci odporúčame individuálnu konzultáciu s obhajcom.',
@@ -151,14 +151,14 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
   },
   {
     slug: 'nezaplatena-blokova-pokuta-71',
-    title: 'Zadržaný vodičák pre nezaplatenú blokovú pokutu (§ 71): Ako ho získať späť za pár dní',
+    title: 'Zadržaný vodičák pre nezaplatenú blokovú pokutu (§ 71): Postup vrátenia po úhrade',
     metaDescription:
       'Postup pri zadržaní preukazu podľa § 71 pre nezaplatenú blokovú pokutu. Lehotu úhrady a spôsob vrátenia overte podľa dokladov a u príslušného orgánu.',
     category: 'pokuty',
     categoryLabel: 'Pokuty & exekúcie',
     legalBasis: '§ 71 ods. 1 až 8 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 4,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Zadržanie vodičského preukazu podľa § 71 nie je zákazom činnosti. Slúži len ako dočasné zabezpečenie úhrady blokovej pokuty, s ktorou ste na mieste súhlasili, ale nemali ste pri sebe dostatočnú hotovosť alebo funkčnú platobnú kartu.',
     warningNote:
       'Pri zadržaní podľa § 71 ods. 1 zákon rozlišuje úhradu v 15-dňovej lehote uvedenej v potvrdení a neskoršiu úhradu. Splatnosť pokuty si overte aj na doklade a ďalší postup u príslušného orgánu.',
@@ -194,12 +194,12 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     slug: 'vratenie-vodicaku-po-polovici-zakazu',
     title: 'Žiadosť o vrátenie vodičského preukazu po polovici zákazu činnosti (1/2 trestu)',
     metaDescription:
-      'Kompletný návod, kedy a ako podať žiadosť o podmienečné upustenie od výkonu zvyšku zákazu činnosti podľa § 14 zákona o priestupkoch a § 69 Trestného zákona.',
+      'Prehľad, kedy a ako možno požiadať o upustenie od zvyšku zákazu činnosti (§ 14 ods. 3 zákona o priestupkoch a § 69 Trestného zákona).',
     category: 'lehoty',
     categoryLabel: 'Lehoty & vrátenie VP',
     legalBasis: '§ 14 ods. 3 zákona č. 372/1990 Zb. · § 69 Trestného zákona',
     readTimeMinutes: 5,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Po vykonaní polovice zákazu môže byť pri splnení zákonných podmienok možné požiadať o upustenie od jeho zvyšku. V priestupkovom a trestnom konaní platia odlišné pravidlá a výnimky; o treste rozhoduje súd podmienečne.',
     warningNote:
       'Na vyhovenie neexistuje automatický právny nárok. Zákon obsahuje aj výnimky vrátane niektorých predchádzajúcich postihov; podmienky a príslušnosť orgánu overte s odborníkom.',
@@ -246,7 +246,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Psychotesty & autoškola',
     legalBasis: '§ 89, § 90 a § 91 ods. 4 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 5,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Vodiči si často zamieňajú jednorazové psychotesty s viacdňovým odborným poradenstvom. Ak vám dopravný inšpektorát nariadil obe povinnosti, zlé načasovanie môže oddialiť vrátenie vodičského preukazu o celé mesiace.',
     warningNote:
       'Odborné poradenstvo môže vykonávať len certifikovaný dopravný psychológ zapísaný v príslušnom zozname. Overte si certifikát pracoviska vopred.',
@@ -289,7 +289,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Lehoty & vrátenie VP',
     legalBasis: '§ 91 ods. 3 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 5,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Podľa § 91 ods. 3 ide o situáciu, keď držiteľ vodičského oprávnenia poruší pravidlá závažným spôsobom, hoci ich v predchádzajúcich 12 mesiacoch už dvakrát závažným spôsobom porušil. Rozhoduje konkrétne zákonné vymedzenie skutkov, spôsob ich započítania a prípadné prechodné pravidlá.',
     warningNote:
       'Lehoty na splnenie uložených povinností sú záväzné — pri ich zmeškaní hrozí odobratie vodičského oprávnenia až do preukázania spôsobilosti.',
@@ -325,7 +325,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Pokuty & exekúcie',
     legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 43a až § 43d Exekučného poriadku',
     readTimeMinutes: 4,
-    updatedLabel: 'Aktualizované 2026',
+    updatedLabel: 'Údaje k 5. 12. 2026',
     lead: 'Súdny exekútor môže vydať príkaz na zadržanie vodičského preukazu najmä pri vymáhaní dlžného výživného. Dopravný inšpektorát v takom prípade len vykonáva príkaz exekútora a sám o zrušení zadržania rozhodnúť nemôže.',
     warningNote:
       'Možné výnimky, napríklad súvislosť vodičského preukazu s príjmom povinného, závisia od konkrétneho druhu exekúcie a zákonných podmienok. Svoje okolnosti preukážte príslušnému orgánu a poraďte sa s odborníkom.',
@@ -361,8 +361,8 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
     categoryLabel: 'Alkohol & § 289 TZ',
     legalBasis: 'Nulová tolerancia (0,00 ‰) · § 4 zákona č. 8/2009 Z. z.',
     readTimeMinutes: 4,
-    updatedLabel: 'Aktualizované 2026',
-    lead: 'Veľká časť zadržaných vodičských preukazov na Slovensku nevzniká pri jazde priamo z baru, ale nasledujúce ráno cestou do práce. Vodič sa cíti triezvy a vyspatý, no pečeň ešte nedokončila odbúravanie večerného alkoholu.',
+    updatedLabel: 'Údaje k 5. 12. 2026',
+    lead: 'Časť prípadov zadržania vodičského preukazu súvisí so zostatkovým alkoholom nasledujúce ráno. Vodič sa môže cítiť triezvy a vyspatý, no organizmus ešte nedokončil odbúravanie alkoholu.',
     warningNote:
       'Online kalkulačka ani osobný alkohol tester nezaručujú nulovú hladinu ani bezpečnú jazdu. Ak máte pochybnosti, neveďte vozidlo a zvoľte iný spôsob dopravy.',
     sections: [

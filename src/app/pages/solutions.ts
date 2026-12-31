@@ -158,7 +158,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
               Preskúšanie odbornej spôsobilosti, doškoľovacie kurzy a kondičné jazdy
             </h2>
             <p class="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600">
-              Pri zákaze činnosti od 2 rokov alebo pri pravidle 3 závažných priestupkov za 12 mesiacov (§ 91 zákona č. 8/2009 Z. z.) nariaďuje dopravný inšpektorát preskúšanie z pravidiel cestnej premávky (nové elektronické testy MV SR) a praktickú jazdu. Po dlhšej prestávke odporúčame aj 2–4 kondičné jazdy pre bezpečný návrat.
+              Pri zákaze činnosti alebo pri troch závažných porušeniach v lehote 12 mesiacov môže orgán podľa § 91 zákona č. 8/2009 Z. z. rozhodnúť o preskúšaní odbornej spôsobilosti (elektronické testy a praktická jazda); presný rozsah určuje rozhodnutie. Po dlhšej prestávke odporúčame aj 2–4 kondičné jazdy pre bezpečný návrat.
             </p>
           </div>
 

@@ -162,7 +162,7 @@ import { SeoMeta } from '../core/seo-meta';
         <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           <div class="lg:col-span-8">
             <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Potrebujete presný výpočet pre svoj prípad?
+              Potrebujete orientačný prehľad pre svoj prípad?
             </div>
             <h2 class="mt-1 font-serif-editorial text-2xl font-semibold">
               Prepojte právne informácie s našimi bezplatnými kalkulačkami

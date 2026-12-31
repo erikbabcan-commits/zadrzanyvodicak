@@ -58,12 +58,12 @@ const DRINK_PRESETS: DrinkPreset[] = [
           <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 rounded-lg border border-[#E5E0D5] bg-white p-1 self-start shrink-0">
             <a
               routerLink="/kalkulacka"
-              class="rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#0F1D36] whitespace-nowrap shrink-0"
+              class="inline-flex items-center rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#0F1D36] whitespace-nowrap shrink-0"
             >
               Kalkulačka vrátenia VP
             </a>
             <span
-              class="rounded-md bg-[#0F1D36] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+              class="inline-flex min-h-11 items-center rounded-md bg-[#0F1D36] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
             >
               Zostatkový alkohol
             </span>
@@ -164,7 +164,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                 type="time"
                 [value]="startTime()"
                 (change)="onStartTimeChange($event)"
-                class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1.5 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -176,7 +176,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                 id="drinking-hours"
                 [value]="drinkingDurationHours()"
                 (change)="onDurationChange($event)"
-                class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1.5 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               >
                 <option value="1">1 hodina</option>
                 <option value="2">2 hodiny</option>
@@ -237,7 +237,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                       (click)="adjustDrink(preset.id, -1)"
                       [disabled]="qty === 0"
                       aria-label="Odobrať nápoj"
-                      class="flex h-7 w-7 items-center justify-center rounded border border-[#E5E0D5] bg-[#FBF9F5] text-sm font-semibold text-[#0F1D36] hover:border-[#0F1D36] disabled:opacity-40"
+                      class="flex h-7 w-7 items-center justify-center rounded border border-[#0F1D36]/60 bg-[#FBF9F5] text-sm font-semibold text-[#0F1D36] hover:border-[#0F1D36] disabled:opacity-40"
                     >
                       −
                     </button>
@@ -248,7 +248,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                       type="button"
                       (click)="adjustDrink(preset.id, 1)"
                       aria-label="Pridať nápoj"
-                      class="flex h-7 w-7 items-center justify-center rounded border border-[#E5E0D5] bg-[#FBF9F5] text-sm font-semibold text-[#0F1D36] hover:border-[#0F1D36]"
+                      class="flex h-7 w-7 items-center justify-center rounded border border-[#0F1D36]/60 bg-[#FBF9F5] text-sm font-semibold text-[#0F1D36] hover:border-[#0F1D36]"
                     >
                       +
                     </button>
@@ -485,7 +485,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
 
               <a
                 routerLink="/riesenia"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/50 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
               >
                 <mat-icon class="text-[18px] shrink-0">verified</mat-icon>
                 <span>Porovnať alkohol testery</span>
@@ -493,7 +493,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
 
               <a
                 routerLink="/poradna/zostatkovy-alkohol-rano-po-oslave"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-center text-xs font-semibold text-stone-200 transition-colors hover:bg-white/10"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/50 px-4 py-2.5 text-center text-xs font-semibold text-stone-200 transition-colors hover:bg-white/10"
               >
                 <mat-icon class="text-[18px] shrink-0">menu_book</mat-icon>
                 <span>Prečo káva nezrýchľuje odbúravanie</span>

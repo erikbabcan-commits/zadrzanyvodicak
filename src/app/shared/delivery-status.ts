@@ -24,7 +24,7 @@ import { OutboxService, submissionKind, SubmissionRecord } from '../core/outbox.
             <div class="font-semibold">{{ isOrder() ? 'Objednávku sa nepodarilo odoslať, zatiaľ sme ju nedostali.' : 'Dopyt sa nepodarilo odoslať, zatiaľ sme ho nedostali.' }}</div>
             <div class="mt-2 flex flex-wrap gap-2">
               <a [href]="mailto()" class="rounded-md bg-[#0F1D36] px-3 py-2 font-semibold text-white">Poslať z môjho e-mailu</a>
-              <button type="button" (click)="caseState.resend(record())" class="rounded-md border border-[#0F1D36]/30 bg-white px-3 py-2 font-semibold text-[#0F1D36]">Skúsiť znova</button>
+              <button type="button" (click)="caseState.resend(record())" class="rounded-md border border-[#0F1D36]/60 bg-white px-3 py-2 font-semibold text-[#0F1D36]">Skúsiť znova</button>
             </div>
           </div>
         }

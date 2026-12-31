@@ -36,6 +36,17 @@
     text-wrap: balance;
   }
 
+  /* Dotykové ciele aspoň 44 × 44 px na všetkých stránkach; odkazy vo vete sú výnimka. */
+  main :is(button, select, summary, [role="button"], input:not([type="checkbox"], [type="radio"], [type="hidden"])),
+  main a:is(.inline-flex, .flex),
+  main label:has(> input:is([type="checkbox"], [type="radio"])) {
+    min-height: 2.75rem;
+  }
+
+  main button {
+    min-width: 2.75rem;
+  }
+
   .font-mono-tabular {
     font-family: 'JetBrains Mono', monospace;
     font-variant-numeric: tabular-nums;

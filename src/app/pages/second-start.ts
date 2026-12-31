@@ -123,7 +123,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
           </div>
           <a
             href="#banery"
-            class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
           >
             <mat-icon class="text-[16px]">download</mat-icon>
             <span>Stiahnuť banery a logo</span>
@@ -171,8 +171,8 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               (keydown.space)="caseState.toggleSecondStartChecklist(item.id)"
               [class]="
                 isDone
-                  ? 'cursor-pointer rounded-xl border border-[#166534]/40 bg-white p-5 transition-colors'
-                  : 'cursor-pointer rounded-xl border border-[#E5E0D5] bg-white p-5 transition-colors hover:border-[#0F1D36]/50'
+                  ? 'cursor-pointer rounded-xl border border-[#166534] bg-white p-5 transition-colors'
+                  : 'cursor-pointer rounded-xl border border-[#0F1D36]/60 bg-white p-5 transition-colors hover:border-[#0F1D36]'
               "
             >
               <div class="flex items-start justify-between gap-4">
@@ -270,7 +270,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               Cenu, zľavu alebo platbu na časti určuje každé pracovisko samo. Opýtajte sa na ne priamo v ambulancii ešte pred objednaním.
             </p>
             <div class="mt-4 border-t border-[#E5E0D5] pt-3 text-xs">
-              <a routerLink="/odbornici" class="font-semibold text-[#B45309] hover:text-[#92400E]">
+              <a routerLink="/odbornici" class="inline-flex items-center font-semibold text-[#B45309] hover:text-[#92400E]">
                 Prejsť na odborníkov →
               </a>
             </div>
@@ -353,7 +353,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 </span>
                 <a
                   routerLink="/riesenia"
-                  class="text-xs font-semibold text-[#B45309] hover:text-[#92400E] whitespace-nowrap shrink-0"
+                  class="inline-flex items-center text-xs font-semibold text-[#B45309] hover:text-[#92400E] whitespace-nowrap shrink-0"
                 >
                   Celý prehľad riešení →
                 </a>
@@ -471,7 +471,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               <a
                 href="/brand/logo-mark-light.svg"
                 download="zadrzanyvodicak-logo-znak-svetle.svg"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
               >
                 <mat-icon class="text-[15px]">download</mat-icon>
                 <span>SVG (svetlé)</span>
@@ -479,7 +479,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               <a
                 href="/brand/logo-mark-512.png"
                 download="zadrzanyvodicak-logo-512x512.png"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F1D36]"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F1D36]"
               >
                 <mat-icon class="text-[15px]">image</mat-icon>
                 <span>PNG 512 px</span>
@@ -513,7 +513,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                 <a
                   href="/brand/logo-horizontal.png"
                   download="zadrzanyvodicak-logo-horizontalne.png"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
                 >
                   <mat-icon class="text-[15px]">image</mat-icon>
                   <span>Stiahnuť PNG</span>
@@ -553,7 +553,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                   <a
                     [href]="banner.downloadSrc"
                     [attr.download]="banner.fileName"
-                    class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#0F1D36]/20 bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-[#0F1D36] hover:text-white"
+                    class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-[#0F1D36] hover:text-white"
                   >
                     <mat-icon class="text-[16px]">download</mat-icon>
                     <span>Stiahnuť baner ({{ banner.format }})</span>
@@ -604,7 +604,7 @@ export class SecondStartPage {
     const base =
       'flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors ';
     if (selected === undefined) {
-      return base + 'border-[#E5E0D5] bg-[#FBF9F5] text-[#0F1D36] hover:border-[#0F1D36]';
+      return base + 'border-[#0F1D36]/60 bg-[#FBF9F5] text-[#0F1D36] hover:border-[#0F1D36]';
     }
     if (optionIndex === correctIndex) {
       return base + 'border-[#166534] bg-emerald-50 font-semibold text-[#166534]';
@@ -612,6 +612,6 @@ export class SecondStartPage {
     if (selected === optionIndex) {
       return base + 'border-[#991B1B] bg-red-50 font-semibold text-[#991B1B]';
     }
-    return base + 'border-[#E5E0D5] bg-white text-slate-500';
+    return base + 'border-[#0F1D36]/60 bg-white text-slate-500';
   }
 }

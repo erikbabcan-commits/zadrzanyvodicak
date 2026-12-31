@@ -64,7 +64,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
             [class]="
               selectedPackageId() === 'basic_49'
                 ? 'cursor-pointer rounded-xl border-2 border-[#0F1D36] bg-white p-6 shadow-sm'
-                : 'cursor-pointer rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50'
+                : 'cursor-pointer rounded-xl border border-[#0F1D36]/60 bg-white p-6 transition-colors hover:border-[#0F1D36]'
             "
           >
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
@@ -116,7 +116,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
             [class]="
               selectedPackageId() === 'complete_99'
                 ? 'cursor-pointer rounded-xl border-2 border-[#B45309] bg-white p-6 shadow-sm'
-                : 'cursor-pointer rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#B45309]/50'
+                : 'cursor-pointer rounded-xl border border-[#0F1D36]/60 bg-white p-6 transition-colors hover:border-[#B45309]'
             "
           >
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-4">
@@ -191,7 +191,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   [class]="
                     selectedPackageId() === 'basic_49'
                       ? 'rounded-lg border-2 border-[#0F1D36] bg-[#FBF9F5] p-3 text-left'
-                      : 'rounded-lg border border-[#E5E0D5] bg-white p-3 text-left'
+                      : 'rounded-lg border border-[#0F1D36]/60 bg-white p-3 text-left'
                   "
                 >
                   <div class="text-xs font-semibold text-[#0F1D36]">Štandard</div>
@@ -204,7 +204,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   [class]="
                     selectedPackageId() === 'complete_99'
                       ? 'rounded-lg border-2 border-[#B45309] bg-[#FBF9F5] p-3 text-left'
-                      : 'rounded-lg border border-[#E5E0D5] bg-white p-3 text-left'
+                      : 'rounded-lg border border-[#0F1D36]/60 bg-white p-3 text-left'
                   "
                 >
                   <div class="text-xs font-semibold text-[#B45309]">Kompletný servis</div>
@@ -212,7 +212,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                 </button>
               </div>
 
-                <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-xs text-slate-700">
+                <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] p-3 text-xs text-slate-700">
                   <input
                     type="checkbox"
                     [checked]="interestedInLawyer()"
@@ -234,7 +234,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   formControlName="clientName"
                   maxlength="120"
                   placeholder="napr. Ing. Martin Bielik"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
 
@@ -249,7 +249,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                     formControlName="clientPhone"
                     maxlength="40"
                     placeholder="+421 90X XXX XXX"
-                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -262,7 +262,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                     formControlName="clientEmail"
                     maxlength="160"
                     placeholder="meno@email.sk"
-                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                 </div>
               </div>
@@ -274,7 +274,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                 <select
                   id="ord-region"
                   formControlName="region"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 >
                   @for (reg of regions; track reg) {
                     <option [value]="reg">{{ reg }}</option>
@@ -291,7 +291,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
                   rows="3"
                   formControlName="caseSummary"
                   maxlength="2000"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 ></textarea>
               </div>
 

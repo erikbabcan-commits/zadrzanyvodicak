@@ -162,10 +162,12 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
         <div class="relative overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#0F1D36] shadow-sm">
           <img
             src="/banners/hero-services-banner.jpg"
+            srcset="/banners/hero-services-banner-640.webp 640w, /banners/hero-services-banner-960.webp 960w, /banners/hero-services-banner-1600.webp 1600w"
+            sizes="(min-width: 1200px) 1152px, 100vw"
             alt="Otvorená slovenská cesta na úsvite — symbol prehľadného návratu k vodičskému preukazu"
             width="1600"
             height="900"
-            loading="eager"
+            loading="lazy"
             class="h-[220px] w-full object-cover sm:h-[290px] lg:h-[340px]"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#0F1D36]/92 via-[#0F1D36]/45 to-transparent"></div>

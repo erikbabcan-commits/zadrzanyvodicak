@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -11,7 +12,7 @@ import { LoadingSpinner } from './shared/loading-spinner';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatIconModule, LoadingSpinner],
+  imports: [A11yModule, RouterOutlet, RouterLink, RouterLinkActive, MatIconModule, LoadingSpinner],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

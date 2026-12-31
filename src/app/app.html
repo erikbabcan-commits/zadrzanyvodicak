@@ -1,12 +1,12 @@
 <div class="min-h-[100dvh] w-full flex flex-col bg-[#FBF9F5] text-[#0F1D36]">
   <!-- Strict 3-Zone One-Row Top Bar Contract (no-print) -->
   <header class="no-print sticky top-0 z-30 border-b border-[#E5E0D5] bg-[#FBF9F5]/95 backdrop-blur-xs">
-    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 py-2 sm:gap-5 sm:px-6 sm:py-3.5 xl:gap-8">
+    <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-2 px-4 py-2 sm:gap-5 sm:px-6 sm:py-3.5 lg:py-2.5">
       <!-- Zone 1: Clean Brand Lockup (Circular Road + § Emblem + Wordmark) -->
       <a
         routerLink="/"
         (click)="closeMobileMenu()"
-        class="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 group"
+        class="inline-flex min-h-11 items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 group"
       >
         <img
           src="/brand/logo-mark.svg"
@@ -21,53 +21,53 @@
       </a>
 
       <!-- Zone 2: Single-line navigation links -->
-      <nav aria-label="Hlavná navigácia" class="hidden lg:flex items-center gap-3 xl:gap-4 text-[13px] font-medium text-slate-700">
+      <nav aria-label="Hlavná navigácia" class="hidden lg:flex items-center gap-3 xl:gap-3.5 text-[13px] font-medium text-slate-700">
         <a
           routerLink="/dokumenty"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Dokumenty
         </a>
         <a
           routerLink="/druhy-start"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Druhý štart
         </a>
         <a
           routerLink="/kalkulacka"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Kalkulačka
         </a>
         <a
           routerLink="/odbornici"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Odborníci
         </a>
         <a
           routerLink="/poradna"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Poradňa
         </a>
         <a
           routerLink="/riesenia"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Riešenia
         </a>
         <a
           routerLink="/sluzby"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Služby
         </a>
@@ -79,7 +79,7 @@
           routerLink="/moj-pripad"
           (click)="closeMobileMenu()"
           aria-label="Môj prípad"
-          class="inline-flex h-11 lg:h-9 items-center gap-1.5 rounded-lg bg-[#0F1D36] px-2.5 sm:px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D] whitespace-nowrap shrink-0"
+          class="inline-flex h-11 items-center gap-1.5 rounded-lg bg-[#0F1D36] px-2.5 sm:px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D] whitespace-nowrap shrink-0"
         >
           <mat-icon class="text-[16px] min-[360px]:max-sm:hidden!">folder_special</mat-icon>
           <span class="max-[359px]:hidden">Môj prípad</span>
@@ -92,7 +92,7 @@
             [disabled]="caseState.firebase.authLoading()"
             title="Prihlásiť sa cez Google účet"
             aria-label="Prihlásiť sa cez Google"
-            class="hidden sm:inline-flex h-9 items-center gap-2 rounded-lg border border-[#E5E0D5] bg-white px-3 text-xs font-semibold text-[#0F1D36] shadow-xs transition-all hover:border-[#0F1D36]/40 hover:bg-[#FBF9F5] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+            class="hidden sm:inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-[#0F1D36] bg-white px-3 text-xs font-semibold text-[#0F1D36] shadow-xs transition-all hover:bg-[#FBF9F5] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -106,7 +106,7 @@
           </button>
         } @else {
           <div
-            class="hidden sm:inline-flex h-9 items-center gap-2 rounded-lg border border-[#E5E0D5] bg-white pl-2 pr-1 text-xs text-[#0F1D36] shadow-xs whitespace-nowrap shrink-0"
+            class="hidden sm:inline-flex h-11 items-center gap-2 rounded-lg border border-[#0F1D36] bg-white pl-2 text-xs text-[#0F1D36] shadow-xs whitespace-nowrap shrink-0"
           >
             <span class="relative inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#B45309] text-[11px] font-bold text-white shrink-0">
               @if (caseState.firebase.currentUser()?.photoURL; as photo) {
@@ -127,7 +127,7 @@
               (click)="signOutFromHeader()"
               title="Odhlásiť sa z Google účtu"
               aria-label="Odhlásiť sa z Google účtu"
-              class="inline-flex h-7 items-center gap-1 rounded-md border border-transparent px-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#991B1B]/25 hover:bg-red-50 hover:text-[#991B1B] cursor-pointer whitespace-nowrap shrink-0"
+              class="-my-px -mr-px inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-transparent px-2 text-xs font-semibold text-slate-700 transition-colors hover:border-[#991B1B] hover:bg-red-50 hover:text-[#991B1B] cursor-pointer whitespace-nowrap shrink-0"
             >
               <mat-icon class="text-[15px]">logout</mat-icon>
               <span class="lg:max-xl:hidden">Odhlásiť sa</span>
@@ -140,7 +140,7 @@
           (click)="toggleMobileMenu()"
           [attr.aria-expanded]="mobileMenuOpen()"
           aria-label="Otvoriť mobilné menu"
-          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E5E0D5] bg-white text-[#0F1D36] lg:hidden"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#0F1D36] bg-white text-[#0F1D36] lg:hidden"
         >
           <mat-icon class="text-[20px]">{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
         </button>
@@ -155,7 +155,7 @@
             type="button"
             (click)="signInFromHeader()"
             [disabled]="caseState.firebase.authLoading()"
-            class="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
+            class="mb-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36] bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60"
           >
             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -178,7 +178,7 @@
             <button
               type="button"
               (click)="signOutFromHeader()"
-              class="inline-flex items-center gap-1 rounded-md border border-[#991B1B]/25 bg-white px-2.5 py-1 text-xs font-semibold text-[#991B1B] shrink-0 ml-2"
+              class="inline-flex min-h-11 items-center gap-1 rounded-md border border-[#991B1B] bg-white px-2.5 py-1 text-xs font-semibold text-[#991B1B] shrink-0 ml-2"
             >
               <mat-icon class="text-[14px]">logout</mat-icon>
               <span>Odhlásiť sa</span>
@@ -187,15 +187,15 @@
         }
 
         <div class="flex flex-col divide-y divide-[#E5E0D5]/60 text-sm font-medium text-[#0F1D36]">
-          <a routerLink="/dokumenty" (click)="closeMobileMenu()" class="py-2.5">Dokumenty</a>
-          <a routerLink="/druhy-start" (click)="closeMobileMenu()" class="py-2.5">Druhý štart</a>
-          <a routerLink="/kalkulacka" (click)="closeMobileMenu()" class="py-2.5">Kalkulačka</a>
-          <a routerLink="/alkohol-kalkulacka" (click)="closeMobileMenu()" class="py-2.5">Kalkulačka alkoholu</a>
-          <a routerLink="/odbornici" (click)="closeMobileMenu()" class="py-2.5">Odborníci</a>
-          <a routerLink="/poradna" (click)="closeMobileMenu()" class="py-2.5">Poradňa</a>
-          <a routerLink="/riesenia" (click)="closeMobileMenu()" class="py-2.5">Riešenia</a>
-          <a routerLink="/sluzby" (click)="closeMobileMenu()" class="py-2.5">Služby</a>
-          <a routerLink="/moj-pripad" (click)="closeMobileMenu()" class="py-2.5 font-semibold text-[#B45309]">
+          <a routerLink="/dokumenty" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Dokumenty</a>
+          <a routerLink="/druhy-start" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Druhý štart</a>
+          <a routerLink="/kalkulacka" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Kalkulačka</a>
+          <a routerLink="/alkohol-kalkulacka" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Kalkulačka alkoholu</a>
+          <a routerLink="/odbornici" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Odborníci</a>
+          <a routerLink="/poradna" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Poradňa</a>
+          <a routerLink="/riesenia" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Riešenia</a>
+          <a routerLink="/sluzby" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5">Služby</a>
+          <a routerLink="/moj-pripad" (click)="closeMobileMenu()" class="flex min-h-11 items-center py-2.5 font-semibold text-[#B45309]">
             Môj prípad
           </a>
         </div>
@@ -205,7 +205,7 @@
             <button
               type="button"
               (click)="triggerPwaInstall()"
-              class="flex w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/20 bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
+              class="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36] bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
             >
               <mat-icon class="text-[17px] text-[#B45309]">install_mobile</mat-icon>
               <span>Nainštalovať aplikáciu na plochu</span>
@@ -264,8 +264,8 @@
   <!-- Quiet Editorial Legal Footer (no-print) -->
   <footer class="no-print border-t border-[#E5E0D5] bg-white py-8 sm:py-10 text-xs text-slate-600 pb-[max(2rem,env(safe-area-inset-bottom))]">
     <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
-        <div class="md:col-span-5">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
           <div class="inline-flex items-center gap-2.5">
             <img
               src="/brand/logo-mark.svg"
@@ -283,23 +283,23 @@
           </p>
         </div>
 
-        <div class="md:col-span-3">
+        <div class="lg:col-span-5">
           <div class="font-semibold text-[#0F1D36]">Sekcie portálu</div>
-          <ul class="mt-2.5 space-y-1.5">
-            <li><a routerLink="/kalkulacka" class="hover:text-[#0F1D36]">Kalkulačka vrátenia vodičáku</a></li>
-            <li><a routerLink="/alkohol-kalkulacka" class="hover:text-[#0F1D36]">Kalkulačka zostatkového alkoholu</a></li>
-            <li><a routerLink="/dokumenty" class="hover:text-[#0F1D36]">Všeobecné vzory podaní (9–19 €)</a></li>
-            <li><a routerLink="/odbornici" class="hover:text-[#0F1D36]">Odborníci (pre vodičov zadarmo)</a></li>
-            <li><a routerLink="/odbornici" fragment="pre-odbornikov" class="hover:text-[#0F1D36]">Pre odborníkov a firmy</a></li>
-            <li><a routerLink="/sluzby" class="hover:text-[#0F1D36]">Balíky asistencie (49 € a 99 €)</a></li>
-            <li><a routerLink="/poradna" class="hover:text-[#0F1D36]">Poradňa a sprievodcovia</a></li>
-            <li><a routerLink="/riesenia" class="hover:text-[#0F1D36]">Alkohol testery a náhradná doprava</a></li>
-            <li><a routerLink="/druhy-start" class="hover:text-[#0F1D36]">Projekt Druhý štart za volantom</a></li>
-            <li><a routerLink="/moj-pripad" class="font-semibold text-[#0F1D36] hover:text-[#B45309]">Môj prípad — časová os a dokumenty</a></li>
+          <ul class="mt-1 grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+            <li><a routerLink="/kalkulacka" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Kalkulačka vrátenia vodičáku</a></li>
+            <li><a routerLink="/alkohol-kalkulacka" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Kalkulačka zostatkového alkoholu</a></li>
+            <li><a routerLink="/dokumenty" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Všeobecné vzory podaní (9–19 €)</a></li>
+            <li><a routerLink="/odbornici" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Odborníci (pre vodičov zadarmo)</a></li>
+            <li><a routerLink="/odbornici" fragment="pre-odbornikov" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Pre odborníkov a firmy</a></li>
+            <li><a routerLink="/sluzby" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Balíky asistencie (49 € a 99 €)</a></li>
+            <li><a routerLink="/poradna" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Poradňa a sprievodcovia</a></li>
+            <li><a routerLink="/riesenia" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Alkohol testery a náhradná doprava</a></li>
+            <li><a routerLink="/druhy-start" class="inline-flex min-h-11 items-center hover:text-[#0F1D36] hover:underline underline-offset-4">Projekt Druhý štart za volantom</a></li>
+            <li><a routerLink="/moj-pripad" class="inline-flex min-h-11 items-center font-semibold text-[#0F1D36] hover:text-[#B45309] hover:underline underline-offset-4">Môj prípad — časová os a dokumenty</a></li>
           </ul>
         </div>
 
-        <div class="md:col-span-4">
+        <div class="lg:col-span-3">
           <div class="font-semibold text-[#0F1D36]">Právne vymedzenie a ochrana súkromia</div>
           <p class="mt-2.5 leading-relaxed text-slate-500">
             Portál prevádzkuje EB-EU s. r. o. (IČO: 51226511), ktorá nie je advokátskou kanceláriou, neposkytuje právne služby a nie je platiteľom DPH. Právne služby poskytuje a účtuje priamo nezávislý advokát zapísaný v Slovenskej advokátskej komore. Výpočty a vzory sú iba informatívne. Údaje v sekcii Môj prípad sú uložené vo vašom zariadení alebo po prihlásení cez Google bezpečne vo vašom účte.
@@ -307,16 +307,16 @@
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col justify-between gap-2 border-t border-[#E5E0D5] pt-6 text-[11px] text-slate-500 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-1 border-t border-[#E5E0D5] pt-6 text-[11px] text-slate-500">
         <span>© 2026 zadrzanyvodicak.sk · Všetky práva vyhradené</span>
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-x-3">
           <span>Legislatívny rámec SR (2026) · Nezávislý portál pre vodičov</span>
           <span aria-hidden="true">·</span>
-          <a routerLink="/ochrana-udajov" class="text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline">
+          <a routerLink="/ochrana-udajov" class="inline-flex min-h-11 items-center text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline">
             Ochrana údajov (GDPR)
           </a>
           <span aria-hidden="true">·</span>
-          <a routerLink="/podmienky-pouzivania" class="text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline">
+          <a routerLink="/podmienky-pouzivania" class="inline-flex min-h-11 items-center text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline">
             Podmienky používania
           </a>
           <span aria-hidden="true">·</span>
@@ -324,7 +324,7 @@
             <button
               type="button"
               (click)="signInFromHeader()"
-              class="text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline cursor-pointer"
+              class="inline-flex min-h-11 items-center text-slate-600 hover:text-[#0F1D36] underline-offset-4 hover:underline cursor-pointer"
             >
               Prihlásiť sa cez Google
             </button>
@@ -332,13 +332,13 @@
             <button
               type="button"
               (click)="signOutFromHeader()"
-              class="text-[#991B1B] hover:underline underline-offset-4 cursor-pointer"
+              class="inline-flex min-h-11 items-center text-[#991B1B] hover:underline underline-offset-4 cursor-pointer"
             >
               Odhlásiť sa
             </button>
           }
           <span aria-hidden="true">·</span>
-          <a routerLink="/admin" class="text-slate-500 hover:text-[#0F1D36] underline-offset-4 hover:underline">
+          <a routerLink="/admin" class="inline-flex min-h-11 items-center text-slate-500 hover:text-[#0F1D36] underline-offset-4 hover:underline">
             Správa dopytov (Admin)
           </a>
         </div>

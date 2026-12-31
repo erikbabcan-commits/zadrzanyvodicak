@@ -93,7 +93,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
   {
     id: 'unpaid_fine',
     group: 'obligations',
-    title: 'Nezaplatená bloková pokuta na mieste (§ 71)',
+    title: 'Nezaplatená bloková pokuta na mieste (§\u00a071)',
     icon: 'receipt_long',
     note: 'Lehotu úhrady a spôsob vrátenia si overte podľa dokladov',
     choices: [{ reason: 'unpaid_fine', label: 'Pokuta' }],

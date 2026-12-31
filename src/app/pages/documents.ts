@@ -617,23 +617,6 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
     this.formSignal.set(values);
   }
 
-  fillSampleSlovakData(): void {
-    this.docForm.patchValue({
-      fullName: 'Vzorová Osoba',
-      birthDate: '01.01.1990',
-      address: 'Vzorová 1, 000 00 Mesto',
-      phone: '+421 900 000 000',
-      email: 'vzor@example.com',
-      authorityName: `Okresné riaditeľstvo PZ — Okresný dopravný inšpektorát (${this.caseState.activeInput().region})`,
-      caseNumber: 'VZOR/0000',
-      licenseNumber: 'XX 000000',
-      customArguments: this.getDefaultArgumentsForTemplate(this.selectedTemplateId()),
-      placeAndDate: `V Trnave dňa ${new Date().toLocaleDateString('sk-SK')}`,
-    });
-    this.syncFormSignal();
-    this.caseState.showNotification('Vzorové údaje boli doplnené do formulára.');
-  }
-
   focusIssue(id: string): void {
     if (this.isBrowser) document.getElementById(id)?.focus();
   }
@@ -717,18 +700,5 @@ Navrhujem, aby odvolací orgán napadnuté rozhodnutie o zadržaní vodičského
     this.copied.set(true);
     this.caseState.showNotification('Text podania bol skopírovaný do schránky.');
     window.setTimeout(() => this.copied.set(false), 2500);
-  }
-
-  private getDefaultArgumentsForTemplate(id: DocumentTemplateId): string {
-    if (id === 'return_unpaid_fine_71') {
-      return 'Uveďte skutočný dátum úhrady a priložte doklad o zaplatení. Pred podaním overte všetky údaje a podmienky vrátenia preukazu.';
-    }
-    if (id === 'return_after_ban_70') {
-      return 'Uveďte skutočné okolnosti zadržania a rozhodnutia a iba tie prílohy, ktoré naozaj prikladáte.';
-    }
-    if (id === 'waiver_half_ban_14') {
-      return 'Uveďte pravdivé okolnosti svojho prípadu, dôvody žiadosti a iba podklady, ktoré máte k dispozícii.';
-    }
-    return 'Uveďte iba skutočné okolnosti a konkrétne námietky podľa rozhodnutia. Dôvody odvolania odporúčame overiť s advokátom.';
   }
 }

@@ -192,6 +192,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
           <div class="space-y-2 border-t border-[#E5E0D5] pt-4 text-xs text-slate-700">
             <label class="flex cursor-pointer items-center gap-2.5">
               <input
+                id="full-stomach"
                 type="checkbox"
                 [checked]="fullStomach()"
                 (change)="fullStomach.set(!fullStomach())"
@@ -201,6 +202,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
             </label>
             <label class="flex cursor-pointer items-center gap-2.5">
               <input
+                id="slow-metabolism-safety"
                 type="checkbox"
                 [checked]="slowMetabolismSafety()"
                 (change)="slowMetabolismSafety.set(!slowMetabolismSafety())"

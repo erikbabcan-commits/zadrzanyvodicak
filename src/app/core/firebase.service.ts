@@ -1,3 +1,4 @@
+import './firebase-defaults';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';

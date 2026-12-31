@@ -41,5 +41,9 @@ describe('form fields', () => {
     expect(fields.filter((field) => !field.id && !field.name).map((field) => field.outerHTML)).toEqual([]);
     const ids = fields.map((field) => field.id).filter(Boolean);
     expect(ids).toEqual([...new Set(ids)]);
+    // Zástupný text nie je popis: čítačka obrazovky by pole nevedela pomenovať.
+    const named = (field: HTMLInputElement) =>
+      field.getAttribute('aria-label') || field.getAttribute('aria-labelledby') || field.closest('label') || (field.id && root.querySelector(`label[for="${field.id}"]`));
+    expect(fields.filter((field) => field.getAttribute('aria-hidden') !== 'true' && !named(field)).map((field) => field.outerHTML)).toEqual([]);
   });
 });

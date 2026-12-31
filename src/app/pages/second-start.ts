@@ -183,7 +183,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
                     [class.border-[#166534]]="isDone"
                     [class.bg-[#166534]]="isDone"
                     [class.text-white]="isDone"
-                    [class.border-slate-300]="!isDone"
+                    [class.border-[#0F1D36]/60]="!isDone"
                   >
                     @if (isDone) {
                       <mat-icon class="text-[16px]">check</mat-icon>

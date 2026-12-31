@@ -53,6 +53,19 @@ describe('eight retention categories', () => {
     for (const group of RETENTION_REASON_GROUPS) expect(element(fixture).textContent).toContain(group.label);
   });
 
+  it('puts the categories before the general buttons and gives each its own icon', () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    const root = element(fixture);
+    const last = [...root.querySelectorAll('[data-category]')].at(-1)!;
+    for (const path of ['/kalkulacka', '/moj-pripad']) {
+      const link = root.querySelector(`a[href="${path}"]`)!;
+      expect(last.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(new Set(RETENTION_CATEGORIES.map((c) => c.icon)).size).toBe(8);
+    expect(root.textContent).not.toContain('Okamžitý výpočet');
+  });
+
   it('opens the calculator with exactly the reason the driver clicked', () => {
     const expected = RETENTION_CATEGORIES.flatMap((category) => category.choices.map((choice) => choice.reason));
     const fixture = TestBed.createComponent(HomePage);

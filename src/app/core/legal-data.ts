@@ -48,6 +48,8 @@ export interface RetentionCategory {
   group: RetentionReasonGroup['id'];
   title: string;
   note: string;
+  /** Doplnková ikona Material Icons, význam nesie text. */
+  icon: string;
   /** Pri viacerých možnostiach si vodič vyberie presný dôvod priamo na karte. */
   choices: readonly { reason: RetentionReason; label: string }[];
 }
@@ -56,7 +58,8 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
   {
     id: 'alcohol_low',
     group: 'roadside',
-    title: 'Alkohol do 1,00 ‰ (pod 0,48 mg/l)',
+    title: 'Alkohol do 1,00\u00a0‰ (pod 0,48\u00a0mg/l)',
+    icon: 'local_bar',
     note: 'Možné správne alebo trestné konanie · závisí od okolností',
     choices: [{ reason: 'alcohol', label: 'Alkohol' }],
   },
@@ -64,6 +67,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'alcohol_high_refusal',
     group: 'roadside',
     title: 'Vyššia hodnota alkoholu alebo odmietnutie skúšky',
+    icon: 'no_drinks',
     note: 'Možné trestnoprávne riziko · Individuálne posúdenie podľa § 289',
     choices: [
       { reason: 'alcohol', label: 'Vyššia hodnota' },
@@ -74,6 +78,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'drugs',
     group: 'roadside',
     title: 'Drogy alebo iné návykové látky',
+    icon: 'medication',
     note: 'Posudzuje sa individuálne podľa vyšetrenia a okolností',
     choices: [{ reason: 'drugs', label: 'Drogy' }],
   },
@@ -81,6 +86,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'serious_offense',
     group: 'roadside',
     title: 'Rýchlosť, nehoda alebo iný závažný priestupok',
+    icon: 'speed',
     note: 'Postup závisí od dôvodu zadržania a rozhodnutia',
     choices: [{ reason: 'serious_offense', label: 'Závažný priestupok' }],
   },
@@ -88,6 +94,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'unpaid_fine',
     group: 'obligations',
     title: 'Nezaplatená bloková pokuta na mieste (§ 71)',
+    icon: 'receipt_long',
     note: 'Lehotu úhrady a spôsob vrátenia si overte podľa dokladov',
     choices: [{ reason: 'unpaid_fine', label: 'Pokuta' }],
   },
@@ -95,6 +102,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'rehab_program',
     group: 'obligations',
     title: 'Opakované porušenia, program alebo preskúšanie',
+    icon: 'school',
     note: 'Povinnosti a termíny určuje rozhodnutie podľa § 91',
     choices: [
       { reason: 'rehab_program', label: 'Program alebo preskúšanie' },
@@ -105,6 +113,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'execution',
     group: 'obligations',
     title: 'Exekúcia alebo daňový nedoplatok',
+    icon: 'gavel',
     note: 'Postup závisí od toho, kto príkaz vydal',
     choices: [
       { reason: 'execution', label: 'Exekúcia' },
@@ -115,6 +124,7 @@ export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
     id: 'existing_ban',
     group: 'obligations',
     title: 'Existujúci zákaz, liečenie alebo neplatný preukaz',
+    icon: 'block',
     note: 'Postup závisí od rozhodnutia a stavu preukazu',
     choices: [{ reason: 'existing_ban', label: 'Existujúci zákaz' }],
   },

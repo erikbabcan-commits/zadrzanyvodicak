@@ -1,7 +1,7 @@
 import { inject, Injectable, PLATFORM_ID, signal, computed, DestroyRef, effect, untracked } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Unsubscribe } from 'firebase/firestore';
-import { User } from 'firebase/auth';
+import type { Unsubscribe } from 'firebase/firestore';
+import type { User } from 'firebase/auth';
 import {
   CalculationInput,
   CalculationResult,

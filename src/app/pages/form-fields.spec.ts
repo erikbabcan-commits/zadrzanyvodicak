@@ -23,6 +23,7 @@ describe('form fields', () => {
             isAdmin: signal(false),
             authError: signal(null),
             syncError: signal(null),
+            load: async () => undefined,
           },
         },
       ],

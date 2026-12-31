@@ -1,34 +1,8 @@
-import './firebase-defaults';
-import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, DestroyRef, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
-import {
-  Auth,
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  User,
-} from 'firebase/auth';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  DocumentReference,
-  Firestore,
-  getDoc,
-  getDocFromServer,
-  getFirestore,
-  onSnapshot,
-  query,
-  serverTimestamp,
-  setDoc,
-  Timestamp,
-  Unsubscribe,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
+import type { FirebaseApp } from 'firebase/app';
+import type { Auth, User } from 'firebase/auth';
+import type { DocumentReference, Firestore, Unsubscribe } from 'firebase/firestore';
 import firebaseConfig from '../../../firebase-applet-config.json';
 import {
   DriverCaseState,
@@ -38,6 +12,13 @@ import {
   ServiceOrderStatus,
   ServicePackageOrder,
 } from './legal-data';
+
+type FirebaseSdk = typeof import('./firebase-sdk');
+
+/** Meno databázy, do ktorej Firebase ukladá prihlásenie v prehliadači. */
+const AUTH_DATABASE = 'firebaseLocalStorageDb';
+/** Prvý dotyk stránky. Knižnica sa vtedy stiahne, aby bola pripravená skôr než klik na prihlásenie. */
+const FIRST_TOUCH_EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'focusin', 'scroll'] as const;
 
 export enum OperationType {
   CREATE = 'create',
@@ -70,6 +51,9 @@ export class FirebaseService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
+  /** Knižnica Firebase. Kým nie je stiahnutá, `auth` aj `db` sú prázdne. */
+  private sdk!: FirebaseSdk;
+  private loading: Promise<void> | null = null;
   private app: FirebaseApp | null = null;
   private auth: Auth | null = null;
   private db: Firestore | null = null;
@@ -88,13 +72,61 @@ export class FirebaseService {
 
   constructor() {
     if (this.isBrowser) {
-      this.initializeFirebase();
+      this.scheduleLoad();
     } else {
       this.authReady.set(true);
     }
   }
 
+  /**
+   * Firebase je najväčšia časť webu, preto nebrzdí prvé vykreslenie. Kto tu už bol, môže byť prihlásený,
+   * tomu sa načíta hneď po načítaní stránky. Ostatným pri prvom pohybe, dotyku alebo klávese.
+   */
+  private scheduleLoad(): void {
+    const start = () => {
+      for (const name of FIRST_TOUCH_EVENTS) window.removeEventListener(name, start);
+      void this.load();
+    };
+    for (const name of FIRST_TOUCH_EVENTS) window.addEventListener(name, start, { passive: true });
+    inject(DestroyRef).onDestroy(() => {
+      for (const name of FIRST_TOUCH_EVENTS) window.removeEventListener(name, start);
+    });
+
+    const whenIdle = () => ('requestIdleCallback' in window ? window.requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 200));
+    void this.mayBeSignedIn().then((maybe) => {
+      if (!maybe) return;
+      if (document.readyState === 'complete') whenIdle();
+      else window.addEventListener('load', whenIdle, { once: true });
+    });
+  }
+
+  private async mayBeSignedIn(): Promise<boolean> {
+    try {
+      return (await indexedDB.databases()).some((database) => database.name === AUTH_DATABASE);
+    } catch {
+      // Starší prehliadač zoznam nevie dať. Radšej načítať zbytočne než prehliadnuť prihlásenie.
+      return true;
+    }
+  }
+
+  /** Stiahne a spustí Firebase. Opakované volania čakajú na to isté stiahnutie, po výpadku sa skúsi znova. */
+  load(): Promise<void> {
+    if (!this.isBrowser) return Promise.resolve();
+    return (this.loading ??= import('./firebase-sdk').then(
+      (sdk) => {
+        this.sdk = sdk;
+        this.initializeFirebase();
+      },
+      () => {
+        this.loading = null;
+        this.authReady.set(true);
+        window.addEventListener('online', () => void this.load(), { once: true });
+      },
+    ));
+  }
+
   private initializeFirebase(): void {
+    const { getApps, initializeApp, getFirestore, getAuth, onAuthStateChanged } = this.sdk;
     try {
       this.app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
       this.db = getFirestore(this.app, firebaseConfig.firestoreDatabaseId);
@@ -137,11 +169,18 @@ export class FirebaseService {
 
   async signInWithGoogle(): Promise<User | null> {
     if (!this.auth) {
+      this.authLoading.set(true);
+      await this.load();
+      this.authLoading.set(false);
+    }
+    if (!this.auth) {
+      this.authError.set('Prihlásenie cez Google sa nepodarilo. Skúste to prosím znova.');
       return null;
     }
     this.authLoading.set(true);
     this.authError.set(null);
     try {
+      const { GoogleAuthProvider, signInWithPopup } = this.sdk;
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(this.auth, provider);
       this.currentUser.set(result.user);
@@ -169,7 +208,7 @@ export class FirebaseService {
     }
     this.authLoading.set(true);
     try {
-      await signOut(this.auth);
+      await this.sdk.signOut(this.auth);
       this.currentUser.set(null);
     } finally {
       this.authLoading.set(false);
@@ -184,7 +223,7 @@ export class FirebaseService {
       return;
     }
     const path = `users/${user.uid}`;
-    const userRef = doc(this.db, 'users', user.uid);
+    const userRef = this.sdk.doc(this.db, 'users', user.uid);
     const sanitizedMutable = {
       email: (user.email ?? 'neznamy@zadrzanyvodicak.sk').slice(0, 200),
       displayName: (user.displayName ?? '').slice(0, 120),
@@ -193,19 +232,19 @@ export class FirebaseService {
       timeline: state.timeline.slice(0, 15),
       reminders: state.reminders.slice(0, 50),
       secondStartChecklistDoneIds: state.secondStartChecklistDoneIds.slice(0, 10),
-      updatedAt: serverTimestamp(),
+      updatedAt: this.sdk.serverTimestamp(),
     };
 
     try {
-      const existingSnap = await getDoc(userRef);
+      const existingSnap = await this.sdk.getDoc(userRef);
       if (existingSnap.exists()) {
-        await updateDoc(userRef, sanitizedMutable);
+        await this.sdk.updateDoc(userRef, sanitizedMutable);
       } else {
-        await setDoc(userRef, {
+        await this.sdk.setDoc(userRef, {
           uid: user.uid,
           role: 'driver',
           ...sanitizedMutable,
-          createdAt: serverTimestamp(),
+          createdAt: this.sdk.serverTimestamp(),
         });
       }
       this.syncError.set(null);
@@ -221,7 +260,7 @@ export class FirebaseService {
     const path = `users/${uid}`;
     try {
       // Iba odpoveď servera smie povedať, že účet je prázdny.
-      const snap = await getDocFromServer(doc(this.db, 'users', uid));
+      const snap = await this.sdk.getDocFromServer(this.sdk.doc(this.db, 'users', uid));
       this.syncError.set(null);
       if (!snap.exists()) {
         return null;
@@ -251,8 +290,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = `users/${uid}`;
-    return onSnapshot(
-      doc(this.db, 'users', uid),
+    return this.sdk.onSnapshot(
+      this.sdk.doc(this.db, 'users', uid),
       (snap) => {
         if (!snap.exists()) {
           onData(null);
@@ -288,10 +327,10 @@ export class FirebaseService {
 
     const safeId = this.sanitizeId(docData.id);
     const path = `users/${user.uid}/documents/${safeId}`;
-    const docRef = doc(this.db, 'users', user.uid, 'documents', safeId);
+    const docRef = this.sdk.doc(this.db, 'users', user.uid, 'documents', safeId);
 
     try {
-      const existingSnap = await getDoc(docRef);
+      const existingSnap = await this.sdk.getDoc(docRef);
       const mutablePayload = {
         templateId: docData.templateId,
         title: docData.title.slice(0, 200),
@@ -300,17 +339,17 @@ export class FirebaseService {
         lawyerReviewRequested: Boolean(docData.lawyerReviewRequested),
         formValues: docData.formValues,
         renderedText: docData.renderedText.slice(0, 15000),
-        updatedAt: serverTimestamp(),
+        updatedAt: this.sdk.serverTimestamp(),
       };
 
       if (existingSnap.exists()) {
-        await updateDoc(docRef, mutablePayload);
+        await this.sdk.updateDoc(docRef, mutablePayload);
       } else {
-        await setDoc(docRef, {
+        await this.sdk.setDoc(docRef, {
           id: safeId,
           uid: user.uid,
           ...mutablePayload,
-          createdAt: serverTimestamp(),
+          createdAt: this.sdk.serverTimestamp(),
         });
       }
       this.syncError.set(null);
@@ -326,7 +365,7 @@ export class FirebaseService {
     const safeId = this.sanitizeId(docId);
     const path = `users/${uid}/documents/${safeId}`;
     try {
-      await deleteDoc(doc(this.db, 'users', uid, 'documents', safeId));
+      await this.sdk.deleteDoc(this.sdk.doc(this.db, 'users', uid, 'documents', safeId));
       this.syncError.set(null);
     } catch (error) {
       this.handleFirestoreError(error, OperationType.DELETE, path);
@@ -342,8 +381,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = `users/${uid}/documents`;
-    const q = query(collection(this.db, 'users', uid, 'documents'), where('uid', '==', uid));
-    return onSnapshot(
+    const q = this.sdk.query(this.sdk.collection(this.db, 'users', uid, 'documents'), this.sdk.where('uid', '==', uid));
+    return this.sdk.onSnapshot(
       q,
       (snapshot) => {
         const docs: SavedDocument[] = snapshot.docs
@@ -380,7 +419,7 @@ export class FirebaseService {
     const safeId = this.sanitizeId(inquiry.id);
     const path = `inquiries/${safeId}`;
     try {
-      await setDoc(doc(this.db, 'inquiries', safeId), {
+      await this.sdk.setDoc(this.sdk.doc(this.db, 'inquiries', safeId), {
         id: safeId,
         uid: user.uid,
         specialistId: (inquiry.specialistId ?? '').slice(0, 64),
@@ -394,12 +433,12 @@ export class FirebaseService {
         clientEmail: inquiry.clientEmail.slice(0, 160),
         message: inquiry.message.slice(0, 2000),
         status: 'Odoslaný kvalifikovaný dopyt',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        createdAt: this.sdk.serverTimestamp(),
+        updatedAt: this.sdk.serverTimestamp(),
       });
       this.syncError.set(null);
     } catch (error) {
-      if (await this.alreadyStored(error, doc(this.db, 'inquiries', safeId))) {
+      if (await this.alreadyStored(error, this.sdk.doc(this.db, 'inquiries', safeId))) {
         this.syncError.set(null);
         return;
       }
@@ -416,8 +455,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = 'inquiries';
-    const q = query(collection(this.db, 'inquiries'), where('uid', '==', uid));
-    return onSnapshot(
+    const q = this.sdk.query(this.sdk.collection(this.db, 'inquiries'), this.sdk.where('uid', '==', uid));
+    return this.sdk.onSnapshot(
       q,
       (snapshot) => {
         const items = snapshot.docs
@@ -436,8 +475,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = 'inquiries';
-    return onSnapshot(
-      collection(this.db, 'inquiries'),
+    return this.sdk.onSnapshot(
+      this.sdk.collection(this.db, 'inquiries'),
       (snapshot) => {
         const items = snapshot.docs
           .map((d) => this.mapInquiryDoc(d.id, d.data()))
@@ -458,9 +497,9 @@ export class FirebaseService {
     const safeId = this.sanitizeId(inquiryId);
     const path = `inquiries/${safeId}`;
     try {
-      await updateDoc(doc(this.db, 'inquiries', safeId), {
+      await this.sdk.updateDoc(this.sdk.doc(this.db, 'inquiries', safeId), {
         status,
-        updatedAt: serverTimestamp(),
+        updatedAt: this.sdk.serverTimestamp(),
       });
       this.syncError.set(null);
     } catch (error) {
@@ -480,7 +519,7 @@ export class FirebaseService {
     const safeId = this.sanitizeId(order.id);
     const path = `serviceOrders/${safeId}`;
     try {
-      await setDoc(doc(this.db, 'serviceOrders', safeId), {
+      await this.sdk.setDoc(this.sdk.doc(this.db, 'serviceOrders', safeId), {
         id: safeId,
         uid: user.uid,
         packageId: order.packageId,
@@ -494,12 +533,12 @@ export class FirebaseService {
         region: order.region.slice(0, 64),
         caseSummary: order.caseSummary.slice(0, 2000),
         status: 'Evidovaná objednávka',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        createdAt: this.sdk.serverTimestamp(),
+        updatedAt: this.sdk.serverTimestamp(),
       });
       this.syncError.set(null);
     } catch (error) {
-      if (await this.alreadyStored(error, doc(this.db, 'serviceOrders', safeId))) {
+      if (await this.alreadyStored(error, this.sdk.doc(this.db, 'serviceOrders', safeId))) {
         this.syncError.set(null);
         return;
       }
@@ -516,8 +555,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = 'serviceOrders';
-    const q = query(collection(this.db, 'serviceOrders'), where('uid', '==', uid));
-    return onSnapshot(
+    const q = this.sdk.query(this.sdk.collection(this.db, 'serviceOrders'), this.sdk.where('uid', '==', uid));
+    return this.sdk.onSnapshot(
       q,
       (snapshot) => {
         const items = snapshot.docs
@@ -536,8 +575,8 @@ export class FirebaseService {
       return () => undefined;
     }
     const path = 'serviceOrders';
-    return onSnapshot(
-      collection(this.db, 'serviceOrders'),
+    return this.sdk.onSnapshot(
+      this.sdk.collection(this.db, 'serviceOrders'),
       (snapshot) => {
         const items = snapshot.docs
           .map((d) => this.mapOrderDoc(d.id, d.data()))
@@ -561,9 +600,9 @@ export class FirebaseService {
     const safeId = this.sanitizeId(orderId);
     const path = `serviceOrders/${safeId}`;
     try {
-      await updateDoc(doc(this.db, 'serviceOrders', safeId), {
+      await this.sdk.updateDoc(this.sdk.doc(this.db, 'serviceOrders', safeId), {
         status,
-        updatedAt: serverTimestamp(),
+        updatedAt: this.sdk.serverTimestamp(),
       });
       this.syncError.set(null);
     } catch (error) {
@@ -617,7 +656,7 @@ export class FirebaseService {
       return false;
     }
     try {
-      return (await getDocFromServer(ref)).exists();
+      return (await this.sdk.getDocFromServer(ref)).exists();
     } catch {
       return false;
     }
@@ -629,7 +668,7 @@ export class FirebaseService {
   }
 
   private timestampToIso(value: unknown): string {
-    if (value instanceof Timestamp) {
+    if (value instanceof this.sdk.Timestamp) {
       return value.toDate().toISOString();
     }
     if (typeof value === 'string') {

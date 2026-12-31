@@ -62,6 +62,26 @@ describe('App', () => {
     expect(root.querySelector('header .divide-y')!.parentElement!.classList).toContain('lg:hidden');
   });
 
+  it('closes the install guide with Escape and with both of its buttons', () => {
+    const fixture = TestBed.createComponent(App);
+    const root = fixture.nativeElement as HTMLElement;
+    const pwa = fixture.componentInstance.pwa;
+    const buttons = () => [...root.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')];
+    const closeWith = [
+      () => buttons()[0].dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})),
+      () => buttons()[0].click(),
+      () => buttons()[1].click(),
+    ];
+    for (const close of closeWith) {
+      pwa.openIosGuide();
+      fixture.detectChanges();
+      expect(buttons()).toHaveLength(2);
+      close();
+      fixture.detectChanges();
+      expect(root.querySelector('[role="dialog"]')).toBeNull();
+    }
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

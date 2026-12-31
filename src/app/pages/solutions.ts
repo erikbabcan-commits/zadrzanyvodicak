@@ -82,15 +82,15 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
         </a>
       </div>
 
-      <!-- TAB 1: Certified Breathalyzers -->
+      <!-- TAB 1: Breathalyzers -->
       @if (activeTab() === 'testery') {
         <section class="mt-8 space-y-6">
           <div class="rounded-xl border border-[#E5E0D5] bg-white p-6">
             <h2 class="font-serif-editorial text-2xl font-semibold text-[#0F1D36]">
-              Prečo pri prevencii vyberať výlučne elektrochemický (Fuel-Cell) senzor
+              Na čo sa pozerať pri výbere alkohol testera
             </h2>
             <p class="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600">
-              Lacné polovodičové testery z čerpacích staníc reagujú aj na kávu, ústnu vodu či cigaretový dym a strácajú presnosť po niekoľkých týždňoch. Pri slovenskej nulovej tolerancii (0,00 ‰) má zmysel len kalibrovaný elektrochemický senzor s certifikáciou EN 16280.
+              Testery sa líšia typom senzora, presnosťou aj potrebou kalibrácie. Norma EN 16280 sa týka testerov pre verejnosť. Či ju spĺňa konkrétny model, overte v jeho dokumentácii, nie podľa značky. Ani kalibrovaný tester nezaručuje nulovú hladinu alkoholu.
             </p>
           </div>
 
@@ -98,10 +98,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
             @for (item of breathalyzers; track item.id) {
               <div class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 shadow-xs">
                 <div>
-                  <div class="flex items-center justify-between text-xs text-slate-500">
-                    <span class="font-semibold text-[#B45309]">{{ item.tierLabel }}</span>
-                    <span class="font-mono-tabular font-semibold text-[#0F1D36]">{{ item.priceRangeEur }}</span>
-                  </div>
+                  <div class="text-xs font-semibold text-[#B45309]">{{ item.tierLabel }}</div>
 
                   <h3 class="mt-2 font-serif-editorial text-xl font-semibold text-[#0F1D36] leading-snug">
                     {{ item.name }}
@@ -114,7 +111,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
                     </div>
                     <div class="flex justify-between gap-2">
                       <dt class="text-slate-500">Presnosť:</dt>
-                      <dd class="text-right font-mono-tabular font-medium text-[#0F1D36]">{{ item.accuracy }}</dd>
+                      <dd class="text-right font-medium text-[#0F1D36]">{{ item.accuracy }}</dd>
                     </div>
                     <div class="flex justify-between gap-2">
                       <dt class="text-slate-500">Kalibrácia:</dt>
@@ -139,7 +136,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
                 <div class="mt-6 border-t border-[#E5E0D5] pt-4 space-y-2.5">
                   <button
                     type="button"
-                    (click)="saveTaskReminder('Zaobstarať / kalibrovať: ' + item.name, 'Orientačná cena ' + item.priceRangeEur + ' · ' + item.calibrationInterval)"
+                    (click)="saveTaskReminder('Zaobstarať / kalibrovať: ' + item.name, 'Kalibrácia: ' + item.calibrationInterval)"
                     class="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0F1D36] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#182B4D]"
                   >
                     <mat-icon class="text-[16px]">bookmark_add</mat-icon>
@@ -337,7 +334,7 @@ export class SolutionsPage {
     this.seoMeta.updatePageMeta({
       title: 'Alkohol testery, kondičné jazdy a náhradná doprava — zadrzanyvodicak.sk',
       description:
-        'Porovnanie elektrochemických alkohol testerov (EN 16280 podľa údajov výrobcu), možností preskúšania v autoškole a legálnej náhradnej dopravy počas zadržania vodičského preukazu.',
+        'Na čo sa pozerať pri výbere alkohol testera, možnosti preskúšania v autoškole a legálna náhradná doprava počas zadržania vodičského preukazu.',
     });
   }
 

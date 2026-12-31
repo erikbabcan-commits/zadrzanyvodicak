@@ -31,7 +31,6 @@ export interface LegalGuideArticle {
   sections: GuideSection[];
   faqs: GuideFaq[];
   recommendedReason: RetentionReason;
-  recommendedAlcoholPermille?: number;
   recommendedDocumentId: DocumentTemplateId;
 }
 
@@ -100,7 +99,6 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       },
     ],
     recommendedReason: 'alcohol',
-    recommendedAlcoholPermille: 0.45,
     recommendedDocumentId: 'waiver_half_ban_14',
   },
   {
@@ -149,7 +147,6 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       },
     ],
     recommendedReason: 'alcohol',
-    recommendedAlcoholPermille: 1.25,
     recommendedDocumentId: 'appeal_retention_decision_70',
   },
   {
@@ -264,7 +261,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       {
         heading: 'Orientačné ceny a úspora času',
         paragraphs: [
-          'Ceny sa líšia podľa regiónu a pracoviska. Preskúmanie psychickej spôsobilosti sa pohybuje orientačne od 80 € do 120 €, odborné poradenstvo od 210 € do 280 € a lekársky posudok (vrátane prípadného psychiatrického vyšetrenia závislosti) od 40 € do 90 €.',
+          'Ceny sa líšia podľa regiónu a pracoviska. Vo vybraných verejných cenníkoch z decembra 2026 stálo vyšetrenie psychickej spôsobilosti nariadené políciou 90 € až 123 €, odborné poradenstvo 220 € až 332 €, preskúmanie psychiatrom vo vzťahu k závislosti 50 € až 150 € a bežný lekársky posudok pre vodiča 30 € až 40 €. Sú to príklady, nie záväzné rozpätie; cenu si overte priamo na pracovisku.',
         ],
       },
     ],
@@ -326,7 +323,7 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       'Kedy možno vydať exekučný príkaz na zadržanie vodičského preukazu a ako overiť podmienky jeho zrušenia.',
     category: 'pokuty',
     categoryLabel: 'Pokuty & exekúcie',
-    legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 179a Exekučného poriadku',
+    legalBasis: '§ 70 zákona č. 8/2009 Z. z. · § 43a až § 43d Exekučného poriadku',
     readTimeMinutes: 4,
     updatedLabel: 'Aktualizované 2026',
     lead: 'Súdny exekútor môže vydať príkaz na zadržanie vodičského preukazu najmä pri vymáhaní dlžného výživného. Dopravný inšpektorát v takom prípade len vykonáva príkaz exekútora a sám o zrušení zadržania rozhodnúť nemôže.',
@@ -391,7 +388,6 @@ export const LEGAL_GUIDES: LegalGuideArticle[] = [
       },
     ],
     recommendedReason: 'alcohol',
-    recommendedAlcoholPermille: 0.35,
     recommendedDocumentId: 'waiver_half_ban_14',
   },
 ];
@@ -403,58 +399,55 @@ export interface BreathalyzerProduct {
   sensorType: string;
   accuracy: string;
   calibrationInterval: string;
-  priceRangeEur: string;
   bestFor: string;
   highlights: string[];
   partnerDisclosure: string;
 }
 
+/** Typy testerov bez značiek a cien: normu a parametre možno uviesť len pri konkrétnom overenom modeli. */
 export const BREATHALYZER_CATALOG: BreathalyzerProduct[] = [
   {
     id: 'bt-personal',
-    name: 'Elektrochemický tester — Osobná prevencia (trieda AlcoForce / Sentech)',
-    tierLabel: 'Osobný základ s fuel-cell senzorom',
-    sensorType: 'Elektrochemický (Fuel-Cell)',
-    accuracy: 'Údaj výrobcu, overte v dátovom liste',
-    calibrationInterval: 'Každých 12 mesiacov alebo 500 meraní',
-    priceRangeEur: '69 € – 95 €',
+    name: 'Osobný elektrochemický tester',
+    tierLabel: 'Na príležitostnú kontrolu',
+    sensorType: 'Elektrochemický',
+    accuracy: 'Podľa dátového listu modelu',
+    calibrationInterval: 'Podľa návodu výrobcu',
     bestFor: 'Ranná kontrola zostatkového alkoholu pred cestou do práce',
     highlights: [
-      'Nereaguje falošne na acetón, mentol či dym z cigariet (na rozdiel od polovodičových modelov)',
-      'Kompaktný rozmer do priehradky alebo tašky, rýchly nábeh do 15 sekúnd',
-      'Počítadlo meraní upozorňujúce na termín kalibrácie',
+      'Pri testeri pre verejnosť sa pýtajte na normu EN 16280 a žiadajte doklad ku konkrétnemu modelu',
+      'Overte, na aké iné látky môže senzor reagovať',
+      'Zistite, kde a za koľko sa tester kalibruje',
     ],
     partnerDisclosure: 'Orientačné porovnanie; cenu a parametre si overte u predajcu',
   },
   {
     id: 'bt-pro-driver',
-    name: 'Profesionálny tester s certifikáciou EN 16280 (trieda Dräger / AlcoQuant)',
-    tierLabel: 'Najvyššia presnosť pre vodičov',
-    sensorType: 'Prémiový elektrochemický senzor (EN 16280)',
-    accuracy: 'Údaj výrobcu, overte v dátovom liste',
-    calibrationInterval: 'Každých 12 mesiacov (autorizovaný servis SR)',
-    priceRangeEur: '159 € – 249 €',
-    bestFor: 'Vodiči po návrate za volant, profesionálni vodiči a intenzívne používanie',
+    name: 'Tester na časté používanie',
+    tierLabel: 'Pre vodičov, ktorí merajú pravidelne',
+    sensorType: 'Elektrochemický',
+    accuracy: 'Podľa dátového listu modelu',
+    calibrationInterval: 'Podľa návodu výrobcu',
+    bestFor: 'Vodiči po návrate za volant, vodiči z povolania a časté meranie',
     highlights: [
-      'Certifikácia EN 16280 podľa výrobcu; overte ju v dokumentácii predajcu',
-      'Pamäť posledných meraní a hygienické vymeniteľné náustky',
-      'Dlhá životnosť senzora a rýchla lokálna kalibrácia na Slovensku',
+      'Pre profesionálne prístroje platí iná norma než pre testery určené verejnosti (EN 15964 namiesto EN 16280)',
+      'Pýtajte sa na pamäť meraní a vymeniteľné náustky',
+      'Overte dostupnosť servisu a kalibrácie na Slovensku',
     ],
     partnerDisclosure: 'Orientačné porovnanie; cenu a parametre si overte u predajcu',
   },
   {
     id: 'bt-fleet',
-    name: 'Firemný a flotilový dychový analyzátor (rýchly skríning bez náustka)',
+    name: 'Firemný dychový analyzátor',
     tierLabel: 'Pre firmy, BOZP a autodopravcov',
-    sensorType: 'Priemyselný elektrochemický senzor (pasívny + aktívny režim)',
-    accuracy: 'Údaj výrobcu, overte v dátovom liste',
-    calibrationInterval: 'Každých 6 mesiacov (metrológia)',
-    priceRangeEur: '320 € – 490 €',
+    sensorType: 'Podľa modelu',
+    accuracy: 'Podľa dátového listu modelu',
+    calibrationInterval: 'Podľa návodu výrobcu',
     bestFor: 'Ranné previerky vodičov vo firemných flotilách a logistike',
     highlights: [
-      'Pasívny režim môže slúžiť na orientačný skríning; jeho možnosti závisia od konkrétneho prístroja',
-      'Znižuje riziko pracovných nehôd a straty firemných vodičov',
-      'Možnosť exportu záznamov pre internú evidenciu BOZP',
+      'Meranie bez náustka môže slúžiť iba na orientačný skríning; možnosti závisia od prístroja',
+      'Overte, či prístroj vie exportovať záznamy pre internú evidenciu',
+      'Pravidlá kontroly zamestnancov si vopred overte s odborníkom na BOZP',
     ],
     partnerDisclosure: 'Orientačné porovnanie pre firmy a flotily',
   },
@@ -477,8 +470,8 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     name: 'Drink & Drive / Služba odvozu vášho vozidla',
     mode: 'akutny_odvoz',
     modeLabel: 'Akútny odvoz vozidla',
-    coverage: 'Krajské a okresné mestá SR (nonstop)',
-    priceIndication: '18 € – 45 € podľa vzdialenosti',
+    coverage: 'Najmä väčšie mestá; dostupnosť si overte',
+    priceIndication: 'Cenu si dohodnite vopred s prevádzkovateľom',
     description:
       'Dvaja vodiči odvezú vás aj vaše vlastné vozidlo bezpečne domov. Kľúčové riešenie, ak ste požili alkohol alebo vám bol na mieste zadržaný preukaz bez povolenia na ďalšiu jazdu.',
     legalTip: 'Ak nemáte povolenú jazdu alebo máte zákaz, vozidlo sami neveďte. Právne následky závisia od okolností.',
@@ -488,33 +481,33 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     name: 'Asistenčná služba z vášho PZP alebo havarijného poistenia',
     mode: 'akutny_odvoz',
     modeLabel: 'Akútny odvoz vozidla',
-    coverage: 'Celé Slovensko 24/7',
-    priceIndication: 'Často v cene existujúceho poistenia (overiť limit odťahu)',
+    coverage: 'Podľa podmienok vašej poisťovne',
+    priceIndication: 'Závisí od poistnej zmluvy (overte limit odťahu)',
     description:
-      'Mnoho vodičov nevie, že základná asistenčná linka na bielej karte môže zabezpečiť bezpečný prevoz vozidla z miesta kontroly na parkovisko alebo do miesta bydliska.',
+      'Asistenčná služba k povinnému alebo havarijnému poisteniu môže zabezpečiť aj prevoz vozidla. Overte si, či zmluva kryje aj situáciu, keď po policajnej kontrole nemôžete pokračovať v jazde.',
     legalTip: 'Uložte si číslo asistenčnej služby svojej poisťovne do telefónu.',
   },
   {
     id: 'tr-ids',
-    name: 'Integrované dopravné systémy (IDS BK, IDS Východ, IDS ŽSK)',
+    name: 'Integrované dopravné systémy (IDS BK, IDS Východ, IDS PLUS)',
     mode: 'kazdodenne_dochadzanie',
     modeLabel: 'Každodenné dochádzanie',
     coverage: 'Bratislavský, Košický, Prešovský, Žilinský kraj',
-    priceIndication: '25 € – 65 € / mesačný predplatný lístok',
+    priceIndication: 'Cena podľa zón a dĺžky platnosti (cenník daného systému)',
     description:
-      'Jednotný cestovný lístok prepájajúci prímestské autobusy, regionálne vlaky a MHD bez nutnosti kupovať lístky zvlášť.',
-    legalTip: 'Najekonomickejšia náhrada auta pri 6 až 24-mesačnom zákaze činnosti.',
+      'Predplatný lístok podľa zón na zapojené regionálne autobusy a vlaky. Mestská doprava je zahrnutá len v niektorých mestách a zónach, preto si rozsah overte pred kúpou.',
+    legalTip: 'Dĺžku predplatného si zvoľte podľa toho, ako dlho nebudete môcť viesť vozidlo.',
   },
   {
     id: 'tr-zssk',
     name: 'Železničná spoločnosť Slovensko (ZSSK — Traťové predplatné)',
     mode: 'kazdodenne_dochadzanie',
     modeLabel: 'Každodenné dochádzanie',
-    coverage: 'Hlavné a regionálne železničné koridory SR',
-    priceIndication: 'Týždenné a mesačné traťové lístky so zľavou do 50 %',
+    coverage: 'Jedna zvolená trať, najviac 210 km',
+    priceIndication: 'Týždenný alebo mesačný lístok; podľa ZSSK úspora do 50 % oproti obyčajnému cestovnému',
     description:
       'Stabilné spojenie medzi mestami bez ranných kolón, vhodné pri dochádzaní do práce naprieč okresmi.',
-    legalTip: 'Predplatné možno kombinovať s bicyklom alebo MHD na posledný kilometer.',
+    legalTip: 'Úspora závisí od počtu ciest. Na bicykel si dokúpte osobitný lístok.',
   },
   {
     id: 'tr-ebike',
@@ -522,7 +515,7 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     mode: 'zdielana_mobilita',
     modeLabel: 'Individuálna mikromobilita',
     coverage: 'Mestá a prímestské cyklotrasy',
-    priceIndication: 'Prenájom od 39 € / mes. alebo vlastný e-bicykel',
+    priceIndication: 'Cena podľa modelu alebo požičovne',
     description:
       'Bicykel s pomocným motorčekom do 250 W, ktorý sa odpája pri 25 km/h, nevyžaduje vodičské oprávnenie. Poskytuje nezávislosť pri dochádzaní do 15 km.',
     legalTip: 'Pri iných elektrických vozidlách si overte ich kategóriu, potrebné oprávnenie a rozsah prípadného zákazu v rozhodnutí.',
@@ -533,7 +526,7 @@ export const ALTERNATIVE_TRANSPORT_OPTIONS: AlternativeTransportItem[] = [
     mode: 'zdielana_mobilita',
     modeLabel: 'Zdieľaná mobilita',
     coverage: 'Medzimestské trasy a priemyselné parky SR',
-    priceIndication: 'Príspevok na palivo cca 3 € – 12 € / jazda',
+    priceIndication: 'Príspevok na cestu podľa dohody',
     description:
       'Pravidelné spolujazdy s kolegami z rovnakej zmeny alebo na diaľničných ťahoch (BA–TT–NR–ZA–KE) znižujú časovú stratu oproti prestupom.',
     legalTip: 'Dohodnite si pravidelný rozpis týždeň vopred pre spoľahlivý príchod do práce.',

@@ -2,7 +2,7 @@
 
 > **Stav dokumentu:** aktuálny prehľad podľa reálneho stavu repozitára (december 2026)  
 > **Prevádzkovateľ:** EB-EU s. r. o. (detaily nižšie)  
-> **Platobná brána:** Stripe (účet je založený; technická integrácia v aplikácii sa doplní pred ostrým spustením)
+> **Platby:** v kóde ani v konfigurácii nasadenia nie je žiadna platobná brána (overené 31. 12. 2026 v `src/`, `api/`, `package.json` a `vercel.json`). Stripe je zámer: zapojí sa až po kontrole advokátom. Účet Stripe sa z repozitára overiť nedá.
 
 ---
 
@@ -49,7 +49,7 @@
 | `/sluzby` | Kompletný servis | Dva balíky asistencie a objednávkový formulár | 49 € / 99 € (bez služieb advokáta) |
 | `/druhy-start` | Druhý štart za volantom | Bezplatný 5-krokový checklist po zadržaní VP, preventívny kvíz (4 otázky), pomoc pri nízkom príjme a balík bannerov na stiahnutie | Bezplatné (CSR / prevencia) |
 | `/poradna` a `/poradna/:slug` | SEO poradňa | 8 odborných článkov (alkohol, § 289 TZ, § 71, 1/2 zákazu, psychotesty, 3× a dosť, exekúcia, zostatkový alkohol) | Bezplatné (akvizícia) |
-| `/riesenia` | Doplnkové riešenia (P2) | Porovnanie elektrochemických alkohol testerov, kondičných jázd v autoškolách a legálnej náhradnej dopravy | Partnerské / affiliate porovnanie |
+| `/riesenia` | Doplnkové riešenia (P2) | Na čo sa pozerať pri výbere alkohol testera, preskúšanie v autoškolách a legálna náhradná doprava | Orientačné, zatiaľ bez partnerov a affiliate odkazov |
 | `/moj-pripad` | Môj prípad | Súkromná aplikácia: časová os, vlastné pripomienky, archív dokumentov, dopyty, objednávky, JSON záloha/obnova, Google prihlásenie | Bezplatné |
 | `/admin` | Administrácia | Správa dopytov z matchingu a objednávok balíkov, zmena stavov, CSV export (len pre overený admin účet, `noindex`) | Interný nástroj |
 
@@ -69,10 +69,10 @@ Kontrola podania advokátom (orientačne 35 €) nie je produktom EB-EU s. r. o.
 ## 3. Obchodný model a platby
 
 - **Akvizičná a bezplatná vrstva:** SEO poradňa, obe kalkulačky, Druhý štart, Môj prípad.
-- **Priamy B2C príjem (cez Stripe):**
-  - Generované PDF vzory podaní: **9 € / 12 € / 15 € / 19 €** (jednorazová platba).
+- **Priamy B2C príjem (plánovaný cez Stripe až po kontrole advokátom, dnes sa na webe nič neúčtuje):**
+  - Generované PDF vzory podaní: **9 € / 12 € / 15 € / 19 €** (plánovaná jednorazová platba; uloženie, tlač a kopírovanie dnes fungujú bez platby).
   - Kontrola podania advokátom sem nepatrí: orientačne 35 €, platí sa priamo advokátovi.
-  - Balíky Kompletný servis: **49 €** (*Štandardný sprievodca*) a **99 €** (*Kompletný servis*).
+  - Balíky Kompletný servis: **49 €** (*Štandardný sprievodca*) a **99 €** (*Kompletný servis*); formulár odosiela iba nezáväznú objednávku.
 - **B2B / partnerská vrstva (mimo priamej platby na webe):**
   - Pevné predplatné odborníkov za prezentáciu: 0 / 49 / 99 € mesačne, bez provízií a bez platby za klienta.
   - Dopyty vodičov na odborníkov sú vždy bezplatné.
@@ -88,7 +88,7 @@ Kontrola podania advokátom (orientačne 35 €) nie je produktom EB-EU s. r. o.
 - **PWA:** manifest (`public/manifest.webmanifest`), service worker (`public/sw.js`), offline režim pre uložené dáta v module Môj prípad.
 - **Backend / Cloud:** Firebase Authentication (Google Sign-In) + Cloud Firestore (`firebase-applet-config.json`, projekt `cosy-app-cc1a6`).
 - **Hosting:** Vercel (`vercel.json` s bezpečnostnými hlavičkami `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `X-Robots-Tag: noindex, nofollow` pre `/admin`).
-- **AI / env premenné:** v repozitári je pripravená závislosť `@google/genai` a placeholder `GEMINI_API_KEY` v `.env.example`, no v aktuálnom `src/` sa používa iba `APP_URL` v `src/server.ts`.
+- **AI / env premenné:** portál nepoužíva žiadny AI model a závislosť `@google/genai` bola odstránená. `GEMINI_API_KEY` v `.env.example` je pozostatok z AI Studia a netreba ho nastavovať. `src/server.ts` číta `APP_URL`, `api/dopyt.ts` číta premenné `SMTP_*`.
 
 ### Dátový model (Firestore — 4 kolekcie)
 
@@ -114,7 +114,7 @@ Kontrola podania advokátom (orientačne 35 €) nie je produktom EB-EU s. r. o.
 ## 5. Technický a prevádzkový stav pred ostrým spustením
 
 Veci, ktoré **nie sú právna práca**, ale treba ich dokončiť pred spustením:
-- [ ] Integrovať reálne platby cez **Stripe** (Checkout / Payment Intents + webhooky) a napojiť ich na sprístupnenie PDF / evidenciu zaplatenej objednávky.
+- [ ] Po súhlase advokáta integrovať reálne platby cez **Stripe** (Checkout / Payment Intents + webhooky) a napojiť ich na sprístupnenie PDF / evidenciu zaplatenej objednávky.
 - [ ] Napojiť automatické **fakturovanie** a potvrdenia objednávok e-mailom (pre Stripe platby).
 - [x] Odmena advokáta sa nepripočítava k sumám portálu.
 - [x] Ukážkové profily sú odstránené zo `SPECIALISTS_CATALOG` (`src/app/core/legal-data.ts`).
@@ -130,7 +130,7 @@ Veci, ktoré **nie sú právna práca**, ale treba ich dokončiť pred spustení
 
 > **Účel tejto sekcie:** priame, stručné a kompletné zadanie pre advokátsku kanceláriu.  
 > **Prevádzkovateľ:** **EB-EU s. r. o.**, Kukučínova 22, 974 01 Banská Bystrica, Okresný súd Banská Bystrica, Oddiel: `Sro`, Vložka číslo: `49430/S`, IČO: `51226511`, DIČ: `2120638003` *(nie je platcom DPH)*, konateľ: Erik Babčan, kontakt: `support@vorkei.com`, `+421 907 309 130`.  
-> **Platby:** **Stripe** (online platby kartou / digitálne peňaženky za vzory a balíky).
+> **Platby:** online platby zatiaľ nie sú zapojené. Po vašej kontrole plánujeme **Stripe** (karta / digitálne peňaženky za vzory a balíky).
 
 ## 6.1 Kontext a kľúčové pravidlo (červená čiara)
 

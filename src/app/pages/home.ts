@@ -69,13 +69,13 @@ import { RetentionReason } from '../core/legal-data';
                     Vyberte dôvod zadržania preukazu
                   </h2>
                   <p class="mt-1 text-xs text-slate-600">
-                    Kliknutím predvyplníme kalkulačku a zostavíme časovú os vášho prípadu:
+                    Kliknutím predvyplníme dôvod. Nameranú hodnotu a dátum zadáte sami:
                   </p>
 
                   <div class="mt-4 space-y-2.5">
                     <button
                       type="button"
-                      (click)="quickStartScenario('alcohol', 0.35)"
+                      (click)="quickStartScenario('alcohol')"
                       class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
                     >
                       <div>
@@ -87,7 +87,7 @@ import { RetentionReason } from '../core/legal-data';
 
                     <button
                       type="button"
-                      (click)="quickStartScenario('alcohol', 1.25)"
+                      (click)="quickStartScenario('alcohol')"
                       class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
                     >
                       <div>
@@ -99,7 +99,7 @@ import { RetentionReason } from '../core/legal-data';
 
                     <button
                       type="button"
-                      (click)="quickStartScenario('unpaid_fine', 0)"
+                      (click)="quickStartScenario('unpaid_fine')"
                       class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
                     >
                       <div>
@@ -111,7 +111,7 @@ import { RetentionReason } from '../core/legal-data';
 
                     <button
                       type="button"
-                      (click)="quickStartScenario('serious_offense', 0)"
+                      (click)="quickStartScenario('serious_offense')"
                       class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
                     >
                       <div>
@@ -454,7 +454,7 @@ import { RetentionReason } from '../core/legal-data';
                 Alkohol testery, kondičné jazdy a náhradná doprava
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                Porovnanie elektrochemických testerov (EN 16280), autoškôl na preskúšanie a legálnej dopravy počas zákazu.
+                Na čo sa pozerať pri výbere alkohol testera, preskúšanie v autoškole a legálna doprava počas zákazu.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-[#E5E0D5] text-xs font-semibold text-[#0F1D36]">
@@ -470,14 +470,8 @@ export class HomePage {
   readonly caseState = inject(CaseState);
   private readonly router = inject(Router);
 
-  quickStartScenario(reason: RetentionReason, alcoholPermille: number): void {
-    const current = this.caseState.activeInput();
-    this.caseState.calculationDraft.set({
-      ...current,
-      reason,
-      alcoholValue: alcoholPermille,
-      alcoholUnit: 'permille',
-    });
+  quickStartScenario(reason: RetentionReason): void {
+    this.caseState.preselectedReason.set(reason);
     this.router.navigate(['/kalkulacka']);
   }
 }

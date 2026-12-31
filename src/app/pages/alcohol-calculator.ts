@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { CaseState } from '../core/case-state';
 import { SeoMeta } from '../core/seo-meta';
 
 interface DrinkPreset {
@@ -272,9 +271,12 @@ const DRINK_PRESETS: DrinkPreset[] = [
                 } @else if (peakPermille() > 0) {
                   <mat-icon class="text-[18px] text-[#B45309]">schedule</mat-icon>
                   <span class="font-semibold text-[#B45309]">Modelový odhad alkoholu — nejde o právne posúdenie</span>
+                } @else if (hasDrinks()) {
+                  <mat-icon class="text-[18px] text-[#B45309]">warning</mat-icon>
+                  <span class="font-semibold text-[#B45309]">Odhad vychádza na nulu, hoci ste zadali alkohol</span>
                 } @else {
-                  <mat-icon class="text-[18px] text-[#166534]">check_circle</mat-icon>
-                  <span class="font-semibold text-[#166534]">Bez zadaného alkoholu (0,00 ‰)</span>
+                  <mat-icon class="text-[18px] text-slate-500">info</mat-icon>
+                  <span class="font-semibold text-slate-600">Bez zadaného alkoholu</span>
                 }
               </div>
               <span class="font-mono-tabular text-xs text-slate-500">
@@ -317,6 +319,12 @@ const DRINK_PRESETS: DrinkPreset[] = [
                 </div>
               </div>
             </div>
+
+            @if (hasDrinks() && peakPermille() === 0) {
+              <p class="mt-4 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#92400E]">
+                Model pri tomto množstve ukazuje 0,00 ‰. To neznamená, že v krvi nie je žiadny alkohol, a neznamená to ani, že môžete šoférovať.
+              </p>
+            }
 
             <!-- SVG Alcohol Decay Curve -->
             <div class="mt-6 border-t border-[#E5E0D5] pt-5">
@@ -442,7 +450,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
                       class="mt-1 font-mono-tabular text-sm font-bold"
                       [class.text-[#991B1B]]="pt.permille >= 1.0"
                       [class.text-[#B45309]]="pt.permille > 0 && pt.permille < 1.0"
-                      [class.text-[#166534]]="pt.permille === 0"
+                      [class.text-slate-600]="pt.permille === 0"
                     >
                       {{ pt.permille.toFixed(2) }} ‰
                     </div>
@@ -455,7 +463,7 @@ const DRINK_PRESETS: DrinkPreset[] = [
             </div>
           </div>
 
-          <!-- Dual Action Card: Either Transfer to Retention Calculator OR Prevention Breathalyzers -->
+          <!-- Ďalšie kroky: odhad modelu sa nikam neprenáša, nameranú hodnotu zadáva vodič -->
           <div class="rounded-xl border border-[#E5E0D5] bg-[#0F1D36] p-6 text-white">
             <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">
               Nadväzujúce kroky pre vodiča
@@ -464,18 +472,16 @@ const DRINK_PRESETS: DrinkPreset[] = [
               Riešite už policajnú kontrolu alebo potrebujete ďalšie informácie?
             </h3>
             <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-              Vypočítanú hodnotu ({{ peakPermille().toFixed(2) }} ‰) môžete jedným kliknutím preniesť do Kalkulačky vrátenia vodičského preukazu na orientačné posúdenie, alebo si pozrieť porovnanie elektrochemických alkohol testerov.
+              Tento odhad nie je meranie, preto ho do Kalkulačky vrátenia vodičského preukazu neprenášame. Ak vás kontrolovala polícia, zadajte tam hodnotu z potvrdenia alebo záznamu o meraní.
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-              <button
-                type="button"
-                (click)="transferToRetentionCalculator()"
-                [disabled]="!hasDrinks()"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#B45309]"
+              <a
+                routerLink="/kalkulacka"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#92400E]"
               >
                 <mat-icon class="text-[18px] shrink-0">calculate</mat-icon>
-                <span>Preniesť {{ peakPermille().toFixed(2) }} ‰ do Kalkulačky VP</span>
-              </button>
+                <span>Zadať nameranú hodnotu do Kalkulačky VP</span>
+              </a>
 
               <a
                 routerLink="/riesenia"
@@ -500,8 +506,6 @@ const DRINK_PRESETS: DrinkPreset[] = [
   `,
 })
 export class AlcoholCalculatorPage {
-  private readonly caseState = inject(CaseState);
-  private readonly router = inject(Router);
   private readonly seoMeta = inject(SeoMeta);
 
   readonly presets = DRINK_PRESETS;
@@ -567,7 +571,8 @@ export class AlcoholCalculatorPage {
 
     const theoreticalTotalPermille = (grams * stomachFactor) / (weight * r);
     // Bez horného limitu: krivka končí až pri nulovej hladine, aj keď to trvá dlhšie ako 24 hodín.
-    const totalHoursNeeded = Math.ceil(theoreticalTotalPermille / elim) + 1;
+    // Nikdy však neskončí skôr, než sa skončí zadané pitie.
+    const totalHoursNeeded = Math.max(duration, Math.ceil(theoreticalTotalPermille / elim) + 1);
     const points: { hourOffset: number; permille: number; mgl: number }[] = [];
 
     for (let h = 0; h <= totalHoursNeeded; h++) {
@@ -771,21 +776,6 @@ export class AlcoholCalculatorPage {
       spirit52: 0,
       radler: 0,
     });
-  }
-
-  transferToRetentionCalculator(): void {
-    if (!this.hasDrinks()) {
-      return;
-    }
-    const current = this.caseState.activeInput();
-    const val = Math.max(0.1, this.peakPermille());
-    this.caseState.calculationDraft.set({
-      ...current,
-      reason: 'alcohol',
-      alcoholValue: val,
-      alcoholUnit: 'permille',
-    });
-    this.router.navigate(['/kalkulacka']);
   }
 
   private formatClockOffset(startTime: string, addHours: number): { clock: string; dayOffset: number } {

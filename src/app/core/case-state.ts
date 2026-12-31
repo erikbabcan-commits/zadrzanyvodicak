@@ -13,6 +13,7 @@ import {
   SavedDocument,
   ServicePackageOrder,
   TimelineStep,
+  RetentionReason,
 } from './legal-data';
 import { CaseFields, caseFields, CloudPendingService, mergeCase, PendingRecord, same } from './cloud-pending.service';
 import { FirebaseService } from './firebase.service';
@@ -96,7 +97,8 @@ export class CaseState {
   readonly editingDocument = signal<SavedDocument | null>(null);
   readonly cloudSyncing = signal<boolean>(false);
 
-  readonly calculationDraft = signal<CalculationInput | null>(null);
+  /** Iba dôvod zadržania. Nameranú hodnotu alkoholu smie do kalkulačky zadať len vodič. */
+  readonly preselectedReason = signal<RetentionReason | null>(null);
   readonly activeInput = computed(() => this.state().activeInput);
   readonly hasConfirmedCalculation = computed(() => this.state().activeInput.confirmedCalculation === true);
   readonly lastResult = computed(() => this.evaluateCalculation(this.state().activeInput));
@@ -190,6 +192,8 @@ export class CaseState {
         ? input.alcoholValue
         : Number((input.alcoholValue / 2.083).toFixed(2));
 
+    const measuredValue = permille > 0 ? ` (${permille.toFixed(2)} ‰ / cca ${mgl.toFixed(2)} mg/l)` : '';
+
     let classification: CalculationResult['classification'] = 'priestupok';
     let classificationTitle = 'Orientačné posúdenie dopravnej situácie';
     let legalSection = '§ 70 ods. 1 zákona č. 8/2009 Z. z. a § 22 zákona o priestupkoch';
@@ -220,7 +224,7 @@ export class CaseState {
       classification = 'nejasna';
       classificationTitle = input.reason === 'refusal'
         ? 'Odmietnutie vyšetrenia — právne posúdenie závisí od okolností'
-        : `Alkohol za volantom — právne posúdenie závisí od okolností (${permille.toFixed(2)} ‰ / cca ${mgl.toFixed(2)} mg/l)`;
+        : `Alkohol za volantom — právne posúdenie závisí od okolností${measuredValue}`;
       legalSection = '§ 289 Trestného zákona, § 22 zákona o priestupkoch a § 91 zákona č. 8/2009 Z. z.';
       severityLevel = 'high';
       requiresMedicalExam = true;
@@ -281,41 +285,51 @@ export class CaseState {
 
     const halfBanDate = null;
 
+    // Rozpätia sú najnižšia a najvyššia cena z vybraných verejných cenníkov (31. 12. 2026), nie trhové rozpätie.
     const costBreakdown: CostItem[] = [];
     if (requiresMedicalExam) {
       costBreakdown.push({
         label: 'Lekárske vyšetrenie zdravotnej spôsobilosti',
-        amountMin: 40,
-        amountMax: 90,
+        amountMin: 30,
+        amountMax: 40,
         mandatory: true,
-        note: 'Rozsah vyšetrenia a prípadné odbery určí príslušný lekár',
+        note: 'Vybrané cenníky všeobecných lekárov, december 2026. Rozsah a konečnú cenu určí lekár.',
+      });
+    }
+    if (input.reason === 'alcohol' || input.reason === 'refusal') {
+      costBreakdown.push({
+        label: 'Preskúmanie psychiatrom vo vzťahu k závislosti',
+        amountMin: 50,
+        amountMax: 150,
+        mandatory: true,
+        note: 'Vybrané cenníky psychiatrov, december 2026. Prípadné odbery sa môžu platiť osobitne.',
       });
     }
     if (requiresPsychEvaluation) {
       costBreakdown.push({
         label: 'Preskúmanie psychickej spôsobilosti (psychotesty)',
-        amountMin: 80,
-        amountMax: 120,
+        amountMin: 90,
+        amountMax: 123,
         mandatory: true,
-        note: 'Akreditovaný dopravný psychológ',
+        note: 'Vybrané cenníky dopravných psychológov pri vyšetrení nariadenom políciou, december 2026',
       });
     }
     if (requiresExpertCounseling) {
       costBreakdown.push({
         label: 'Odborné poradenstvo pre vodičov u dopravného psychológa',
-        amountMin: 210,
-        amountMax: 280,
+        amountMin: 220,
+        amountMax: 332,
         mandatory: true,
-        note: 'Viacero sedení v zákonných rozostupoch podľa § 91 ods. 4',
+        note: 'Viacero sedení v zákonných rozostupoch podľa § 91 ods. 4. Vybrané cenníky, december 2026.',
       });
     }
     if (requiresDrivingSchoolRetest) {
       costBreakdown.push({
-        label: 'Príprava v autoškole a správny poplatok za preskúšanie',
-        amountMin: 75,
-        amountMax: 150,
+        label: 'Preskúšanie v autoškole (skupina B)',
+        amountMin: 60,
+        amountMax: 300,
         mandatory: true,
-        note: 'Rozsah preskúšania a prípadná príprava závisia od rozhodnutia; cenu overte u poskytovateľa',
+        note: 'Vybrané cenníky autoškôl, december 2026. Rozsah závisí od rozhodnutia; správny poplatok a kurz sa platia osobitne.',
       });
     }
     costBreakdown.push({

@@ -33,7 +33,7 @@ Online platby sú vypnuté. Objednávky a dopyty sú nezáväzné.
 
 ## Spustenie lokálne
 
-Potrebné: Node.js 22 alebo 24 a [Bun](https://bun.sh) 1.4 alebo novší (lockfile je `bun.lock`).
+Potrebné: Node.js 22 (rovnaká verzia beží na Verceli) a [Bun](https://bun.sh) 1.4 alebo novší (lockfile je `bun.lock`).
 
 ```bash
 bun install

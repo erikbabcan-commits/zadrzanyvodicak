@@ -90,6 +90,105 @@
   }
 }
 
+/* Neon "snake" border for the header primary action (Môj prípad).
+   Pure CSS: a conic-gradient ring rotated via a registered custom angle,
+   cut to a 2px frame with a mask, plus a blurred copy as the glow. */
+@property --snake-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes neon-snake-rotate {
+  from {
+    --snake-angle: 0deg;
+  }
+  to {
+    --snake-angle: 360deg;
+  }
+}
+
+.neon-snake {
+  position: relative;
+  isolation: isolate;
+}
+
+.neon-snake::before,
+.neon-snake::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(0.5rem + 2px);
+  pointer-events: none;
+  animation: neon-snake-rotate 4s linear infinite;
+}
+
+/* Border ring: bright head (yellow) trailing through orange into a soft red
+   tail, over a faint static orange base so the shape stays readable. */
+.neon-snake::before {
+  z-index: -1;
+  padding: 2px;
+  background:
+    conic-gradient(
+      from var(--snake-angle),
+      #FACC15 0deg,
+      transparent 1deg,
+      transparent 270deg,
+      #F87171 300deg,
+      #F97316 330deg,
+      #FACC15 359deg
+    ),
+    linear-gradient(rgba(249, 115, 22, 0.28), rgba(249, 115, 22, 0.28));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Glow: the same gradient, blurred, kept below the border ring and the label. */
+.neon-snake::after {
+  z-index: -2;
+  opacity: 0.55;
+  filter: blur(7px);
+  background: conic-gradient(
+    from var(--snake-angle),
+    #FACC15 0deg,
+    transparent 1deg,
+    transparent 270deg,
+    #F87171 300deg,
+    #F97316 330deg,
+    #FACC15 359deg
+  );
+}
+
+.neon-snake:hover::before,
+.neon-snake:hover::after,
+.neon-snake:focus-visible::before,
+.neon-snake:focus-visible::after {
+  animation-play-state: paused;
+}
+
+.neon-snake:focus-visible {
+  outline: 2px solid #FACC15;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-snake::before,
+  .neon-snake::after {
+    animation: none;
+  }
+
+  .neon-snake::before {
+    background: linear-gradient(135deg, #FACC15, #F97316 55%, rgba(249, 115, 22, 0.35));
+  }
+
+  .neon-snake::after {
+    opacity: 0.3;
+    background: linear-gradient(135deg, #FACC15, #F97316);
+  }
+}
+
 @media print {
   html, body {
     min-height: auto !important;

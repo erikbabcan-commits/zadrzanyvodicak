@@ -264,6 +264,42 @@ export class CaseState {
       recommendedDocumentId = 'return_after_ban_70';
       summaryAdvice =
         'Kľúčové je v stanovenej lehote absolvovať nariadené lekárske alebo dopravno-psychologické vyšetrenie a predložiť kladný posudok dopravnému inšpektorátu.';
+    } else if (input.reason === 'drugs') {
+      classification = 'nejasna';
+      classificationTitle = 'Návykové látky — právne posúdenie závisí od okolností';
+      legalSection = '§ 70 a § 91 ods. 4 zákona č. 8/2009 Z. z. · § 289 Trestného zákona';
+      severityLevel = 'high';
+      requiresLawyerReview = true;
+      recommendedDocumentId = 'appeal_retention_decision_70';
+      summaryAdvice =
+        'Možný priestupok aj trestný čin sa posudzujú podľa výsledku vyšetrenia a okolností prípadu. Pri dôvodnom podozrení zákon upravuje preskúmanie psychiatrom; ktoré povinnosti máte a dokedy, si overte v doručenom rozhodnutí.';
+    } else if (input.reason === 'rehab_program') {
+      classification = 'administrativne_zadrzanie';
+      classificationTitle = 'Rehabilitačný program, doškoľovací kurz alebo preskúšanie';
+      legalSection = '§ 70 ods. 1 písm. c) a § 91 zákona č. 8/2009 Z. z.';
+      requiresLawyerReview = true;
+      recommendedDocumentId = 'return_after_ban_70';
+      summaryAdvice =
+        'Pri opakovaných závažných porušeniach alebo pochybnosti o spôsobilosti môže orgán Policajného zboru rozhodnúť o rehabilitačnom programe, doškoľovacom kurze alebo preskúšaní. Čo presne a dokedy máte splniť, určuje vaše rozhodnutie.';
+    } else if (input.reason === 'tax_debt') {
+      classification = 'administrativne_zadrzanie';
+      classificationTitle = 'Zadržanie vodičského preukazu pre daňový nedoplatok';
+      legalSection = '§ 70 ods. 10 a 11 zákona č. 8/2009 Z. z. · § 148a Daňového poriadku';
+      fineRangeEur = 'Podľa výšky daňového nedoplatku a nákladov exekúcie';
+      banRangeText = 'Postup závisí od daňového exekučného príkazu';
+      estimatedBanMonths = 0;
+      requiresLawyerReview = true;
+      recommendedDocumentId = 'appeal_retention_decision_70';
+      summaryAdvice =
+        'Postup riešte so správcom dane, ktorý príkaz vydal. Ak je váš príjem priamo podmienený držbou vodičského preukazu, upozornite na to správcu dane a podmienky si overte s odborníkom.';
+    } else if (input.reason === 'existing_ban') {
+      classification = 'nejasna';
+      classificationTitle = 'Existujúci zákaz, ochranné liečenie alebo neplatný preukaz';
+      legalSection = '§ 70 ods. 1 písm. b), d) a e) zákona č. 8/2009 Z. z.';
+      requiresLawyerReview = true;
+      recommendedDocumentId = 'return_after_ban_70';
+      summaryAdvice =
+        'Postup závisí od toho, či ide o uložený zákaz, súdom uložené ochranné liečenie alebo neplatný preukaz. Počas zákazu nesmiete viesť motorové vozidlo. Podmienky vrátenia si overte podľa rozhodnutia.';
     } else {
       // execution
       classification = 'administrativne_zadrzanie';
@@ -988,19 +1024,24 @@ export class CaseState {
       return steps;
     }
 
+    const isDebt = input.reason === 'execution' || input.reason === 'tax_debt';
+    // Pri § 70 ods. 1 písm. b) až e) sa rozhodnutie o zadržaní nevydáva (ods. 7), pri exekúcii rozhoduje príkaz.
+    // Odvolanie proti rozhodnutiu o zadržaní tu preto neponúkame.
+    const withoutAppeal = isDebt || input.reason === 'rehab_program' || input.reason === 'existing_ban';
+
     steps.push({
       id: 'step-2-decision',
       order: 2,
-      title: input.reason === 'execution' ? 'Overenie exekučného príkazu a ďalšieho postupu' : 'Overenie ďalšieho postupu po zadržaní',
+      title: isDebt ? 'Overenie exekučného príkazu a ďalšieho postupu' : 'Overenie ďalšieho postupu po zadržaní',
       legalBasis: '§ 70 zákona č. 8/2009 Z. z.',
       dueDate: decisionDeadlineDate,
       description:
-        input.reason === 'execution'
+        isDebt
           ? 'Postup riešte s príslušným exekútorom alebo správcom dane; vzor odvolania proti rozhodnutiu o zadržaní nemusí byť vhodný.'
           : 'Pri niektorých dôvodoch zadržania sa rozhodnutie o zadržaní nevydáva. Ak rozhodnutie dostanete, riaďte sa jeho poučením a lehotu na opravný prostriedok overte podľa dátumu doručenia.',
       status: 'urgent',
-      actionLink: input.reason === 'execution' ? '/odbornici' : '/dokumenty',
-      actionLabel: input.reason === 'execution' ? 'Vyhľadať odborníka' : 'Pripraviť odvolanie / kontrolu',
+      actionLink: withoutAppeal ? '/odbornici' : '/dokumenty',
+      actionLabel: withoutAppeal ? 'Vyhľadať odborníka' : 'Pripraviť odvolanie / kontrolu',
     });
 
     if (requiresMedical || requiresPsych) {
@@ -1019,7 +1060,7 @@ export class CaseState {
       });
     }
 
-    if (input.reason !== 'medical_psych' && input.reason !== 'execution') {
+    if (input.reason !== 'medical_psych' && input.reason !== 'rehab_program' && !isDebt) {
       steps.push({
         id: 'step-4-half',
         order: 4,
@@ -1038,7 +1079,7 @@ export class CaseState {
     steps.push({
       id: 'step-5-return',
       order: 5,
-      title: input.reason === 'execution'
+      title: isDebt
         ? 'Overenie vrátenia preukazu po exekúcii'
         : requiresRetest
           ? 'Overenie preskúšania a vrátenia vodičského preukazu'
@@ -1048,8 +1089,8 @@ export class CaseState {
       description:
         'Podmienky vrátenia a požadované prílohy overte podľa rozhodnutia a u príslušného orgánu.',
       status: 'pending',
-      actionLink: input.reason === 'execution' ? '/odbornici' : '/dokumenty',
-      actionLabel: input.reason === 'execution'
+      actionLink: isDebt ? '/odbornici' : '/dokumenty',
+      actionLabel: isDebt
         ? 'Vyhľadať odborníka'
         : recommendedDocId === 'return_after_ban_70' ? 'Vygenerovať žiadosť o vrátenie' : 'Otvoriť generátor',
     });

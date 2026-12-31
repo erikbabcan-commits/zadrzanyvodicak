@@ -78,7 +78,7 @@ describe('measured alcohol value belongs to the driver', () => {
   it('leaves the measured value empty after choosing a scenario on the home page', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
-    clickByText(fixture, 'Vyššia hodnota alkoholu alebo odmietnutie skúšky');
+    clickByText(fixture, 'Vyššia hodnota');
 
     const calculator = openCalculator();
     expect(calculator.calcForm.controls.reason.value).toBe('alcohol');

@@ -7,6 +7,8 @@ import {
   AlcoholUnit,
   CalculationInput,
   DocumentTemplateId,
+  RETENTION_REASON_GROUPS,
+  RETENTION_REASON_LABELS,
   RetentionReason,
   SLOVAK_REGIONS,
   SlovakRegion,
@@ -102,12 +104,13 @@ import {
                 (change)="onFormChange()"
                 class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3.5 py-2.5 text-sm font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               >
-                <option value="alcohol">Alkohol za volantom (dychová skúška / krv)</option>
-                <option value="refusal">Odmietnutie dychovej skúšky alebo lekárskeho vyšetrenia</option>
-                <option value="unpaid_fine">Nezaplatená bloková pokuta na mieste (§ 71)</option>
-                <option value="serious_offense">Prekročenie rýchlosti, dopravná nehoda alebo iný závažný priestupok</option>
-                <option value="medical_psych">Preskúmanie zdravotnej alebo psychickej spôsobilosti</option>
-                <option value="execution">Exekučný príkaz na zadržanie vodičského preukazu</option>
+                @for (group of reasonGroups; track group.id) {
+                  <optgroup [label]="group.label">
+                    @for (reason of group.reasons; track reason) {
+                      <option [value]="reason">{{ reasonLabels[reason] }}</option>
+                    }
+                  </optgroup>
+                }
               </select>
             </div>
 
@@ -469,7 +472,11 @@ import {
               <div class="text-right">
                 <div class="text-xs text-slate-500">Súčet vybraných modelových položiek</div>
                 <div class="font-mono-tabular text-lg font-semibold text-[#0F1D36]">
-                  {{ liveResult().totalEstimatedMinEur }} € – {{ liveResult().totalEstimatedMaxEur }} €
+                  @if (liveResult().totalEstimatedMaxEur > 0) {
+                    {{ liveResult().totalEstimatedMinEur }} € – {{ liveResult().totalEstimatedMaxEur }} €
+                  } @else {
+                    Závisí od rozhodnutia
+                  }
                 </div>
               </div>
             </div>
@@ -510,7 +517,7 @@ import {
               Všetky zadané údaje z kalkulačky automaticky prenesieme do generátora dokumentov alebo do bezplatného dopytu na odborníka vo vašom kraji ({{ currentInput().region }}).
             </p>
             <div class="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-              @if (currentInput().reason !== 'execution') {
+              @if (currentInput().reason !== 'execution' && currentInput().reason !== 'tax_debt') {
               <button
                 type="button"
                 (click)="goToRecommendedDocument(liveResult().recommendedDocumentId)"
@@ -547,6 +554,8 @@ export class CalculatorPage {
   readonly caseState = inject(CaseState);
   private readonly router = inject(Router);
   readonly regions = SLOVAK_REGIONS;
+  readonly reasonGroups = RETENTION_REASON_GROUPS;
+  readonly reasonLabels = RETENTION_REASON_LABELS;
   readonly wizardMode = signal(true);
   readonly wizardStep = signal(0);
   readonly wizardError = signal('');

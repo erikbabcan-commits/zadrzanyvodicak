@@ -33,6 +33,8 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
       <div class="mt-6 overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#0F1D36] relative shadow-xs">
         <img
           src="/banners/hero-services-banner.jpg"
+          srcset="/banners/hero-services-banner-640.webp 640w, /banners/hero-services-banner-960.webp 960w, /banners/hero-services-banner-1600.webp 1600w"
+          sizes="(min-width: 1200px) 1152px, 100vw"
           alt="Organizačná asistencia pre vodičov — zadrzanyvodicak.sk"
           width="1600"
           height="900"

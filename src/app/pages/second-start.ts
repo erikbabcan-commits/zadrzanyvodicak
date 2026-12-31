@@ -105,6 +105,8 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
       <section class="relative overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#0F1D36] shadow-sm">
         <img
           src="/banners/druhy-start-banner.jpg"
+          srcset="/banners/druhy-start-banner-640.webp 640w, /banners/druhy-start-banner-960.webp 960w, /banners/druhy-start-banner-1600.webp 1600w"
+          sizes="(min-width: 1200px) 1152px, 100vw"
           alt="Kampaňový vizuál Druhý štart za volantom — zodpovedný návrat na slovenské cesty"
           width="1600"
           height="900"

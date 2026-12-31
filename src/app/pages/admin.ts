@@ -11,7 +11,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { Unsubscribe } from 'firebase/firestore';
+import type { Unsubscribe } from 'firebase/firestore';
 import { FirebaseService } from '../core/firebase.service';
 import { CaseState } from '../core/case-state';
 import { LoadingSpinner } from '../shared/loading-spinner';
@@ -531,6 +531,7 @@ export class AdminPage {
 
   constructor() {
     if (this.isBrowser) {
+      void this.firebase.load();
       effect(() => {
         const isAdmin = this.firebase.isAdmin();
         this.detachSubscriptions();

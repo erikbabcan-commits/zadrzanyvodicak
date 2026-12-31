@@ -49,6 +49,19 @@ describe('App', () => {
     for (const list of [desktop, mobile]) expect(list).toEqual([...list].sort((a, b) => a.localeCompare(b, 'sk')));
   });
 
+  it('keeps every menu link reachable at every width', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.componentInstance.toggleMobileMenu();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const nav = root.querySelector('header nav')!;
+    // Riadkové menu nesmie žiadny odkaz skryť a mobilné menu musí končiť presne tam, kde riadkové začína.
+    expect([...nav.querySelectorAll('a')].filter((a) => a.classList.contains('hidden'))).toEqual([]);
+    expect([...nav.classList]).toEqual(expect.arrayContaining(['hidden', 'lg:flex']));
+    expect(root.querySelector('[aria-label="Otvoriť mobilné menu"]')!.classList).toContain('lg:hidden');
+    expect(root.querySelector('header .divide-y')!.parentElement!.classList).toContain('lg:hidden');
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

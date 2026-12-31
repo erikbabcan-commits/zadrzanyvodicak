@@ -165,7 +165,7 @@ type SolutionTab = 'testery' | 'autoskoly' | 'doprava';
           @if (drivingSchools.length === 0) {
             <div class="rounded-xl border border-[#E5E0D5] bg-white p-6 text-sm text-slate-600">
               Zoznam autoškôl pripravujeme. Zverejníme iba autoškoly, ktoré so zápisom súhlasili.
-              <a routerLink="/odbornici" [queryParams]="{ kategoria: 'autoskola' }" class="font-semibold text-[#B45309] hover:text-[#92400E]">Poslať bezplatný dopyt →</a>
+              <a routerLink="/odbornici" [queryParams]="{ kategoria: 'autoskola' }" class="inline-flex items-center font-semibold text-[#B45309] hover:text-[#92400E]">Poslať bezplatný dopyt →</a>
             </div>
           }
 

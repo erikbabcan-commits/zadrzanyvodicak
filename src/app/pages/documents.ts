@@ -62,7 +62,7 @@ import {
               [class]="
                 selectedTemplateId() === tpl.id
                   ? 'flex flex-col justify-between rounded-xl border-2 border-[#0F1D36] bg-white p-4 text-left shadow-xs'
-                  : 'flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white/80 p-4 text-left transition-colors hover:border-[#0F1D36]/50'
+                  : 'flex flex-col justify-between rounded-xl border border-[#0F1D36]/60 bg-white/80 p-4 text-left transition-colors hover:border-[#0F1D36]'
               "
             >
               <div>
@@ -100,7 +100,7 @@ import {
               </div>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36]">
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36]">
                 <input
                   type="checkbox"
                   [checked]="includeLawyerReview()"
@@ -142,7 +142,7 @@ import {
                 formControlName="fullName"
                 (input)="syncFormSignal()"
                 placeholder="napr. Ing. Jozef Novák"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -157,7 +157,7 @@ import {
                   formControlName="birthDate"
                   (input)="syncFormSignal()"
                   placeholder="14.05.1986"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
               <div>
@@ -170,7 +170,7 @@ import {
                   formControlName="licenseNumber"
                   (input)="syncFormSignal()"
                   placeholder="EA 482910"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ import {
                 formControlName="address"
                 (input)="syncFormSignal()"
                 placeholder="Bajkalská 24, 821 08 Bratislava"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -200,7 +200,7 @@ import {
                   formControlName="phone"
                   (input)="syncFormSignal()"
                   placeholder="+421 905 123 456"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
               <div>
@@ -213,7 +213,7 @@ import {
                   formControlName="email"
                   (input)="syncFormSignal()"
                   placeholder="jozef.novak@example.sk"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
             </div>
@@ -227,7 +227,7 @@ import {
                 type="text"
                 formControlName="authorityName"
                 (input)="syncFormSignal()"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -240,7 +240,7 @@ import {
                 type="text"
                 formControlName="authorityAddress"
                 (input)="syncFormSignal()"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -255,7 +255,7 @@ import {
                   formControlName="caseNumber"
                   (input)="syncFormSignal()"
                   placeholder="ORPZ-BA-ODI1-2026/004812"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
               <div>
@@ -267,7 +267,7 @@ import {
                   type="date"
                   formControlName="retentionDate"
                   (change)="syncFormSignal()"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@ import {
                 rows="4"
                 formControlName="customArguments"
                 (input)="syncFormSignal()"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs leading-relaxed text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs leading-relaxed text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               ></textarea>
             </div>
 
@@ -294,7 +294,7 @@ import {
                 type="text"
                 formControlName="placeAndDate"
                 (input)="syncFormSignal()"
-                class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               />
             </div>
 
@@ -357,7 +357,7 @@ import {
                 <button
                   type="button"
                   (click)="copyDocumentText()"
-                  class="flex items-center justify-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100"
+                  class="flex items-center justify-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100"
                 >
                   <mat-icon class="text-[18px] shrink-0">content_copy</mat-icon>
                   <span>{{ copied() ? 'Skopírované' : 'Kopírovať text' }}</span>
@@ -381,7 +381,7 @@ import {
               <!-- Sender & Recipient Header -->
               <div class="grid grid-cols-1 gap-6 border-b border-stone-200 pb-6 sm:grid-cols-2">
                 <div>
-                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                     Žiadateľ / Účastník konania:
                   </div>
                   <div class="mt-1 font-semibold">{{ formSignal().fullName || '[Meno a priezvisko]' }}</div>
@@ -394,7 +394,7 @@ import {
                 </div>
 
                 <div class="sm:text-right">
-                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                     Adresát (Príslušný orgán):
                   </div>
                   <div class="mt-1 font-semibold">{{ formSignal().authorityName }}</div>

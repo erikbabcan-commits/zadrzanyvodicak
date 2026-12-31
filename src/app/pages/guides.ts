@@ -93,7 +93,7 @@ import { SeoMeta } from '../core/seo-meta';
           [value]="searchQuery()"
           (input)="onSearch($event)"
           placeholder="Hľadať paragraf alebo situáciu..."
-          class="w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3.5 py-2 text-xs text-[#0F1D36] lg:w-64 focus:border-[#0F1D36] focus:outline-none"
+          class="w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2 text-xs text-[#0F1D36] lg:w-64 focus:border-[#0F1D36] focus:outline-none"
         />
       </div>
 
@@ -181,7 +181,7 @@ import { SeoMeta } from '../core/seo-meta';
             </a>
             <a
               routerLink="/alkohol-kalkulacka"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-white/50 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 whitespace-nowrap shrink-0"
             >
               <mat-icon class="text-[16px]">schedule</mat-icon>
               <span>Zostatkový alkohol</span>

@@ -129,7 +129,7 @@ export const PARTNER_PLANS = [
             aria-label="Filter podľa kraja"
             [value]="selectedRegion()"
             (change)="onRegionChange($event)"
-            class="w-full sm:w-auto rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+            class="w-full sm:w-auto rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
           >
             <option value="all">Celé Slovensko (všetky kraje)</option>
             @for (reg of regions; track reg) {
@@ -143,7 +143,7 @@ export const PARTNER_PLANS = [
             [value]="searchQuery()"
             (input)="onSearchInput($event)"
             placeholder="Mesto alebo meno..."
-            class="w-full sm:w-44 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+            class="w-full sm:w-44 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
           />
 
           <label class="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-700">
@@ -313,7 +313,7 @@ export const PARTNER_PLANS = [
                   <select
                     id="match-category"
                     formControlName="category"
-                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   >
                     @for (cat of categories; track cat.id) {
                       <option [value]="cat.id">{{ cat.label }}</option>
@@ -329,7 +329,7 @@ export const PARTNER_PLANS = [
                 <select
                   id="match-region"
                   formControlName="region"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 >
                   @for (reg of regions; track reg) {
                     <option [value]="reg">{{ reg }}</option>
@@ -344,7 +344,7 @@ export const PARTNER_PLANS = [
                 <select
                   id="match-urgency"
                   formControlName="urgency"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 >
                   <option value="urgent_48h">Potrebujem urýchlene preveriť lehotu na opravný prostriedok</option>
                   <option value="criminal_defense">Možné trestné konanie (§ 289 TZ — individuálne posúdenie)</option>
@@ -362,7 +362,7 @@ export const PARTNER_PLANS = [
                   formControlName="clientName"
                   maxlength="120"
                   placeholder="napr. Peter Kováč"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export const PARTNER_PLANS = [
                     formControlName="clientPhone"
                     maxlength="40"
                     placeholder="+421 90X XXX XXX"
-                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -390,7 +390,7 @@ export const PARTNER_PLANS = [
                     formControlName="clientEmail"
                     maxlength="160"
                     placeholder="meno@email.sk"
-                    class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                 </div>
               </div>
@@ -405,11 +405,11 @@ export const PARTNER_PLANS = [
                   formControlName="message"
                   [attr.maxlength]="messageMax"
                   placeholder="Kedy a prečo vám preukaz zadržali a s čím potrebujete pomôcť"
-                  class="mt-1 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 ></textarea>
               </div>
 
-              <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 text-xs text-slate-700">
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] p-3 text-xs text-slate-700">
                 <input id="match-consent" type="checkbox" formControlName="consent" class="mt-0.5 rounded accent-[#B45309]" />
                 <span>{{ consentText }} *</span>
               </label>

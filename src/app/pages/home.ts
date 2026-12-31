@@ -400,7 +400,7 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
         <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <a
             routerLink="/alkohol-kalkulacka"
-            class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50"
+            class="flex flex-col justify-between rounded-xl border border-[#0F1D36]/60 bg-white p-6 transition-colors hover:border-[#0F1D36]"
           >
             <div>
               <div class="text-xs font-semibold text-[#B45309]">Bezplatný preventívny nástroj</div>
@@ -418,7 +418,7 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
 
           <a
             routerLink="/poradna"
-            class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50"
+            class="flex flex-col justify-between rounded-xl border border-[#0F1D36]/60 bg-white p-6 transition-colors hover:border-[#0F1D36]"
           >
             <div>
               <div class="text-xs font-semibold text-[#B45309]">Informačná poradňa · 8 sprievodcov</div>
@@ -436,7 +436,7 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
 
           <a
             routerLink="/riesenia"
-            class="flex flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-6 transition-colors hover:border-[#0F1D36]/50"
+            class="flex flex-col justify-between rounded-xl border border-[#0F1D36]/60 bg-white p-6 transition-colors hover:border-[#0F1D36]"
           >
             <div>
               <div class="text-xs font-semibold text-[#B45309]">Prevencia a mobilita</div>

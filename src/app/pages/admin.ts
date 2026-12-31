@@ -65,7 +65,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
             <button
               type="button"
               (click)="exportActiveTabCsv()"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
             >
               <mat-icon class="text-[16px]">download</mat-icon>
               <span>Exportovať CSV</span>
@@ -73,7 +73,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
 
             <a
               routerLink="/moj-pripad"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
             >
               <mat-icon class="text-[16px]">folder_special</mat-icon>
               <span>Môj prípad</span>
@@ -136,7 +136,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
                   </button>
                   <a
                     routerLink="/"
-                    class="text-xs font-semibold text-slate-600 hover:text-[#0F1D36]"
+                    class="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-[#0F1D36]"
                   >
                     Späť na úvod portálu
                   </a>
@@ -156,7 +156,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
                   <button
                     type="button"
                     (click)="signOut()"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] hover:bg-stone-100"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-[#0F1D36] hover:bg-stone-100"
                   >
                     <mat-icon class="text-[16px]">logout</mat-icon>
                     <span>Odhlásiť sa a použiť správcovský účet</span>
@@ -256,7 +256,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
               aria-label="Filter podľa kraja"
               [value]="selectedRegion()"
               (change)="onRegionChange($event)"
-              class="w-full sm:w-auto rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+              class="w-full sm:w-auto rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
             >
               <option value="all">Všetky kraje SR</option>
               @for (reg of regions; track reg) {
@@ -268,7 +268,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
               aria-label="Filter podľa stavu"
               [value]="selectedStatus()"
               (change)="onStatusFilterChange($event)"
-              class="w-full sm:w-auto rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+              class="w-full sm:w-auto rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
             >
               <option value="all">Všetky stavy</option>
               @if (activeTab() === 'inquiries') {
@@ -288,7 +288,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
               [value]="searchQuery()"
               (input)="onSearchInput($event)"
               placeholder="Klient, e-mail, partner..."
-              class="w-full sm:w-48 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+              class="w-full sm:w-48 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 sm:py-1.5 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
             />
           </div>
         </div>
@@ -352,7 +352,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
                           [value]="inq.status"
                           [disabled]="updatingId() === inq.id"
                           (change)="onUpdateInquiryStatus(inq, $event)"
-                          class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-1.5 text-xs font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none disabled:opacity-60"
+                          class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-1.5 text-xs font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none disabled:opacity-60"
                         >
                           @for (st of inquiryStatuses; track st) {
                             <option [value]="st">{{ st }}</option>
@@ -429,7 +429,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
                           [value]="ord.status"
                           [disabled]="updatingId() === ord.id"
                           (change)="onUpdateOrderStatus(ord, $event)"
-                          class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-1.5 text-xs font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none disabled:opacity-60"
+                          class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-1.5 text-xs font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none disabled:opacity-60"
                         >
                           @for (st of orderStatuses; track st) {
                             <option [value]="st">{{ st }}</option>

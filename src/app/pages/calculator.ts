@@ -41,13 +41,13 @@ import {
 
           <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 rounded-lg border border-[#E5E0D5] bg-white p-1 self-start shrink-0">
             <span
-              class="rounded-md bg-[#0F1D36] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+              class="inline-flex min-h-11 items-center rounded-md bg-[#0F1D36] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
             >
               Kalkulačka vrátenia VP
             </span>
             <a
               routerLink="/alkohol-kalkulacka"
-              class="rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#0F1D36] whitespace-nowrap shrink-0"
+              class="inline-flex items-center rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#0F1D36] whitespace-nowrap shrink-0"
             >
               Zostatkový alkohol
             </a>
@@ -102,7 +102,7 @@ import {
                 id="reason-select"
                 formControlName="reason"
                 (change)="onFormChange()"
-                class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3.5 py-2.5 text-sm font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                class="mt-1.5 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2.5 text-sm font-medium text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
               >
                 @for (group of reasonGroups; track group.id) {
                   <optgroup [label]="group.label">
@@ -156,7 +156,7 @@ import {
                     max="5"
                     formControlName="alcoholValue"
                     (input)="onFormChange()"
-                    class="w-28 sm:w-32 rounded-lg border border-[#E5E0D5] bg-white px-3 py-2 font-mono-tabular text-base font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                    class="w-28 sm:w-32 rounded-lg border border-[#0F1D36]/60 bg-white px-3 py-2 font-mono-tabular text-base font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                   <span class="text-xs text-slate-600">
                     @if (currentInput().alcoholValue <= 0) {
@@ -183,28 +183,28 @@ import {
                   <button
                     type="button"
                     (click)="setQuickAlcohol(0.30, 'permille')"
-                    class="rounded border border-[#E5E0D5] bg-white px-2 py-0.5 font-mono-tabular text-xs text-slate-700 hover:border-[#0F1D36]"
+                    class="rounded border border-[#0F1D36]/60 bg-white px-2 py-0.5 font-mono-tabular text-xs text-slate-700 hover:border-[#0F1D36]"
                   >
                     0,30 ‰
                   </button>
                   <button
                     type="button"
                     (click)="setQuickAlcohol(0.75, 'permille')"
-                    class="rounded border border-[#E5E0D5] bg-white px-2 py-0.5 font-mono-tabular text-xs text-slate-700 hover:border-[#0F1D36]"
+                    class="rounded border border-[#0F1D36]/60 bg-white px-2 py-0.5 font-mono-tabular text-xs text-slate-700 hover:border-[#0F1D36]"
                   >
                     0,75 ‰
                   </button>
                   <button
                     type="button"
                     (click)="setQuickAlcohol(0.48, 'mgl')"
-                    class="rounded border border-[#E5E0D5] bg-white px-2 py-0.5 font-mono-tabular text-xs text-[#991B1B] hover:border-[#991B1B]"
+                    class="rounded border border-[#0F1D36]/60 bg-white px-2 py-0.5 font-mono-tabular text-xs text-[#991B1B] hover:border-[#991B1B]"
                   >
                     0,48 mg/l (1,00 ‰)
                   </button>
                   <button
                     type="button"
                     (click)="setQuickAlcohol(1.40, 'permille')"
-                    class="rounded border border-[#E5E0D5] bg-white px-2 py-0.5 font-mono-tabular text-xs text-[#991B1B] hover:border-[#991B1B]"
+                    class="rounded border border-[#0F1D36]/60 bg-white px-2 py-0.5 font-mono-tabular text-xs text-[#991B1B] hover:border-[#991B1B]"
                   >
                     1,40 ‰
                   </button>
@@ -223,7 +223,7 @@ import {
                   type="date"
                   formControlName="retentionDate"
                   (change)="onFormChange()"
-                  class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1.5 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 font-mono-tabular text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
 
@@ -235,7 +235,7 @@ import {
                   id="region-input"
                   formControlName="region"
                   (change)="onFormChange()"
-                  class="mt-1.5 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="mt-1.5 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-sm text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 >
                   @for (reg of regions; track reg) {
                     <option [value]="reg">{{ reg }}</option>
@@ -282,7 +282,7 @@ import {
                   type="checkbox"
                   formControlName="tempDrivingAllowed"
                   (change)="onFormChange()"
-                  class="mt-0.5 rounded border-slate-300 accent-[#0F1D36]"
+                  class="mt-0.5 rounded border-[#0F1D36]/60 accent-[#0F1D36]"
                 />
                 <span>V potvrdení mám povolenú ďalšiu jazdu (§ 70 ods. 4 alebo § 71 ods. 2)</span>
               </label>
@@ -292,7 +292,7 @@ import {
                   type="checkbox"
                   formControlName="repeatOffenseIn12Months"
                   (change)="onFormChange()"
-                  class="mt-0.5 rounded border-slate-300 accent-[#0F1D36]"
+                  class="mt-0.5 rounded border-[#0F1D36]/60 accent-[#0F1D36]"
                 />
                 <span>Ide o opakovaný závažný priestupok za posledných 12 mesiacov</span>
               </label>
@@ -395,7 +395,7 @@ import {
                   <mat-icon
                     class="text-[18px]"
                     [class.text-[#B45309]]="liveResult().requiresMedicalExam"
-                    [class.text-slate-400]="!liveResult().requiresMedicalExam"
+                    [class.text-slate-600]="!liveResult().requiresMedicalExam"
                   >
                     {{ liveResult().requiresMedicalExam ? 'assignment_late' : 'check_circle_outline' }}
                   </mat-icon>
@@ -411,7 +411,7 @@ import {
                   <mat-icon
                     class="text-[18px]"
                     [class.text-[#B45309]]="liveResult().requiresPsychEvaluation"
-                    [class.text-slate-400]="!liveResult().requiresPsychEvaluation"
+                    [class.text-slate-600]="!liveResult().requiresPsychEvaluation"
                   >
                     {{ liveResult().requiresPsychEvaluation ? 'psychology' : 'check_circle_outline' }}
                   </mat-icon>
@@ -427,7 +427,7 @@ import {
                   <mat-icon
                     class="text-[18px]"
                     [class.text-[#B45309]]="liveResult().requiresExpertCounseling"
-                    [class.text-slate-400]="!liveResult().requiresExpertCounseling"
+                    [class.text-slate-600]="!liveResult().requiresExpertCounseling"
                   >
                     {{ liveResult().requiresExpertCounseling ? 'event_repeat' : 'check_circle_outline' }}
                   </mat-icon>
@@ -443,7 +443,7 @@ import {
                   <mat-icon
                     class="text-[18px]"
                     [class.text-[#B45309]]="liveResult().requiresDrivingSchoolRetest"
-                    [class.text-slate-400]="!liveResult().requiresDrivingSchoolRetest"
+                    [class.text-slate-600]="!liveResult().requiresDrivingSchoolRetest"
                   >
                     {{ liveResult().requiresDrivingSchoolRetest ? 'directions_car' : 'check_circle_outline' }}
                   </mat-icon>
@@ -530,7 +530,7 @@ import {
 
               <a
                 routerLink="/odbornici"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/50 bg-white/10 px-4 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-white/20"
               >
                 <mat-icon class="text-[18px] shrink-0">gavel</mat-icon>
                 <span>Bezplatný dopyt na odborníka ({{ currentInput().region }})</span>
@@ -538,7 +538,7 @@ import {
 
               <a
                 routerLink="/sluzby"
-                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/25 px-4 py-2.5 text-center text-xs font-semibold text-stone-200 transition-colors hover:bg-white/10"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/50 px-4 py-2.5 text-center text-xs font-semibold text-stone-200 transition-colors hover:bg-white/10"
               >
                 <mat-icon class="text-[18px] shrink-0">support_agent</mat-icon>
                 <span>Balíky asistencie (49 € a 99 €)</span>

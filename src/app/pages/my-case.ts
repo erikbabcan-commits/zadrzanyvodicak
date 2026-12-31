@@ -49,7 +49,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <button
             type="button"
             (click)="downloadJsonBackup()"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
           >
             <mat-icon class="text-[16px]">download</mat-icon>
             <span>Stiahnuť zálohu prípadu</span>
@@ -58,7 +58,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <button
             type="button"
             (click)="toggleImportPanel()"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-stone-100 whitespace-nowrap shrink-0"
           >
             <mat-icon class="text-[16px]">upload</mat-icon>
             <span>Obnoviť zo zálohy</span>
@@ -68,7 +68,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             <button
               type="button"
               (click)="confirmingClear.set(true)"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-[#991B1B]/30 bg-white px-3.5 py-2 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[#991B1B] bg-white px-3.5 py-2 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
             >
               <mat-icon class="text-[16px]">delete_outline</mat-icon>
               <span>Vymazať lokálne dáta</span>
@@ -145,7 +145,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                 type="button"
                 (click)="signOut()"
                 [disabled]="caseState.firebase.authLoading()"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60 whitespace-nowrap shrink-0"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100 disabled:opacity-60 whitespace-nowrap shrink-0"
               >
                 <mat-icon class="text-[16px]">logout</mat-icon>
                 <span>Odhlásiť sa</span>
@@ -229,7 +229,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <button
             type="button"
             (click)="installPwa()"
-            class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0F1D36]/20 bg-white px-4 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-[#0F1D36] hover:text-white whitespace-nowrap shrink-0"
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0F1D36]/60 bg-white px-4 py-2 text-xs font-semibold text-[#0F1D36] transition-colors hover:bg-[#0F1D36] hover:text-white whitespace-nowrap shrink-0"
           >
             <mat-icon class="text-[16px]">install_mobile</mat-icon>
             <span>Nainštalovať aplikáciu</span>
@@ -257,7 +257,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             [value]="importJsonText()"
             (input)="onImportTextChange($event)"
             placeholder="Sem vložte obsah predtým stiahnutého súboru zadrzanyvodicak-pripad.json..."
-            class="mt-3 w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] p-3 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+            class="mt-3 w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] p-3 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
           ></textarea>
           @if (importError()) {
             <p class="mt-1 text-xs text-[#991B1B]">{{ importError() }}</p>
@@ -279,7 +279,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
         <h2 id="next-action-title" class="font-serif-editorial text-2xl font-semibold text-[#0F1D36]">Čo mám urobiť teraz?</h2>
         @if (!caseState.hasConfirmedCalculation()) {
           <p class="mt-2 text-sm text-slate-700">Zatiaľ nemáte uložený výpočet. Vyplňte kalkulačku a potvrďte svoj prípad.</p>
-          <a routerLink="/kalkulacka" class="mt-3 inline-block font-semibold text-[#B45309] underline">Otvoriť sprievodcu</a>
+          <a routerLink="/kalkulacka" class="mt-1 inline-flex items-center font-semibold text-[#B45309] underline">Otvoriť sprievodcu</a>
         } @else if (caseState.nextAction(); as action) {
           <p class="mt-3 text-xs font-semibold uppercase text-[#B45309]">{{ action.kind === 'reminder' ? 'Vaša pripomienka' : 'Odporúčaný krok' }}</p>
           <h3 class="mt-1 text-lg font-semibold text-[#0F1D36]">{{ action.title }}</h3>
@@ -287,7 +287,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
           <p class="mt-2 text-sm text-slate-600">{{ action.description }}</p>
           <div class="mt-4 flex flex-wrap gap-4">
             <button type="button" (click)="completeNextAction(action.kind, action.id)" class="rounded-lg bg-[#0F1D36] px-4 py-2 text-sm font-semibold text-white">Označiť za splnené</button>
-            @if (action.actionLink && action.actionLabel) { <a [routerLink]="action.actionLink" class="self-center text-sm font-semibold text-[#B45309] underline">{{ action.actionLabel }}</a> }
+            @if (action.actionLink && action.actionLabel) { <a [routerLink]="action.actionLink" class="inline-flex items-center self-center text-sm font-semibold text-[#B45309] underline">{{ action.actionLabel }}</a> }
           </div>
         } @else {
           <p class="mt-2 text-sm text-slate-700">Všetky zaznamenané kroky a pripomienky sú splnené. Ďalší postup si overte podľa svojho rozhodnutia.</p>
@@ -327,7 +327,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             {{ caseState.savedDocuments().length }} dok. · {{ caseState.inquiries().length + caseState.serviceOrders().length }} obj.
           </div>
           <div class="mt-1 text-xs">
-            <a routerLink="/kalkulacka" class="font-semibold text-[#B45309] hover:text-[#92400E]">
+            <a routerLink="/kalkulacka" class="inline-flex items-center font-semibold text-[#B45309] hover:text-[#92400E]">
               Upraviť parametre prípadu →
             </a>
           </div>
@@ -373,7 +373,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                       [class.border-[#166534]]="step.status === 'done'"
                       [class.bg-[#166534]]="step.status === 'done'"
                       [class.text-white]="step.status === 'done'"
-                      [class.border-slate-300]="step.status !== 'done'"
+                      [class.border-[#0F1D36]/60]="step.status !== 'done'"
                       [class.bg-white]="step.status !== 'done'"
                     >
                       @if (step.status === 'done') {
@@ -437,12 +437,12 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                   type="text"
                   formControlName="title"
                   placeholder="Názov úlohy..."
-                  class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] sm:col-span-2 focus:border-[#0F1D36] focus:outline-none"
+                  class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] sm:col-span-2 focus:border-[#0F1D36] focus:outline-none"
                 />
                 <input
                   type="date"
                   formControlName="dueDate"
-                  class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-2.5 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-2.5 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
               </div>
               <div class="flex gap-2">
@@ -450,7 +450,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                   type="text"
                   formControlName="note"
                   placeholder="Poznámka (napr. priniesť kolok / doklad o zaplatení)"
-                  class="w-full rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
+                  class="w-full rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -491,7 +491,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                     type="button"
                     (click)="caseState.deleteReminder(rem.id)"
                     aria-label="Odstrániť pripomienku"
-                    class="text-slate-400 hover:text-[#991B1B]"
+                    class="text-slate-600 hover:text-[#991B1B]"
                   >
                     <mat-icon class="text-[16px]">close</mat-icon>
                   </button>
@@ -508,7 +508,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
               </h2>
               <a
                 routerLink="/dokumenty"
-                class="text-xs font-semibold text-[#B45309] hover:text-[#92400E]"
+                class="inline-flex items-center shrink-0 text-xs font-semibold text-[#B45309] hover:text-[#92400E]"
               >
                 + Nové podanie
               </a>
@@ -537,7 +537,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                         <button
                           type="button"
                           (click)="reopenDocument(doc)"
-                          class="rounded border border-[#E5E0D5] px-2.5 py-1 text-xs font-semibold text-[#0F1D36] hover:bg-stone-100"
+                          class="rounded border border-[#0F1D36]/60 px-2.5 py-1 text-xs font-semibold text-[#0F1D36] hover:bg-stone-100"
                         >
                           Otvoriť
                         </button>
@@ -545,7 +545,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                           type="button"
                           (click)="caseState.deleteSavedDocument(doc.id)"
                           aria-label="Odstrániť dokument"
-                          class="text-slate-400 hover:text-[#991B1B]"
+                          class="text-slate-600 hover:text-[#991B1B]"
                         >
                           <mat-icon class="text-[16px]">delete_outline</mat-icon>
                         </button>

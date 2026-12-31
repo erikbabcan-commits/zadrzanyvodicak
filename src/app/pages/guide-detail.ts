@@ -15,9 +15,9 @@ import { SeoMeta } from '../core/seo-meta';
     <div class="screen-dvh mx-auto max-w-[1200px] px-4 py-6 sm:px-6 sm:py-10 lg:py-12">
       <!-- Breadcrumb Navigation -->
       <nav aria-label="Navigačná cesta" class="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <a routerLink="/" class="hover:text-[#0F1D36]">Domov</a>
+        <a routerLink="/" class="inline-flex min-w-11 items-center hover:text-[#0F1D36]">Domov</a>
         <span aria-hidden="true">/</span>
-        <a routerLink="/poradna" class="hover:text-[#0F1D36]">Poradňa</a>
+        <a routerLink="/poradna" class="inline-flex min-w-11 items-center hover:text-[#0F1D36]">Poradňa</a>
         <span aria-hidden="true">/</span>
         <span class="text-[#0F1D36] font-medium">{{ article().categoryLabel }}</span>
       </nav>
@@ -157,7 +157,7 @@ import { SeoMeta } from '../core/seo-meta';
 
               <a
                 routerLink="/odbornici"
-                class="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F1D36]"
+                class="flex w-full items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F1D36]"
               >
                 <mat-icon class="text-[18px]">person_search</mat-icon>
                 <span>Bezplatný dopyt na odborníka</span>
@@ -175,7 +175,7 @@ import { SeoMeta } from '../core/seo-meta';
                 <li class="py-3 first:pt-0 last:pb-0">
                   <a
                     [routerLink]="['/poradna', rel.slug]"
-                    class="block text-xs font-semibold text-[#0F1D36] hover:text-[#B45309] leading-snug"
+                    class="flex items-center text-xs font-semibold text-[#0F1D36] hover:text-[#B45309] leading-snug"
                   >
                     {{ rel.title }}
                   </a>

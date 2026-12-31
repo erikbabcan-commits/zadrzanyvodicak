@@ -436,6 +436,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
               <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <input
                   id="reminder-title"
+                  aria-label="Názov úlohy"
                   type="text"
                   formControlName="title"
                   placeholder="Názov úlohy..."
@@ -443,6 +444,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                 />
                 <input
                   id="reminder-due-date"
+                  aria-label="Termín úlohy"
                   type="date"
                   formControlName="dueDate"
                   class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-2.5 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
@@ -451,6 +453,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
               <div class="flex gap-2">
                 <input
                   id="reminder-note"
+                  aria-label="Poznámka k úlohe"
                   type="text"
                   formControlName="note"
                   placeholder="Poznámka (napr. priniesť kolok / doklad o zaplatení)"

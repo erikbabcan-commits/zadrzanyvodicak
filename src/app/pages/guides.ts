@@ -88,6 +88,7 @@ import { SeoMeta } from '../core/seo-meta';
         </div>
 
         <input
+          id="guides-search"
           type="text"
           aria-label="Hľadať sprievodcu podľa témy alebo paragrafu"
           [value]="searchQuery()"

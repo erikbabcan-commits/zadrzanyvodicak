@@ -253,6 +253,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             </button>
           </div>
           <textarea
+            id="case-import-json"
             rows="4"
             [value]="importJsonText()"
             (input)="onImportTextChange($event)"
@@ -434,12 +435,14 @@ import { LoadingSpinner } from '../shared/loading-spinner';
             <form [formGroup]="reminderForm" (ngSubmit)="addReminder()" class="mt-4 space-y-2.5">
               <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <input
+                  id="reminder-title"
                   type="text"
                   formControlName="title"
                   placeholder="Názov úlohy..."
                   class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3 py-2 text-xs text-[#0F1D36] sm:col-span-2 focus:border-[#0F1D36] focus:outline-none"
                 />
                 <input
+                  id="reminder-due-date"
                   type="date"
                   formControlName="dueDate"
                   class="rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-2.5 py-2 font-mono-tabular text-xs text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
@@ -447,6 +450,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
               </div>
               <div class="flex gap-2">
                 <input
+                  id="reminder-note"
                   type="text"
                   formControlName="note"
                   placeholder="Poznámka (napr. priniesť kolok / doklad o zaplatení)"
@@ -467,6 +471,7 @@ import { LoadingSpinner } from '../shared/loading-spinner';
                 <div class="flex items-start justify-between gap-3 py-3">
                   <label class="flex cursor-pointer items-start gap-2.5 text-xs">
                     <input
+                      [id]="'reminder-done-' + rem.id"
                       type="checkbox"
                       [checked]="rem.completed"
                       (change)="caseState.toggleReminder(rem.id)"

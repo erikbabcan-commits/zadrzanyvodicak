@@ -214,6 +214,7 @@ import { LAWYER_REVIEW_INDICATIVE_PRICE_EUR, SLOVAK_REGIONS, SlovakRegion } from
 
                 <label class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] p-3 text-xs text-slate-700">
                   <input
+                    id="interested-in-lawyer"
                     type="checkbox"
                     [checked]="interestedInLawyer()"
                     (change)="toggleLawyerInterest()"

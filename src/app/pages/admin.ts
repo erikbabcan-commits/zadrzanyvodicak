@@ -253,6 +253,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
 
           <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <select
+              id="admin-filter-region"
               aria-label="Filter podľa kraja"
               [value]="selectedRegion()"
               (change)="onRegionChange($event)"
@@ -265,6 +266,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
             </select>
 
             <select
+              id="admin-filter-status"
               aria-label="Filter podľa stavu"
               [value]="selectedStatus()"
               (change)="onStatusFilterChange($event)"
@@ -283,6 +285,7 @@ const ORDER_STATUS_OPTIONS: ServiceOrderStatus[] = [
             </select>
 
             <input
+              id="admin-search"
               type="text"
               aria-label="Hľadať klienta, e-mail alebo partnera"
               [value]="searchQuery()"

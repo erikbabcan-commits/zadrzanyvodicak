@@ -102,6 +102,7 @@ import {
             <div class="flex items-center gap-3 shrink-0">
               <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#0F1D36]/60 bg-[#FBF9F5] px-3.5 py-2 text-xs font-semibold text-[#0F1D36]">
                 <input
+                  id="include-lawyer-review"
                   type="checkbox"
                   [checked]="includeLawyerReview()"
                   (change)="toggleLawyerReview()"
@@ -138,6 +139,7 @@ import {
               </label>
               <input
                 id="full-name"
+                autocomplete="name"
                 type="text"
                 formControlName="fullName"
                 (input)="syncFormSignal()"
@@ -181,6 +183,7 @@ import {
               </label>
               <input
                 id="address"
+                autocomplete="street-address"
                 type="text"
                 formControlName="address"
                 (input)="syncFormSignal()"
@@ -196,6 +199,7 @@ import {
                 </label>
                 <input
                   id="phone"
+                  autocomplete="tel"
                   type="text"
                   formControlName="phone"
                   (input)="syncFormSignal()"
@@ -209,6 +213,7 @@ import {
                 </label>
                 <input
                   id="email"
+                  autocomplete="email"
                   type="email"
                   formControlName="email"
                   (input)="syncFormSignal()"

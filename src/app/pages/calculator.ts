@@ -279,6 +279,7 @@ import {
             <div class="space-y-2.5 border-t border-[#E5E0D5] pt-4">
               <label [hidden]="wizardMode() && wizardStep() !== 2" class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
                 <input
+                  id="temp-driving-allowed"
                   type="checkbox"
                   formControlName="tempDrivingAllowed"
                   (change)="onFormChange()"
@@ -289,6 +290,7 @@ import {
 
               <label [hidden]="wizardMode() && wizardStep() !== 3" class="flex cursor-pointer items-start gap-2.5 text-xs text-slate-700">
                 <input
+                  id="repeat-offense-12-months"
                   type="checkbox"
                   formControlName="repeatOffenseIn12Months"
                   (change)="onFormChange()"

@@ -156,7 +156,9 @@ import {
                     class="w-28 sm:w-32 rounded-lg border border-[#E5E0D5] bg-white px-3 py-2 font-mono-tabular text-base font-semibold text-[#0F1D36] focus:border-[#0F1D36] focus:outline-none"
                   />
                   <span class="text-xs text-slate-600">
-                    @if (currentInput().alcoholUnit === 'permille') {
+                    @if (currentInput().alcoholValue <= 0) {
+                      Zadajte hodnotu z potvrdenia alebo záznamu o meraní, nie odhad.
+                    } @else if (currentInput().alcoholUnit === 'permille') {
                       ‰ (zodpovedá cca
                       <strong class="font-mono-tabular text-[#0F1D36]">
                         {{ (currentInput().alcoholValue / 2.083).toFixed(2) }} mg/l
@@ -551,13 +553,20 @@ export class CalculatorPage {
   readonly wizardTitles = ['Dôvod zadržania', 'Nameraná hodnota', 'Dátum a povolenie jazdy', 'Zákaz a okolnosti', 'Kraj konania', 'Skontrolujte odpovede'];
   readonly wizardDescriptions = ['Vyberte dôvod podľa potvrdenia alebo rozhodnutia.', 'Zadajte hodnotu a jednotku podľa výsledku merania.', 'Uveďte dátum z potvrdenia a prípadné povolenie dočasnej jazdy.', 'Zadajte známu dĺžku zákazu alebo ponechajte neznámu.', 'Vyberte kraj príslušného orgánu.', 'Pred uložením overte údaje aj orientačný výsledok.'];
   private saved = false;
-  private readonly initialInput = this.caseState.calculationDraft() ?? this.caseState.activeInput();
+  private readonly savedInput = this.caseState.activeInput();
+  private readonly initialInput: CalculationInput = {
+    ...this.savedInput,
+    reason: this.caseState.preselectedReason() ?? this.savedInput.reason,
+  };
+  /** Predvyplní sa iba hodnota, ktorú vodič sám uložil pri prípade s alkoholom. */
+  private readonly savedAlcoholValue =
+    this.caseState.hasConfirmedCalculation() && this.savedInput.reason === 'alcohol' ? this.savedInput.alcoholValue : null;
 
   readonly calcForm = new FormGroup({
     reason: new FormControl<RetentionReason>(this.initialInput.reason, {
       nonNullable: true,
     }),
-    alcoholValue: new FormControl<number | null>(this.caseState.hasConfirmedCalculation() || this.caseState.calculationDraft() ? this.initialInput.alcoholValue : null, {
+    alcoholValue: new FormControl<number | null>(this.savedAlcoholValue, {
       validators: [Validators.required, Validators.min(0), Validators.max(5)],
     }),
     alcoholUnit: new FormControl<AlcoholUnit>(this.initialInput.alcoholUnit, {
@@ -586,7 +595,7 @@ export class CalculatorPage {
 
   constructor() {
     this.onFormChange();
-    this.caseState.calculationDraft.set(null);
+    this.caseState.preselectedReason.set(null);
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -643,13 +652,14 @@ export class CalculatorPage {
       return;
     }
     this.calcForm.markAsDirty();
+    const isEmpty = this.calcForm.controls.alcoholValue.value === null;
     const converted =
       unit === 'mgl'
         ? Number((current.alcoholValue / 2.083).toFixed(2))
         : Number((current.alcoholValue * 2.083).toFixed(2));
     this.calcForm.patchValue({
       alcoholUnit: unit,
-      alcoholValue: converted,
+      alcoholValue: isEmpty ? null : converted,
     });
     this.onFormChange();
   }

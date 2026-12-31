@@ -131,7 +131,7 @@ import { SeoMeta } from '../core/seo-meta';
               Prepojené nástroje k tomuto sprievodcovi
             </h2>
             <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Spustite si prednastavený výpočet lehôt a nákladov alebo rovno otvorte príslušný vzor podania.
+              Spustite si orientačný výpočet s predvyplneným dôvodom zadržania alebo rovno otvorte príslušný vzor podania.
             </p>
 
             <div class="mt-5 space-y-2.5">
@@ -242,14 +242,7 @@ export class GuideDetailPage {
   }
 
   launchScenarioInCalculator(): void {
-    const a = this.article();
-    const current = this.caseState.activeInput();
-    this.caseState.calculationDraft.set({
-      ...current,
-      reason: a.recommendedReason,
-      alcoholValue: a.recommendedAlcoholPermille ?? current.alcoholValue,
-      alcoholUnit: 'permille',
-    });
+    this.caseState.preselectedReason.set(this.article().recommendedReason);
     this.router.navigate(['/kalkulacka']);
   }
 

@@ -367,9 +367,9 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
 
               <div class="mt-4 divide-y divide-[#E5E0D5] text-xs">
                 <div class="py-3">
-                  <div class="font-semibold text-[#0F1D36]">Integrované dopravné systémy (IDS BK, IDS Východ, Žilina)</div>
+                  <div class="font-semibold text-[#0F1D36]">Integrované dopravné systémy (IDS BK, IDS Východ, IDS PLUS)</div>
                   <p class="mt-0.5 text-slate-600">
-                    Predplatné mesačné alebo štvrťročné lístky kombinujúce vlak, prímestský autobus a MHD. Cenu a zľavy overte u dopravcu.
+                    Predplatné lístky na zapojené vlaky a prímestské autobusy, v niektorých mestách aj na MHD. Rozsah, cenu a zľavy overte u dopravcu.
                   </p>
                 </div>
                 <div class="py-3">

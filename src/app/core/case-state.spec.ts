@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { CaseState, formatCaseDate, selectNextAction, validCaseDate } from './case-state';
 import { FirebaseService } from './firebase.service';
 import { CaseReminder, TimelineStep } from './legal-data';
+import { ALTERNATIVE_TRANSPORT_OPTIONS, BREATHALYZER_CATALOG } from './seo-content';
 
 const step = (id: string, dueDate: string, status: TimelineStep['status'] = 'pending'): TimelineStep => ({
   id, order: 1, title: id, legalBasis: '', dueDate, description: '', status,
@@ -76,5 +77,26 @@ describe('safe calculation results', () => {
     expect(state.timeline().find((item) => item.id === 'step-2-decision')?.dueDate).toBe('');
     expect(state.timeline().find((item) => item.id === 'step-2-decision')?.status).toBe('done');
     expect(state.reminders()[0].dueDate).toBe('2026-12-31');
+  });
+
+  it('lists the psychiatric review separately from the ordinary medical exam', () => {
+    TestBed.configureTestingModule({ providers: [CaseState, { provide: PLATFORM_ID, useValue: 'server' }, { provide: FirebaseService, useValue: {} }] });
+    const state = TestBed.inject(CaseState);
+    const costs = (reason: 'alcohol' | 'medical_psych') =>
+      state.evaluateCalculation({ ...state.activeInput(), reason, imposedBanMonths: 0 }).costBreakdown;
+
+    const psychiatrist = costs('alcohol').find((item) => item.label.includes('psychiatrom'));
+    const doctor = costs('alcohol').find((item) => item.label.startsWith('Lekárske vyšetrenie'));
+    expect([psychiatrist?.amountMin, psychiatrist?.amountMax]).toEqual([50, 150]);
+    expect([doctor?.amountMin, doctor?.amountMax]).toEqual([30, 40]);
+    expect(costs('medical_psych').some((item) => item.label.includes('psychiatrom'))).toBe(false);
+  });
+
+  it('offers testers and transport without unverified prices, brands or certificates', () => {
+    const testers = JSON.stringify(BREATHALYZER_CATALOG);
+    const transport = JSON.stringify(ALTERNATIVE_TRANSPORT_OPTIONS);
+
+    expect(testers).not.toMatch(/Dräger|AlcoQuant|AlcoForce|Sentech|certifik/i);
+    expect(testers + transport).not.toContain('€');
   });
 });

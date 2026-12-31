@@ -327,6 +327,7 @@ import {
                 <span>Spolu pre EB-EU s. r. o.</span>
                 <span class="font-mono-tabular">{{ totalPriceEur() }} €</span>
               </div>
+              <p class="mt-2 text-xs text-slate-600">Online platba zatiaľ nie je zapnutá. Za uloženie, tlač ani kopírovanie tu teraz nič neplatíte.</p>
             </div>
 
             <div class="flex flex-col gap-2.5 pt-2">

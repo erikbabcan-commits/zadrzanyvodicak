@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CaseState } from '../core/case-state';
-import { RetentionReason } from '../core/legal-data';
+import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '../core/legal-data';
 
 @Component({
   selector: 'app-home',
@@ -23,8 +23,8 @@ import { RetentionReason } from '../core/legal-data';
           </div>
 
           <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-            <!-- Left 7 Cols: Editorial Proposition -->
-            <div class="flex flex-col justify-between lg:col-span-7">
+            <!-- Editorial Proposition -->
+            <div class="flex flex-col justify-between lg:col-span-12">
               <div>
                 <h1 class="font-serif-editorial text-[clamp(1.85rem,4vw,3.5rem)] text-[#0F1D36] font-semibold tracking-tight leading-[1.12]">
                   Zadržali vám vodičský preukaz? Zorientujte sa v možných krokoch od prvého dňa až po vrátenie preukazu.
@@ -55,8 +55,8 @@ import { RetentionReason } from '../core/legal-data';
               }
             </div>
 
-            <!-- Right 5 Cols: Quick Situation Selector Card -->
-            <div class="lg:col-span-5">
+            <!-- Quick Situation Selector Card: osem kategórií, na počítači v dvoch stĺpcoch -->
+            <div class="lg:col-span-12">
               <div class="flex h-full flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6 shadow-sm">
                 <div>
                   <div class="flex items-center justify-between border-b border-[#E5E0D5] pb-4">
@@ -72,54 +72,51 @@ import { RetentionReason } from '../core/legal-data';
                     Kliknutím predvyplníme dôvod. Nameranú hodnotu a dátum zadáte sami:
                   </p>
 
-                  <div class="mt-4 space-y-2.5">
-                    <button
-                      type="button"
-                      (click)="quickStartScenario('alcohol')"
-                      class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
-                    >
-                      <div>
-                        <div class="text-sm font-semibold text-[#0F1D36]">Alkohol do 1,00 ‰ (pod 0,48 mg/l)</div>
-                        <div class="text-xs text-slate-600">Možné správne alebo trestné konanie · závisí od okolností</div>
-                      </div>
-                      <mat-icon class="text-slate-500">arrow_forward</mat-icon>
-                    </button>
-
-                    <button
-                      type="button"
-                      (click)="quickStartScenario('alcohol')"
-                      class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
-                    >
-                      <div>
-                        <div class="text-sm font-semibold text-[#0F1D36]">Vyššia hodnota alkoholu alebo odmietnutie skúšky</div>
-                        <div class="text-xs text-slate-600">Možné trestnoprávne riziko · Individuálne posúdenie podľa § 289</div>
-                      </div>
-                      <mat-icon class="text-slate-500">arrow_forward</mat-icon>
-                    </button>
-
-                    <button
-                      type="button"
-                      (click)="quickStartScenario('unpaid_fine')"
-                      class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
-                    >
-                      <div>
-                        <div class="text-sm font-semibold text-[#0F1D36]">Nezaplatená bloková pokuta na mieste (§ 71)</div>
-                        <div class="text-xs text-slate-600">Lehotu úhrady a spôsob vrátenia si overte podľa dokladov</div>
-                      </div>
-                      <mat-icon class="text-slate-500">arrow_forward</mat-icon>
-                    </button>
-
-                    <button
-                      type="button"
-                      (click)="quickStartScenario('serious_offense')"
-                      class="flex w-full items-center justify-between rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-3 text-left transition-colors hover:border-[#0F1D36]"
-                    >
-                      <div>
-                        <div class="text-sm font-semibold text-[#0F1D36]">Prekročenie rýchlosti, nehoda alebo spôsobilosť</div>
-                        <div class="text-xs text-slate-600">Postup závisí od dôvodu zadržania a rozhodnutia</div>
-                      </div>
-                      <mat-icon class="text-slate-500">arrow_forward</mat-icon>
-                    </button>
+                  <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-6">
+                  @for (group of groups; track group.id) {
+                    <div>
+                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">{{ group.label }}</h3>
+                    <div class="mt-2 space-y-2">
+                      @for (category of group.categories; track category.id) {
+                        @if (category.choices.length === 1) {
+                          <button
+                            type="button"
+                            [attr.data-category]="category.id"
+                            (click)="quickStartScenario(category.choices[0].reason)"
+                            class="flex w-full items-center justify-between gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5 text-left transition-colors hover:border-[#0F1D36]"
+                          >
+                            <span>
+                              <span class="block text-sm font-semibold text-[#0F1D36]">{{ category.title }}</span>
+                              <span class="block text-xs text-slate-600">{{ category.note }}</span>
+                            </span>
+                            <mat-icon class="shrink-0 text-slate-500">arrow_forward</mat-icon>
+                          </button>
+                        } @else {
+                          <div
+                            role="group"
+                            [attr.data-category]="category.id"
+                            [attr.aria-label]="category.title"
+                            class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5"
+                          >
+                            <div class="text-sm font-semibold text-[#0F1D36]">{{ category.title }}</div>
+                            <div class="text-xs text-slate-600">{{ category.note }}</div>
+                            <div class="mt-2 flex flex-wrap gap-2">
+                              @for (choice of category.choices; track choice.reason) {
+                                <button
+                                  type="button"
+                                  (click)="quickStartScenario(choice.reason)"
+                                  class="min-h-9 rounded-md border border-[#0F1D36]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
+                                >
+                                  {{ choice.label }}
+                                </button>
+                              }
+                            </div>
+                          </div>
+                        }
+                      }
+                    </div>
+                    </div>
+                  }
                   </div>
                 </div>
 
@@ -469,6 +466,11 @@ import { RetentionReason } from '../core/legal-data';
 export class HomePage {
   readonly caseState = inject(CaseState);
   private readonly router = inject(Router);
+  readonly groups = RETENTION_REASON_GROUPS.map(({ id, label }) => ({
+    id,
+    label,
+    categories: RETENTION_CATEGORIES.filter((category) => category.group === id),
+  }));
 
   quickStartScenario(reason: RetentionReason): void {
     this.caseState.preselectedReason.set(reason);

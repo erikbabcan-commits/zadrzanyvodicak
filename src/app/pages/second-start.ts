@@ -403,7 +403,7 @@ const SOCIAL_BANNERS_GALLERY: readonly DownloadableBannerAsset[] = [
               </h3>
               <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-stone-200">
                 <li>
-                  <strong class="text-white">1. Potvrdenie o zadržaní:</strong> Policajt vám vydá potvrdenie o zadržaní a preukaz postupuje príslušnému orgánu podľa § 70 ods. 4 alebo § 71 ods. 2 zákona č. 8/2009 Z. z.
+                  <strong class="text-white">1. Potvrdenie o zadržaní:</strong> Policajt vám musí vydať potvrdenie a preukaz odoslať dopravnému inšpektorátu najneskôr nasledujúci pracovný deň.
                 </li>
                 <li>
                   <strong class="text-white">2. Vyšetrenie a odber krvi:</strong> Ak máte pochybnosti o výsledku, oznámte ich policajtovi. Podmienky a postup vyšetrenia vrátane prípadného odberu krvi závisia od okolností a zákonného postupu.

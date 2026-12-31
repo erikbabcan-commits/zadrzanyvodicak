@@ -4,7 +4,121 @@ export type RetentionReason =
   | 'unpaid_fine'
   | 'serious_offense'
   | 'medical_psych'
-  | 'execution';
+  | 'execution'
+  | 'drugs'
+  | 'rehab_program'
+  | 'tax_debt'
+  | 'existing_ban';
+
+/** Názvy dôvodov v kalkulačke. Nový dôvod bez názvu neprejde kontrolou typov. */
+export const RETENTION_REASON_LABELS: Record<RetentionReason, string> = {
+  alcohol: 'Alkohol za volantom (dychová skúška / krv)',
+  refusal: 'Odmietnutie dychovej skúšky alebo lekárskeho vyšetrenia',
+  drugs: 'Drogy alebo iné návykové látky',
+  serious_offense: 'Prekročenie rýchlosti, dopravná nehoda alebo iný závažný priestupok',
+  unpaid_fine: 'Nezaplatená bloková pokuta na mieste (§ 71)',
+  rehab_program: 'Opakované porušenia, rehabilitačný program alebo preskúšanie',
+  medical_psych: 'Preskúmanie zdravotnej alebo psychickej spôsobilosti',
+  execution: 'Exekučný príkaz na zadržanie vodičského preukazu',
+  tax_debt: 'Daňový nedoplatok (príkaz správcu dane)',
+  existing_ban: 'Existujúci zákaz, ochranné liečenie alebo neplatný preukaz',
+};
+
+export interface RetentionReasonGroup {
+  id: 'roadside' | 'obligations';
+  label: string;
+  reasons: readonly RetentionReason[];
+}
+
+export const RETENTION_REASON_GROUPS: readonly RetentionReasonGroup[] = [
+  {
+    id: 'roadside',
+    label: 'Dopravná kontrola na mieste',
+    reasons: ['alcohol', 'refusal', 'drugs', 'serious_offense'],
+  },
+  {
+    id: 'obligations',
+    label: 'Pokuty, spôsobilosť a dlhy',
+    reasons: ['unpaid_fine', 'rehab_program', 'medical_psych', 'execution', 'tax_debt', 'existing_ban'],
+  },
+];
+
+export interface RetentionCategory {
+  id: string;
+  group: RetentionReasonGroup['id'];
+  title: string;
+  note: string;
+  /** Pri viacerých možnostiach si vodič vyberie presný dôvod priamo na karte. */
+  choices: readonly { reason: RetentionReason; label: string }[];
+}
+
+export const RETENTION_CATEGORIES: readonly RetentionCategory[] = [
+  {
+    id: 'alcohol_low',
+    group: 'roadside',
+    title: 'Alkohol do 1,00 ‰ (pod 0,48 mg/l)',
+    note: 'Možné správne alebo trestné konanie · závisí od okolností',
+    choices: [{ reason: 'alcohol', label: 'Alkohol' }],
+  },
+  {
+    id: 'alcohol_high_refusal',
+    group: 'roadside',
+    title: 'Vyššia hodnota alkoholu alebo odmietnutie skúšky',
+    note: 'Možné trestnoprávne riziko · Individuálne posúdenie podľa § 289',
+    choices: [
+      { reason: 'alcohol', label: 'Vyššia hodnota' },
+      { reason: 'refusal', label: 'Odmietnutie skúšky' },
+    ],
+  },
+  {
+    id: 'drugs',
+    group: 'roadside',
+    title: 'Drogy alebo iné návykové látky',
+    note: 'Posudzuje sa individuálne podľa vyšetrenia a okolností',
+    choices: [{ reason: 'drugs', label: 'Drogy' }],
+  },
+  {
+    id: 'serious_offense',
+    group: 'roadside',
+    title: 'Rýchlosť, nehoda alebo iný závažný priestupok',
+    note: 'Postup závisí od dôvodu zadržania a rozhodnutia',
+    choices: [{ reason: 'serious_offense', label: 'Závažný priestupok' }],
+  },
+  {
+    id: 'unpaid_fine',
+    group: 'obligations',
+    title: 'Nezaplatená bloková pokuta na mieste (§ 71)',
+    note: 'Lehotu úhrady a spôsob vrátenia si overte podľa dokladov',
+    choices: [{ reason: 'unpaid_fine', label: 'Pokuta' }],
+  },
+  {
+    id: 'rehab_program',
+    group: 'obligations',
+    title: 'Opakované porušenia, program alebo preskúšanie',
+    note: 'Povinnosti a termíny určuje rozhodnutie podľa § 91',
+    choices: [
+      { reason: 'rehab_program', label: 'Program alebo preskúšanie' },
+      { reason: 'medical_psych', label: 'Lekár alebo psychológ' },
+    ],
+  },
+  {
+    id: 'execution',
+    group: 'obligations',
+    title: 'Exekúcia alebo daňový nedoplatok',
+    note: 'Postup závisí od toho, kto príkaz vydal',
+    choices: [
+      { reason: 'execution', label: 'Exekúcia' },
+      { reason: 'tax_debt', label: 'Daňový nedoplatok' },
+    ],
+  },
+  {
+    id: 'existing_ban',
+    group: 'obligations',
+    title: 'Existujúci zákaz, liečenie alebo neplatný preukaz',
+    note: 'Postup závisí od rozhodnutia a stavu preukazu',
+    choices: [{ reason: 'existing_ban', label: 'Existujúci zákaz' }],
+  },
+];
 
 export type AlcoholUnit = 'permille' | 'mgl';
 

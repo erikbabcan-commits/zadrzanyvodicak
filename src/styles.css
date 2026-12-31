@@ -71,6 +71,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .zv-spinner-orbit {
     animation: zv-gentle-pulse 1.8s ease-in-out infinite;
   }

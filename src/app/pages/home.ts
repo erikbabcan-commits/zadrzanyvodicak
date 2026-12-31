@@ -11,10 +11,10 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
   template: `
     <div class="space-y-12 sm:space-y-16 pb-12 sm:pb-16">
       <!-- Hero Section (100dvh viewport-fitted on desktop, tablet & mobile) -->
-      <section class="screen-dvh flex flex-col justify-center border-b border-[#E5E0D5] bg-[#FBF9F5] py-8 sm:py-12 lg:py-14">
+      <section class="screen-dvh border-b border-[#E5E0D5] bg-[#FBF9F5] py-4 sm:py-6">
         <div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6">
           <!-- Nezávislé vyhlásenie (unboxed metadata with · separators) -->
-          <div class="mb-4 sm:mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
+          <div class="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
             <span class="font-semibold text-[#0F1D36]">Nezávislá slovenská informačná platforma</span>
             <span aria-hidden="true">·</span>
             <span>Zákon č. 8/2009 Z. z. o cestnej premávke</span>
@@ -22,142 +22,135 @@ import { RETENTION_CATEGORIES, RETENTION_REASON_GROUPS, RetentionReason } from '
             <span>Údaje k 5. 12. 2026</span>
           </div>
 
-          <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-            <!-- Editorial Proposition -->
-            <div class="flex flex-col justify-between lg:col-span-12">
-              <div>
-                <h1 class="font-serif-editorial text-[clamp(1.85rem,4vw,3.5rem)] text-[#0F1D36] font-semibold tracking-tight leading-[1.12]">
-                  Zadržali vám vodičský preukaz? Zorientujte sa v možných krokoch od prvého dňa až po vrátenie preukazu.
-                </h1>
-                <p class="mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700">
-                  Zorientujte sa v možných postupoch podľa § 70, § 71 a § 289 Trestného zákona, v príkladoch nákladov a vzoroch podaní. Lehoty, prípadné upustenie od zákazu a povinnosti overte podľa rozhodnutia a s odborníkom.
-                </p>
-              </div>
+          <h1 class="font-serif-editorial text-[1.375rem] font-semibold leading-[1.18] tracking-tight text-[#0F1D36] sm:text-[1.75rem] lg:text-[2rem]">
+            Zadržali vám vodičský preukaz? Zorientujte sa v možných krokoch od prvého dňa až po vrátenie preukazu.
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+            Zorientujte sa v možných postupoch podľa § 70, § 71 a § 289 Trestného zákona, v príkladoch nákladov a vzoroch podaní. Lehoty, prípadné upustenie od zákazu a povinnosti overte podľa rozhodnutia a s odborníkom.
+          </p>
 
-              <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                <a
-                  routerLink="/kalkulacka"
-                  class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 sm:px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#92400E]"
-                >
-                  <mat-icon class="text-[20px] shrink-0">calculate</mat-icon>
-                  <span>Spustiť bezplatnú kalkulačku</span>
-                </a>
-                <a
-                  routerLink="/moj-pripad"
-                  class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0F1D36]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
-                >
-                  <mat-icon class="text-[20px] shrink-0">folder_special</mat-icon>
-                  <span>Otvoriť Môj prípad</span>
-                </a>
-              </div>
-              @if (caseState.hasConfirmedCalculation() && caseState.nextAction(); as next) {
-                <a routerLink="/moj-pripad" fragment="dalsi-krok" class="mt-4 text-sm font-semibold text-[#B45309] underline">Čo mám urobiť teraz? {{ next.title }}</a>
+          <!-- Výber dôvodu: hlavná akcia stránky, osem kategórií v dvoch skupinách -->
+          <div class="mt-4 rounded-2xl border-2 border-[#0F1D36] bg-white p-3 shadow-md sm:p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Rýchla diagnostika situácie
+            </div>
+            <h2 class="mt-0.5 font-serif-editorial text-xl font-bold leading-tight text-[#0F1D36] sm:text-2xl lg:text-[1.75rem]">
+              Vyberte dôvod zadržania preukazu
+            </h2>
+            <p class="mt-1 text-[13px] text-slate-700">
+              Kliknutím predvyplníme dôvod. Nameranú hodnotu a dátum zadáte sami:
+            </p>
+
+            <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
+              @for (group of groups; track group.id) {
+                <div class="flex flex-col overflow-hidden rounded-xl border border-[#0F1D36] bg-[#FBF9F5]">
+                  <h3 class="bg-[#0F1D36] px-3 py-1.5 text-sm font-semibold text-white sm:px-4">{{ group.label }}</h3>
+                  <div class="flex grow flex-col gap-2 p-2 sm:p-2.5">
+                    @for (category of group.categories; track category.id) {
+                      @if (category.choices.length === 1) {
+                        <button
+                          type="button"
+                          [attr.data-category]="category.id"
+                          (click)="quickStartScenario(category.choices[0].reason)"
+                          class="group flex w-full grow items-center gap-3 rounded-lg border border-[#0F1D36]/60 bg-white px-3 py-2 text-left shadow-sm transition-shadow motion-reduce:transition-none hover:border-[#B45309] hover:ring-2 hover:ring-[#B45309] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]"
+                        >
+                          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0F1D36] text-white group-hover:bg-[#B45309]">
+                            <mat-icon>{{ category.icon }}</mat-icon>
+                          </span>
+                          <span class="min-w-0 grow">
+                            <span class="block text-base font-bold leading-snug text-[#0F1D36]">{{ category.title }}</span>
+                            <span class="block text-[13px] leading-snug text-slate-700">{{ category.note }}</span>
+                          </span>
+                          <mat-icon class="shrink-0 text-[#B45309]">arrow_forward</mat-icon>
+                        </button>
+                      } @else {
+                        <div
+                          role="group"
+                          [attr.data-category]="category.id"
+                          [attr.aria-label]="category.title"
+                          class="rounded-lg border border-[#0F1D36]/60 bg-white px-3 py-2 shadow-sm"
+                        >
+                          <div class="flex items-center gap-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0F1D36] text-white">
+                              <mat-icon>{{ category.icon }}</mat-icon>
+                            </span>
+                            <div class="min-w-0">
+                              <div class="text-base font-bold leading-snug text-[#0F1D36]">{{ category.title }}</div>
+                              <div class="text-[13px] leading-snug text-slate-700">{{ category.note }}</div>
+                            </div>
+                          </div>
+                          <div class="mt-2 grid grid-cols-2 gap-2">
+                            @for (choice of category.choices; track choice.reason) {
+                              <button
+                                type="button"
+                                (click)="quickStartScenario(choice.reason)"
+                                class="min-h-11 rounded-md border border-[#0F1D36] bg-[#FBF9F5] px-2 py-1.5 text-center text-sm font-bold leading-tight text-[#0F1D36] transition-shadow motion-reduce:transition-none hover:border-[#B45309] hover:ring-2 hover:ring-[#B45309] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#B45309]"
+                              >
+                                {{ choice.label }}
+                              </button>
+                            }
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                </div>
               }
             </div>
 
-            <!-- Quick Situation Selector Card: osem kategórií, na počítači v dvoch stĺpcoch -->
-            <div class="lg:col-span-12">
-              <div class="flex h-full flex-col justify-between rounded-xl border border-[#E5E0D5] bg-white p-5 sm:p-6 shadow-sm">
-                <div>
-                  <div class="flex items-center justify-between border-b border-[#E5E0D5] pb-4">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Rýchla diagnostika situácie
-                    </span>
-                    <span class="font-mono-tabular text-xs text-[#B45309]">Okamžitý výpočet</span>
-                  </div>
-                  <h2 class="mt-4 font-serif-editorial text-xl font-semibold text-[#0F1D36]">
-                    Vyberte dôvod zadržania preukazu
-                  </h2>
-                  <p class="mt-1 text-xs text-slate-600">
-                    Kliknutím predvyplníme dôvod. Nameranú hodnotu a dátum zadáte sami:
-                  </p>
-
-                  <div class="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-6">
-                  @for (group of groups; track group.id) {
-                    <div>
-                    <h3 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#B45309]">{{ group.label }}</h3>
-                    <div class="mt-2 space-y-2">
-                      @for (category of group.categories; track category.id) {
-                        @if (category.choices.length === 1) {
-                          <button
-                            type="button"
-                            [attr.data-category]="category.id"
-                            (click)="quickStartScenario(category.choices[0].reason)"
-                            class="flex w-full items-center justify-between gap-2 rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5 text-left transition-colors hover:border-[#0F1D36]"
-                          >
-                            <span>
-                              <span class="block text-sm font-semibold text-[#0F1D36]">{{ category.title }}</span>
-                              <span class="block text-xs text-slate-600">{{ category.note }}</span>
-                            </span>
-                            <mat-icon class="shrink-0 text-slate-500">arrow_forward</mat-icon>
-                          </button>
-                        } @else {
-                          <div
-                            role="group"
-                            [attr.data-category]="category.id"
-                            [attr.aria-label]="category.title"
-                            class="rounded-lg border border-[#E5E0D5] bg-[#FBF9F5] px-4 py-2.5"
-                          >
-                            <div class="text-sm font-semibold text-[#0F1D36]">{{ category.title }}</div>
-                            <div class="text-xs text-slate-600">{{ category.note }}</div>
-                            <div class="mt-2 flex flex-wrap gap-2">
-                              @for (choice of category.choices; track choice.reason) {
-                                <button
-                                  type="button"
-                                  (click)="quickStartScenario(choice.reason)"
-                                  class="min-h-9 rounded-md border border-[#0F1D36]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F1D36] transition-colors hover:border-[#0F1D36]"
-                                >
-                                  {{ choice.label }}
-                                </button>
-                              }
-                            </div>
-                          </div>
-                        }
-                      }
-                    </div>
-                    </div>
-                  }
-                  </div>
-                </div>
-
-                <p class="mt-4 border-t border-[#E5E0D5] pt-3 text-[11px] leading-normal text-slate-500">
-                  Bez registrácie sa údaje ukladajú vo vašom prehliadači. Ak sa prihlásite cez Google, prípad sa zálohuje vo vašom účte (pozri Ochranu údajov). Portál neposkytuje sľub vrátenia vodičského preukazu.
-                </p>
-              </div>
-            </div>
+            <p class="mt-3 text-[13px] leading-normal text-slate-600">
+              Bez registrácie sa údaje ukladajú vo vašom prehliadači. Ak sa prihlásite cez Google, prípad sa zálohuje vo vašom účte (pozri Ochranu údajov). Portál neposkytuje sľub vrátenia vodičského preukazu.
+            </p>
           </div>
 
-          <!-- Full-width 4-column Statutory Key Metrics Strip -->
-          <div class="mt-8 sm:mt-10 grid grid-cols-1 gap-4 border-t border-[#E5E0D5] pt-6 sm:pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
-              <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">15 dní</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Rozhodnutie o zadržaní (§ 70)</div>
-              <p class="mt-1 text-xs text-slate-600">
+          <div class="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <a
+              routerLink="/kalkulacka"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#B45309] px-5 sm:px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#92400E]"
+            >
+              <mat-icon class="text-[20px] shrink-0">calculate</mat-icon>
+              <span>Spustiť bezplatnú kalkulačku</span>
+            </a>
+            <a
+              routerLink="/moj-pripad"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#0F1D36] bg-white px-5 py-3.5 text-sm font-semibold text-[#0F1D36] transition-colors hover:bg-stone-100"
+            >
+              <mat-icon class="text-[20px] shrink-0">folder_special</mat-icon>
+              <span>Otvoriť Môj prípad</span>
+            </a>
+          @if (caseState.hasConfirmedCalculation() && caseState.nextAction(); as next) {
+            <a routerLink="/moj-pripad" fragment="dalsi-krok" class="inline-flex min-h-11 items-center text-sm font-semibold text-[#B45309] underline">Čo mám urobiť teraz? {{ next.title }}</a>
+          }
+          </div>
+
+          <!-- Doplnkové údaje: zámerne tichšie než výber dôvodu, riadky kariet sú zarovnané cez subgrid -->
+          <div class="mt-6 grid grid-cols-1 gap-3 border-t border-[#E5E0D5] pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-lg border border-[#E5E0D5] p-4 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-1">
+              <div class="font-mono-tabular text-lg font-semibold whitespace-nowrap text-slate-700">15 dní</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36] sm:mt-0">Rozhodnutie o zadržaní (§ 70)</div>
+              <p class="mt-1 text-[13px] leading-relaxed text-slate-600 sm:mt-0">
                 Pri niektorých dôvodoch zadržania zákon ustanovuje lehotu na vydanie rozhodnutia; existujú výnimky. Povolenie jazdy platí len v rozsahu uvedenom v potvrdení.
               </p>
             </div>
-
-            <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
-              <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">0,48 mg/l (1,00 ‰)</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Orientačná hodnota z praxe, nie zákonná hranica (§ 289 TZ)</div>
-              <p class="mt-1 text-xs text-slate-600">
+            <div class="rounded-lg border border-[#E5E0D5] p-4 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-1">
+              <div class="font-mono-tabular text-lg font-semibold whitespace-nowrap text-slate-700">0,48 mg/l <span class="block text-sm font-medium">(1,00 ‰)</span></div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36] sm:mt-0">Orientačná hodnota z praxe, nie zákonná hranica (§ 289 TZ)</div>
+              <p class="mt-1 text-[13px] leading-relaxed text-slate-600 sm:mt-0">
                 Hodnota nie je automatickou zákonnou hranicou. Stav vodiča a okolnosti prípadného odmietnutia sa posudzujú individuálne.
               </p>
             </div>
-
-            <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
-              <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">1/2 zákazu</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Žiadosť o upustenie od zvyšku</div>
-              <p class="mt-1 text-xs text-slate-600">
+            <div class="rounded-lg border border-[#E5E0D5] p-4 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-1">
+              <div class="font-mono-tabular text-lg font-semibold whitespace-nowrap text-slate-700">1/2 zákazu</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36] sm:mt-0">Žiadosť o upustenie od zvyšku</div>
+              <p class="mt-1 text-[13px] leading-relaxed text-slate-600 sm:mt-0">
                 V niektorých prípadoch možno po vykonaní polovice zákazu požiadať o upustenie od jeho zvyšku. Platia zákonné podmienky a výnimky.
               </p>
             </div>
-
-            <div class="rounded-xl border border-[#E5E0D5] bg-white p-4 sm:p-5">
-              <div class="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#0F1D36]">9 € – 99 €</div>
-              <div class="mt-1 text-sm font-semibold text-[#0F1D36]">Ceny našich služieb</div>
-              <p class="mt-1 text-xs text-slate-600">
-                Kalkulačka a vyhľadávanie odborníkov sú zadarmo. Všeobecné vzory stoja 9 – 19 €, organizačná asistencia 49 € alebo 99 €. Služby advokáta v cene nie sú.
+            <div class="rounded-lg border border-[#E5E0D5] p-4 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-1">
+              <div class="font-mono-tabular text-lg font-semibold whitespace-nowrap text-slate-700">9 € – 99 €</div>
+              <div class="mt-1 text-sm font-semibold text-[#0F1D36] sm:mt-0">Ceny našich služieb</div>
+              <p class="mt-1 text-[13px] leading-relaxed text-slate-600 sm:mt-0">
+                Kalkulačka a vyhľadávanie odborníkov sú zadarmo. Všeobecné vzory stoja <span class="whitespace-nowrap">9 – 19 €</span>, organizačná asistencia 49&nbsp;€ alebo 99&nbsp;€. Služby advokáta v cene nie sú.
               </p>
             </div>
           </div>

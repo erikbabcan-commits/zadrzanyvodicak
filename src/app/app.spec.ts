@@ -35,6 +35,20 @@ describe('App', () => {
       .toBe('https://zadrzanyvodicak.vorkei.com/odbornici');
   });
 
+  it('lists the menu alphabetically on desktop and mobile', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.componentInstance.toggleMobileMenu();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const labels = (selector: string) => [...root.querySelectorAll(selector)].map((a) => a.textContent!.trim());
+    const desktop = labels('header nav a');
+    expect(desktop).toHaveLength(7);
+    // „Môj prípad“ je zvýraznená akcia a zostáva posledný.
+    const mobile = labels('header .divide-y a').filter((label) => label !== 'Môj prípad');
+    expect(mobile).toHaveLength(8);
+    for (const list of [desktop, mobile]) expect(list).toEqual([...list].sort((a, b) => a.localeCompare(b, 'sk')));
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

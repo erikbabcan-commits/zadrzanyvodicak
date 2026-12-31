@@ -23,13 +23,6 @@
       <!-- Zone 2: Single-line navigation links -->
       <nav aria-label="Hlavná navigácia" class="hidden md:flex items-center gap-3 lg:gap-4 text-[13px] font-medium text-slate-700">
         <a
-          routerLink="/kalkulacka"
-          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
-        >
-          Kalkulačka
-        </a>
-        <a
           routerLink="/dokumenty"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
           class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
@@ -37,25 +30,25 @@
           Dokumenty
         </a>
         <a
-          routerLink="/odbornici"
-          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
-        >
-          Odborníci
-        </a>
-        <a
-          routerLink="/sluzby"
-          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
-          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
-        >
-          Služby
-        </a>
-        <a
           routerLink="/druhy-start"
           routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
           class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Druhý štart
+        </a>
+        <a
+          routerLink="/kalkulacka"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Kalkulačka
+        </a>
+        <a
+          routerLink="/odbornici"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Odborníci
         </a>
         <a
           routerLink="/poradna"
@@ -70,6 +63,13 @@
           class="hidden xl:inline hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
         >
           Riešenia
+        </a>
+        <a
+          routerLink="/sluzby"
+          routerLinkActive="text-[#0F1D36] font-semibold underline decoration-[#B45309] decoration-2 underline-offset-8"
+          class="hover:text-[#0F1D36] hover:underline hover:underline-offset-8 transition-colors whitespace-nowrap shrink-0"
+        >
+          Služby
         </a>
       </nav>
 
@@ -185,14 +185,14 @@
         }
 
         <div class="flex flex-col divide-y divide-[#E5E0D5]/60 text-sm font-medium text-[#0F1D36]">
+          <a routerLink="/dokumenty" (click)="closeMobileMenu()" class="py-2.5">Dokumenty</a>
+          <a routerLink="/druhy-start" (click)="closeMobileMenu()" class="py-2.5">Druhý štart</a>
           <a routerLink="/kalkulacka" (click)="closeMobileMenu()" class="py-2.5">Kalkulačka</a>
           <a routerLink="/alkohol-kalkulacka" (click)="closeMobileMenu()" class="py-2.5">Kalkulačka alkoholu</a>
-          <a routerLink="/dokumenty" (click)="closeMobileMenu()" class="py-2.5">Dokumenty</a>
           <a routerLink="/odbornici" (click)="closeMobileMenu()" class="py-2.5">Odborníci</a>
-          <a routerLink="/sluzby" (click)="closeMobileMenu()" class="py-2.5">Služby</a>
-          <a routerLink="/druhy-start" (click)="closeMobileMenu()" class="py-2.5">Druhý štart</a>
           <a routerLink="/poradna" (click)="closeMobileMenu()" class="py-2.5">Poradňa</a>
           <a routerLink="/riesenia" (click)="closeMobileMenu()" class="py-2.5">Riešenia</a>
+          <a routerLink="/sluzby" (click)="closeMobileMenu()" class="py-2.5">Služby</a>
           <a routerLink="/moj-pripad" (click)="closeMobileMenu()" class="py-2.5 font-semibold text-[#B45309]">
             Môj prípad
           </a>
